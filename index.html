@@ -12,7 +12,7 @@
 <meta property="og:description" content="I design, build and document my own apps, and I'm working toward product management.">
 <meta property="og:url" content="https://aliyakar.dev/">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://aliyakar.dev/assets/pandu-oyun.webp">
+<meta property="og:image" content="https://aliyakar.dev/assets/story/pandu-oyun.webp">
 <link rel="canonical" href="https://aliyakar.dev/">
 <script>document.documentElement.classList.add("js")</script>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -147,6 +147,64 @@ html.js .project.in .shots{transform:none;opacity:1}
   html.js .reveal,html.js .project .shots{opacity:1!important;transform:none!important}
   .glow{animation:none}
 }
+
+/* ---------- product stories (scroll-driven) ---------- */
+#projects{padding-bottom:0}
+.story{position:relative;height:calc(var(--n) * 80vh + 100vh)}
+.sticky{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;grid-template-columns:1.05fr 1fr;align-items:center;gap:56px;
+  max-width:var(--max);margin:0 auto;padding:56px 56px 0 24px}
+.stage{position:relative;height:100%;display:flex;align-items:center;justify-content:center}
+.tint{position:absolute;width:560px;height:560px;max-width:90vw;max-height:90vw;border-radius:50%;
+  background:radial-gradient(closest-side,var(--tint),color-mix(in srgb,var(--tint2) 60%,transparent) 50%,transparent 72%);opacity:.28;filter:blur(30px);
+  transform:scale(var(--glow,1))}
+.device{position:relative;transform:translateY(var(--y,0px)) scale(var(--s,1));will-change:transform}
+.screen{position:relative;overflow:hidden}
+.screen img{position:absolute;left:0;top:0;width:100%;opacity:0;transform:scale(1.035);transition:opacity .7s ease,transform 1s cubic-bezier(.2,.7,.2,1)}
+.screen img.on{opacity:1;transform:none}
+.phone{height:min(640px,76vh);aspect-ratio:560/1218;border-radius:54px;padding:11px;background:#0e0e10;
+  box-shadow:inset 0 0 0 2px #2c2c30,0 40px 90px -20px rgba(0,0,0,.35)}
+.phone .screen{height:100%;border-radius:44px;background:#000}
+.phone .screen img{height:100%;object-fit:cover;object-position:top}
+.mac{width:min(560px,100%)}
+.mac .bezel{background:#0e0e10;border-radius:20px 20px 4px 4px;padding:12px 12px 18px;box-shadow:0 40px 90px -20px rgba(0,0,0,.35)}
+.mac .screen{aspect-ratio:2/1;background:#dbdbdb;border-radius:6px}
+.mac .base{height:14px;width:110%;margin-left:-5%;background:linear-gradient(#d9d9de,#a7a7ad);border-radius:2px 2px 16px 16px}
+.browser{width:min(600px,100%)}
+.browser .bezel{border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px var(--line),0 40px 90px -20px rgba(0,0,0,.3)}
+.browser .bar{height:32px;display:flex;gap:7px;align-items:center;padding:0 14px;background:#ececef}
+.browser .bar i{width:11px;height:11px;border-radius:50%;background:#ff5f57}
+.browser .bar i:nth-child(2){background:#febc2e}.browser .bar i:nth-child(3){background:#28c840}
+.browser .screen{aspect-ratio:1120/700;background:#f6f1eb}
+.copy{position:relative;height:62vh}
+.step{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;opacity:0;transform:translateY(48px);
+  transition:opacity .6s ease,transform .9s cubic-bezier(.2,.7,.2,1);pointer-events:none}
+.step.on{opacity:1;transform:none;pointer-events:auto}
+.step.past{transform:translateY(-48px)}
+.step .big{font-size:clamp(52px,7.4vw,96px);line-height:1;letter-spacing:-.045em;font-weight:700}
+.tagline{font-size:clamp(22px,2.6vw,30px);line-height:1.25;letter-spacing:-.02em;font-weight:600;margin-top:16px;
+  background:linear-gradient(90deg,var(--tint),var(--tint2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.label{font-size:14px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:16px}
+.statement{font-size:clamp(26px,3.1vw,40px);line-height:1.18;letter-spacing:-.028em;font-weight:700;max-width:18ch}
+.big-stack{margin:0 0 28px}
+.big-stack span{font-size:16px;padding:6px 14px;color:var(--text)}
+.dots{position:absolute;right:16px;top:50%;transform:translateY(-50%);display:grid;gap:10px}
+.dots button{width:6px;height:6px;border-radius:3px;border:0;padding:0;background:var(--line);cursor:pointer;transition:height .3s ease,background .3s ease}
+.dots button.on{height:22px;background:var(--text)}
+@media (max-width:820px){
+  .story{height:calc(var(--n) * 75vh + 100vh)}
+  .sticky{grid-template-columns:1fr;grid-template-rows:54% 46%;gap:0;padding:64px 20px 16px;align-items:stretch}
+  .phone{height:min(48vh,440px);border-radius:40px;padding:8px}.phone .screen{border-radius:33px}
+  .mac,.browser{width:100%}
+  .mac .base{width:104%;margin-left:-2%}
+  .copy{height:auto}
+  .step{justify-content:flex-start;padding-top:12px}
+  .step .big{font-size:48px}.tagline{font-size:21px;margin-top:10px}
+  .statement{font-size:clamp(21px,5.6vw,26px);max-width:none}
+  .label{font-size:12px;margin-bottom:10px}
+  .big-stack{margin-bottom:18px}.big-stack span{font-size:14px}
+  .dots{display:none}
+}
+@media (prefers-reduced-motion:reduce){.device{transform:none!important}}
 </style>
 </head>
 <body>
@@ -202,76 +260,35 @@ html.js .project.in .shots{transform:none;opacity:1}
       <h2 class="reveal" data-i18n="projects.title">What I've built</h2>
       <p class="section-lead reveal" style="--d:.08s" data-i18n="projects.lead">Every project starts from a problem. Most of what I make runs offline and keeps your data on your device.</p>
 
-      <div class="projects">
-        <article class="project reveal">
-          <div>
-            <span class="tag">iOS</span>
-            <h3>🐼 Pandu</h3>
-            <dl>
-              <div><dt data-i18n="p.problem">Problem</dt><dd data-i18n="pandu.problem">A group wants to play a taboo-style word game and nobody brought the box.</dd></div>
-              <div><dt data-i18n="p.built">What I built</dt><dd data-i18n="pandu.built">A pass-the-phone game for two teams with 3,200+ cards in 7 packs. No account, no network, no ads, no locked packs.</dd></div>
-              <div><dt data-i18n="p.tradeoff">Trade-off</dt><dd data-i18n="pandu.tradeoff">With no network there is no usage data, so success has to be measured by watching people play.</dd></div>
-            </dl>
-            <div class="stack"><span>SwiftUI</span><span>MVVM</span><span>JSON content packs</span><span>Haptics</span></div>
-            <a class="more" href="https://github.com/aliyakarr9/Pandu" data-i18n="p.more">View on GitHub →</a>
-          </div>
-          <div class="shots phone" data-parallax>
-            <img src="assets/pandu-paketler.webp" width="600" height="1304" loading="lazy" alt="Pandu pack selection screen">
-            <img src="assets/pandu-oyun.webp" width="600" height="1304" loading="lazy" alt="Pandu gameplay screen with a card and score">
-          </div>
-        </article>
-
-        <article class="project reveal">
-          <div>
-            <span class="tag">iOS</span>
-            <h3>🫁 BreathNew</h3>
-            <dl>
-              <div><dt data-i18n="p.problem">Problem</dt><dd data-i18n="breath.problem">People who quit smoking want to see what it has given them, and a wrong number breaks that trust.</dd></div>
-              <div><dt data-i18n="p.built">What I built</dt><dd data-i18n="breath.built">A tracker for savings and health milestones, with milestones sourced from WHO, CDC and NHS.</dd></div>
-              <div><dt data-i18n="p.decision">Decision</dt><dd data-i18n="breath.decision">Savings are calculated per price period, so a price increase never rewrites the past. No account and no tracking.</dd></div>
-            </dl>
-            <div class="stack"><span>SwiftUI</span><span>MVVM</span><span>String Catalogs (TR/EN)</span><span>Local notifications</span></div>
-            <a class="more" href="https://github.com/aliyakarr9/BreathNewV2-iOS" data-i18n="p.more">View on GitHub →</a>
-          </div>
-          <div class="shots phone" data-parallax>
-            <img src="assets/breathnew-ozet.webp" width="600" height="1305" loading="lazy" alt="BreathNew dashboard with smoke-free time and recovery ring">
-            <img src="assets/breathnew-saglik.webp" width="600" height="1305" loading="lazy" alt="BreathNew health milestones timeline">
-          </div>
-        </article>
-
-        <article class="project reveal">
-          <div>
-            <span class="tag">macOS</span>
-            <h3>🏝 DynamicNotch</h3>
-            <dl>
-              <div><dt data-i18n="p.problem">Problem</dt><dd data-i18n="notch.problem">The MacBook notch takes up screen space and does nothing.</dd></div>
-              <div><dt data-i18n="p.built">What I built</dt><dd data-i18n="notch.built">A control surface in the notch: now playing, volume, timer, calendar, and a drag-and-drop file shelf with AirDrop and Dropbox.</dd></div>
-              <div><dt data-i18n="p.decision">Decision</dt><dd data-i18n="notch.decision">It reads the notch size from the screen, so it also works on displays without a notch.</dd></div>
-            </dl>
-            <div class="stack"><span>SwiftUI + AppKit</span><span>NSPanel</span><span>@Observable</span><span>Dropbox OAuth (PKCE)</span></div>
-            <a class="more" href="https://github.com/aliyakarr9/DynamicNotch" data-i18n="p.more">View on GitHub →</a>
-          </div>
-          <div class="shots">
-            <img src="assets/dynamicnotch-sahne.webp" width="1120" height="372" loading="lazy" alt="DynamicNotch open panel showing now playing, next event and battery">
-          </div>
-        </article>
-
-        <article class="project reveal">
-          <div>
-            <span class="tag" data-i18n="focus.tag">Desktop · Web</span>
-            <h3>⏱ FocusFlow Pro</h3>
-            <dl>
-              <div><dt data-i18n="p.problem">Problem</dt><dd data-i18n="focus.problem">Tasks, Pomodoro, habits and a class schedule usually live in four different apps.</dd></div>
-              <div><dt data-i18n="p.built">What I built</dt><dd data-i18n="focus.built">One place for all four, plus an AI assistant that can edit your data.</dd></div>
-              <div><dt data-i18n="p.decision">Decision</dt><dd data-i18n="focus.decision">The assistant only acts through validated actions, and every change it makes can be undone with one click.</dd></div>
-            </dl>
-            <div class="stack"><span>Python</span><span>Flask</span><span>Vanilla JS</span><span>Gemini API</span><span>pywebview</span></div>
-            <a class="more" href="https://github.com/aliyakarr9/FocusFlowPro" data-i18n="p.more">View on GitHub →</a>
-          </div>
-          <div class="shots">
-            <img src="assets/focusflow-bugun.webp" width="1200" height="750" loading="lazy" alt="FocusFlow Pro today view with daily goals and task list">
-          </div>
-        </article>
+    </div>
+    <div class="stories">
+      <div class="story" id="pandu" style="--n:5;--tint:#7b61ff;--tint2:#ffd23f">
+        <div class="sticky">
+          <div class="stage"><div class="tint" aria-hidden="true"></div><div class="device phone"><div class="screen"><img src="assets/story/pandu-paketler.webp" alt="Pandu: Pack selection" decoding="async" class="on"><img src="assets/story/pandu-kurulum.webp" alt="Pandu: Game setup" decoding="async"><img src="assets/story/pandu-oyun.webp" alt="Pandu: Gameplay with a card" decoding="async"><img src="assets/story/pandu-sira-devri.webp" alt="Pandu: Turn handover" decoding="async"><img src="assets/story/pandu-kazanan.webp" alt="Pandu: Winner screen" decoding="async"></div></div></div>
+          <div class="copy"><div class="step on"><span class="tag">iOS</span><h3 class="big">Pandu</h3><p class="tagline" data-i18n="pandu.tagline">Taboo, without the box.</p></div><div class="step"><p class="label" data-i18n="p.problem">Problem</p><p class="statement" data-i18n="pandu.problem">A group wants to play a taboo-style word game and nobody brought the box.</p></div><div class="step"><p class="label" data-i18n="p.built">What I built</p><p class="statement" data-i18n="pandu.built">A pass-the-phone game for two teams with 3,200+ cards in 7 packs. No account, no network, no ads, no locked packs.</p></div><div class="step"><p class="label" data-i18n="p.tradeoff">Trade-off</p><p class="statement" data-i18n="pandu.tradeoff">With no network there is no usage data, so success has to be measured by watching people play.</p></div><div class="step"><p class="label" data-i18n="p.stack">Under the hood</p><div class="stack big-stack"><span>SwiftUI</span><span>MVVM</span><span>JSON content packs</span><span>Haptics</span><span>Canvas</span></div><a class="btn primary repo" href="https://github.com/aliyakarr9/Pandu"><span data-i18n="p.more">View on GitHub →</span></a></div></div>
+          <div class="dots" aria-hidden="true"><button type="button" aria-label="Step 1" class="on"></button><button type="button" aria-label="Step 2"></button><button type="button" aria-label="Step 3"></button><button type="button" aria-label="Step 4"></button><button type="button" aria-label="Step 5"></button></div>
+        </div>
+      </div>
+      <div class="story" id="breathnew" style="--n:5;--tint:#34c759;--tint2:#5ac8fa">
+        <div class="sticky">
+          <div class="stage"><div class="tint" aria-hidden="true"></div><div class="device phone"><div class="screen"><img src="assets/story/breathnew-ozet.webp" alt="BreathNew: Dashboard" decoding="async" class="on"><img src="assets/story/breathnew-saglik.webp" alt="BreathNew: Health milestones" decoding="async"><img src="assets/story/breathnew-rozetler.webp" alt="BreathNew: Badges" decoding="async"><img src="assets/story/breathnew-fiyat-gecmisi.webp" alt="BreathNew: Price history" decoding="async"><img src="assets/story/breathnew-zam-ekleme.webp" alt="BreathNew: Adding a price change" decoding="async"></div></div></div>
+          <div class="copy"><div class="step on"><span class="tag">iOS</span><h3 class="big">BreathNew</h3><p class="tagline" data-i18n="breath.tagline">See what quitting gives you back.</p></div><div class="step"><p class="label" data-i18n="p.problem">Problem</p><p class="statement" data-i18n="breath.problem">People who quit smoking want to see what it has given them, and a wrong number breaks that trust.</p></div><div class="step"><p class="label" data-i18n="p.built">What I built</p><p class="statement" data-i18n="breath.built">A tracker for savings and health milestones, with milestones sourced from WHO, CDC and NHS.</p></div><div class="step"><p class="label" data-i18n="p.decision">Decision</p><p class="statement" data-i18n="breath.decision">Savings are calculated per price period, so a price increase never rewrites the past. No account and no tracking.</p></div><div class="step"><p class="label" data-i18n="p.stack">Under the hood</p><div class="stack big-stack"><span>SwiftUI</span><span>MVVM</span><span>String Catalogs (TR/EN)</span><span>Local notifications</span></div><a class="btn primary repo" href="https://github.com/aliyakarr9/BreathNewV2-iOS"><span data-i18n="p.more">View on GitHub →</span></a></div></div>
+          <div class="dots" aria-hidden="true"><button type="button" aria-label="Step 1" class="on"></button><button type="button" aria-label="Step 2"></button><button type="button" aria-label="Step 3"></button><button type="button" aria-label="Step 4"></button><button type="button" aria-label="Step 5"></button></div>
+        </div>
+      </div>
+      <div class="story" id="dynamicnotch" style="--n:5;--tint:#8e8e93;--tint2:#0a84ff">
+        <div class="sticky">
+          <div class="stage"><div class="tint" aria-hidden="true"></div><div class="device mac"><div class="bezel"><div class="screen"><img src="assets/story/notch-kapali-muzik.webp" alt="DynamicNotch: Closed notch with now playing" decoding="async" class="on"><img src="assets/story/notch-sahne.webp" alt="DynamicNotch: Open panel" decoding="async"><img src="assets/story/notch-raf.webp" alt="DynamicNotch: File shelf with AirDrop" decoding="async"><img src="assets/story/notch-video.webp" alt="DynamicNotch: Video thumbnail" decoding="async"><img src="assets/story/notch-zamanlayici.webp" alt="DynamicNotch: Timer" decoding="async"></div></div><div class="base"></div></div></div>
+          <div class="copy"><div class="step on"><span class="tag">macOS</span><h3 class="big">DynamicNotch</h3><p class="tagline" data-i18n="notch.tagline">Your notch, finally useful.</p></div><div class="step"><p class="label" data-i18n="p.problem">Problem</p><p class="statement" data-i18n="notch.problem">The MacBook notch takes up screen space and does nothing.</p></div><div class="step"><p class="label" data-i18n="p.built">What I built</p><p class="statement" data-i18n="notch.built">A control surface in the notch: now playing, volume, timer, calendar, and a drag-and-drop file shelf with AirDrop and Dropbox.</p></div><div class="step"><p class="label" data-i18n="p.decision">Decision</p><p class="statement" data-i18n="notch.decision">It reads the notch size from the screen, so it also works on displays without a notch.</p></div><div class="step"><p class="label" data-i18n="p.stack">Under the hood</p><div class="stack big-stack"><span>SwiftUI + AppKit</span><span>NSPanel</span><span>@Observable</span><span>Dropbox OAuth (PKCE)</span></div><a class="btn primary repo" href="https://github.com/aliyakarr9/DynamicNotch"><span data-i18n="p.more">View on GitHub →</span></a></div></div>
+          <div class="dots" aria-hidden="true"><button type="button" aria-label="Step 1" class="on"></button><button type="button" aria-label="Step 2"></button><button type="button" aria-label="Step 3"></button><button type="button" aria-label="Step 4"></button><button type="button" aria-label="Step 5"></button></div>
+        </div>
+      </div>
+      <div class="story" id="focusflow" style="--n:5;--tint:#ff7a45;--tint2:#ffb340">
+        <div class="sticky">
+          <div class="stage"><div class="tint" aria-hidden="true"></div><div class="device browser"><div class="bezel"><div class="bar"><i></i><i></i><i></i></div><div class="screen"><img src="assets/story/focus-bugun.webp" alt="FocusFlow Pro: Today view" decoding="async" class="on"><img src="assets/story/focus-ders-programi.webp" alt="FocusFlow Pro: Class schedule" decoding="async"><img src="assets/story/focus-pomodoro.webp" alt="FocusFlow Pro: Pomodoro timer" decoding="async"><img src="assets/story/focus-asistan.webp" alt="FocusFlow Pro: AI assistant with confirmation" decoding="async"><img src="assets/story/focus-analiz.webp" alt="FocusFlow Pro: Analytics" decoding="async"></div></div></div></div>
+          <div class="copy"><div class="step on"><span class="tag" data-i18n="focus.tag">Desktop · Web</span><h3 class="big">FocusFlow Pro</h3><p class="tagline" data-i18n="focus.tagline">Four apps, one place.</p></div><div class="step"><p class="label" data-i18n="p.problem">Problem</p><p class="statement" data-i18n="focus.problem">Tasks, Pomodoro, habits and a class schedule usually live in four different apps.</p></div><div class="step"><p class="label" data-i18n="p.built">What I built</p><p class="statement" data-i18n="focus.built">One place for all four, plus an AI assistant that can edit your data.</p></div><div class="step"><p class="label" data-i18n="p.decision">Decision</p><p class="statement" data-i18n="focus.decision">The assistant only acts through validated actions, and every change it makes can be undone with one click.</p></div><div class="step"><p class="label" data-i18n="p.stack">Under the hood</p><div class="stack big-stack"><span>Python</span><span>Flask</span><span>Vanilla JS</span><span>Gemini API</span><span>pywebview</span></div><a class="btn primary repo" href="https://github.com/aliyakarr9/FocusFlowPro"><span data-i18n="p.more">View on GitHub →</span></a></div></div>
+          <div class="dots" aria-hidden="true"><button type="button" aria-label="Step 1" class="on"></button><button type="button" aria-label="Step 2"></button><button type="button" aria-label="Step 3"></button><button type="button" aria-label="Step 4"></button><button type="button" aria-label="Step 5"></button></div>
+        </div>
       </div>
     </div>
   </section>
@@ -411,6 +428,7 @@ html.js .project.in .shots{transform:none;opacity:1}
     "tools.daily":"Her gün:","tools.also":"Ayrıca:",
     "contact.title":"Konuşalım",
     "contact.lead":"Staj, iş birliği ya da uygulamalarımdan biri hakkında geri bildirim: kapım açık.",
+    "pandu.tagline":"Kutusuz tabu.","breath.tagline":"Bırakmanın sana neler kazandırdığını gör.","notch.tagline":"Çentiğin sonunda bir işe yarıyor.","focus.tagline":"Dört uygulama, tek yer.","p.stack":"Kaputun altında",
     "footer":"Elle yazıldı, GitHub Pages'te yayında.",
     "s.1":"baştan sona geliştirilmiş uygulama","s.2":"Pandu için yazılmış kart","s.3":"kayıt altındaki ürün kararı","s.4":"uygulamalarımdaki izleyici sayısı"
   };
@@ -502,6 +520,51 @@ html.js .project.in .shots{transform:none;opacity:1}
   window.addEventListener("scroll", function(){ if (!ticking){ ticking = true; requestAnimationFrame(onScroll); } }, {passive:true});
   window.addEventListener("resize", onScroll);
   onScroll();
+
+
+  // ---------- product stories ----------
+  var stories = [].slice.call(document.querySelectorAll(".story"));
+  stories.forEach(function(st){
+    st._steps = st.querySelectorAll(".step");
+    st._imgs = st.querySelectorAll(".screen img");
+    st._dots = st.querySelectorAll(".dots button");
+    st._dev = st.querySelector(".device");
+    st._tint = st.querySelector(".tint");
+    st._idx = 0;
+    st._dots.forEach(function(d, i){
+      d.addEventListener("click", function(){
+        var total = st.offsetHeight - window.innerHeight;
+        window.scrollTo({top: st.offsetTop + total * (i + 0.5) / st._steps.length, behavior: reduce ? "auto" : "smooth"});
+      });
+    });
+  });
+  function ease(t){ return 1 - Math.pow(1 - t, 3); }
+  function updateStories(){
+    var vh = window.innerHeight;
+    stories.forEach(function(st){
+      var r = st.getBoundingClientRect();
+      if (r.bottom < -vh || r.top > vh * 1.5) return;
+      var total = st.offsetHeight - vh, n = st._steps.length;
+      var p = Math.min(1, Math.max(0, -r.top / total));
+      var idx = Math.min(n - 1, Math.floor(p * n));
+      if (idx !== st._idx){
+        st._steps.forEach(function(el, i){ el.classList.toggle("on", i === idx); el.classList.toggle("past", i < idx); });
+        st._imgs.forEach(function(el, i){ el.classList.toggle("on", i === Math.min(idx, st._imgs.length - 1)); });
+        st._dots.forEach(function(el, i){ el.classList.toggle("on", i === idx); });
+        st._idx = idx;
+      }
+      if (!reduce){
+        var enter = ease(Math.min(1, Math.max(0, 1 - r.top / vh)));
+        var leave = Math.min(1, Math.max(0, (-r.top - total) / vh));
+        st._dev.style.setProperty("--s", (0.82 + 0.18 * enter - 0.06 * leave).toFixed(4));
+        st._dev.style.setProperty("--y", ((1 - enter) * 90).toFixed(1) + "px");
+        st._tint.style.setProperty("--glow", (0.7 + 0.3 * enter + 0.15 * Math.sin(p * Math.PI)).toFixed(3));
+      }
+    });
+  }
+  window.addEventListener("scroll", function(){ requestAnimationFrame(updateStories); }, {passive:true});
+  window.addEventListener("resize", updateStories);
+  updateStories();
 
   // Show the CV button only when cv.pdf exists
   fetch("cv.pdf", {method: "HEAD"}).then(function(r){
