@@ -17,7 +17,7 @@
       "title_en": "Decision log",
       "title_tr": "Karar kaydı",
       "text_en": "Twelve product decisions, each with the reason behind it and what it cost.",
-      "text_tr": "On iki ürün kararı; her birinin gerekçesi ve bedeliyle.",
+      "text_tr": "On iki ürün kararı; her birinin gerekçesi ve trade-off'uyla.",
       "link_label_en": "Read on GitHub (Turkish)",
       "link_label_tr": "GitHub'da oku",
       "link": "https://github.com/aliyakarr9/Pandu/blob/main/docs/KARARLAR.md"
@@ -43,7 +43,7 @@
       "title_en": "Writing down trade-offs",
       "title_tr": "Trade-off'ları yazmak",
       "text_en": "Every decision costs something, and I'd like the cost to be on record next to the reason.",
-      "text_tr": "Her kararın bir bedeli var; o bedelin gerekçenin yanında kayıtlı durmasını istiyorum."
+      "text_tr": "Her kararın bir trade-off'u var; onun da gerekçenin yanında kayıtlı durmasını istiyorum."
     },
     {
       "title_en": "Offline first",
