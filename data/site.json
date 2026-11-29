@@ -1,0 +1,57 @@
+{
+  "hero": {
+    "eyebrow_en": "iOS Developer · Aspiring Product Manager",
+    "eyebrow_tr": "iOS Geliştirici · Ürün Yönetimine İlerliyor",
+    "greeting_en": "Hi, I'm",
+    "greeting_tr": "Merhaba, ben",
+    "name": "Ali.",
+    "lead_en": "I design, build and document my own apps, and I'm working toward product management.",
+    "lead_tr": "Kendi uygulamalarımı tasarlıyor, geliştiriyor ve belgeliyorum. Hedefim ürün yönetimi.",
+    "meta_en": "Information Systems student at Eastern Mediterranean University · Computer Programming graduate (A.A.S.), Ankara University",
+    "meta_tr": "Doğu Akdeniz Üniversitesi Bilişim Sistemleri ve Teknolojileri öğrencisi · Ankara Üniversitesi Bilgisayar Programcılığı mezunu"
+  },
+  "stats": [
+    {
+      "value": 4,
+      "suffix": "",
+      "label_en": "apps built end to end",
+      "label_tr": "baştan sona geliştirilmiş uygulama"
+    },
+    {
+      "value": 3200,
+      "suffix": "+",
+      "label_en": "cards written for Pandu",
+      "label_tr": "Pandu için yazılmış kart"
+    },
+    {
+      "value": 12,
+      "suffix": "",
+      "label_en": "product decisions on record",
+      "label_tr": "kayıt altındaki ürün kararı"
+    },
+    {
+      "value": 0,
+      "suffix": "",
+      "label_en": "trackers in my apps",
+      "label_tr": "uygulamalarımdaki izleyici sayısı"
+    }
+  ],
+  "projects_intro": {
+    "title_en": "What I've built",
+    "title_tr": "Geliştirdiklerim",
+    "lead_en": "Every project starts from a problem. Most of what I make runs offline and keeps your data on your device.",
+    "lead_tr": "Her proje bir problemle başlıyor. Yaptıklarımın çoğu internetsiz çalışıyor ve veriniz cihazınızda kalıyor."
+  },
+  "contact": {
+    "title_en": "Let's talk",
+    "title_tr": "Konuşalım",
+    "lead_en": "Internships, collaborations or feedback on one of my apps: my inbox is open.",
+    "lead_tr": "Staj, iş birliği ya da uygulamalarımdan biri hakkında geri bildirim: kapım açık.",
+    "email": "aliyakar785@gmail.com",
+    "linkedin": "https://www.linkedin.com/in/aliyakar0/",
+    "github": "https://github.com/aliyakarr9",
+    "cv": ""
+  },
+  "footer_en": "Built by hand, hosted on GitHub Pages.",
+  "footer_tr": "Elle yazıldı, GitHub Pages'te yayında."
+}

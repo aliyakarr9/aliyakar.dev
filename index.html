@@ -215,10 +215,10 @@ html.js .project.in .shots{transform:none;opacity:1}
     <nav aria-label="Main">
       <a class="brand" href="#top">Ali Yakar</a>
       <div class="nav-links">
-        <a href="#projects" data-i18n="nav.projects">Projects</a>
-        <a href="#process" data-i18n="nav.process">How I work</a>
-        <a href="#about" data-i18n="nav.about">About</a>
-        <a href="#contact" data-i18n="nav.contact">Contact</a>
+        <a href="#projects" data-ui="nav.projects">Projects</a>
+        <a href="#process" data-ui="nav.process">How I work</a>
+        <a href="#about" data-ui="nav.about">About</a>
+        <a href="#contact" data-ui="nav.contact">Contact</a>
         <div class="lang" role="group" aria-label="Language">
           <button type="button" data-lang="en" aria-pressed="true">EN</button>
           <button type="button" data-lang="tr" aria-pressed="false">TR</button>
@@ -231,345 +231,282 @@ html.js .project.in .shots{transform:none;opacity:1}
 <main id="top">
   <div class="wrap hero">
     <div class="glow" aria-hidden="true"></div>
-    <p class="eyebrow reveal" data-i18n="hero.eyebrow">iOS Developer · Aspiring Product Manager</p>
-    <h1 class="reveal" style="--d:.08s"><span data-i18n="hero.hi">Hi, I'm</span> <span class="gradient-text">Ali.</span></h1>
-    <p class="lead reveal" style="--d:.16s" data-i18n="hero.lead">I design, build and document my own apps, and I'm working toward product management.</p>
-    <p class="meta reveal" style="--d:.24s" data-i18n="hero.meta">Information Systems student at Eastern Mediterranean University · Computer Programming graduate (A.A.S.), Ankara University</p>
+    <p class="eyebrow reveal" data-bind="site:hero.eyebrow"></p>
+    <h1 class="reveal" style="--d:.08s"><span data-bind="site:hero.greeting"></span> <span class="gradient-text" data-text="site:hero.name"></span></h1>
+    <p class="lead reveal" style="--d:.16s" data-bind="site:hero.lead"></p>
+    <p class="meta reveal" style="--d:.24s" data-bind="site:hero.meta"></p>
     <div class="actions reveal" style="--d:.32s">
-      <a class="btn primary" href="#projects" data-i18n="hero.cta">See my work</a>
-      <a class="btn" id="cv-btn" href="cv.pdf" download hidden>
+      <a class="btn primary" href="#projects" data-ui="hero.cta">See my work</a>
+      <a class="btn" id="cv-btn" download hidden>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>
-        <span data-i18n="hero.cv">Download CV</span></a>
-      <a class="btn" href="https://github.com/aliyakarr9" rel="me">
+        <span data-ui="hero.cv">Download CV</span></a>
+      <a class="btn" data-href="github" rel="me">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>
         GitHub</a>
-      <a class="btn" href="https://www.linkedin.com/in/aliyakar0/" rel="me">
+      <a class="btn" data-href="linkedin" rel="me">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
         LinkedIn</a>
     </div>
-    <div class="stats reveal" style="--d:.4s">
-      <div class="stat"><b data-count="4">4</b><span data-i18n="s.1">apps built end to end</span></div>
-      <div class="stat"><b data-count="3200" data-suffix="+">3,200+</b><span data-i18n="s.2">cards written for Pandu</span></div>
-      <div class="stat"><b data-count="12">12</b><span data-i18n="s.3">product decisions on record</span></div>
-      <div class="stat"><b data-count="0">0</b><span data-i18n="s.4">trackers in my apps</span></div>
-    </div>
+    <div class="stats reveal" style="--d:.4s" id="stats"></div>
   </div>
 
   <section id="projects">
     <div class="wrap">
-      <h2 class="reveal" data-i18n="projects.title">What I've built</h2>
-      <p class="section-lead reveal" style="--d:.08s" data-i18n="projects.lead">Every project starts from a problem. Most of what I make runs offline and keeps your data on your device.</p>
-
+      <h2 class="reveal" data-bind="site:projects_intro.title"></h2>
+      <p class="section-lead reveal" style="--d:.08s" data-bind="site:projects_intro.lead"></p>
     </div>
-    <div class="stories">
-      <div class="story" id="pandu" style="--n:5;--tint:#7b61ff;--tint2:#ffd23f">
-        <div class="sticky">
-          <div class="stage"><div class="tint" aria-hidden="true"></div><div class="device phone"><div class="screen"><img src="assets/story/pandu-paketler.webp" alt="Pandu: Pack selection" decoding="async" class="on"><img src="assets/story/pandu-kurulum.webp" alt="Pandu: Game setup" decoding="async"><img src="assets/story/pandu-oyun.webp" alt="Pandu: Gameplay with a card" decoding="async"><img src="assets/story/pandu-sira-devri.webp" alt="Pandu: Turn handover" decoding="async"><img src="assets/story/pandu-kazanan.webp" alt="Pandu: Winner screen" decoding="async"></div></div></div>
-          <div class="copy"><div class="step on"><span class="tag">iOS</span><h3 class="big">Pandu</h3><p class="tagline" data-i18n="pandu.tagline">Taboo, without the box.</p></div><div class="step"><p class="label" data-i18n="p.problem">Problem</p><p class="statement" data-i18n="pandu.problem">A group wants to play a taboo-style word game and nobody brought the box.</p></div><div class="step"><p class="label" data-i18n="p.built">What I built</p><p class="statement" data-i18n="pandu.built">A pass-the-phone game for two teams with 3,200+ cards in 7 packs. No account, no network, no ads, no locked packs.</p></div><div class="step"><p class="label" data-i18n="p.tradeoff">Trade-off</p><p class="statement" data-i18n="pandu.tradeoff">With no network there is no usage data, so success has to be measured by watching people play.</p></div><div class="step"><p class="label" data-i18n="p.stack">Under the hood</p><div class="stack big-stack"><span>SwiftUI</span><span>MVVM</span><span>JSON content packs</span><span>Haptics</span><span>Canvas</span></div><a class="btn primary repo" href="https://github.com/aliyakarr9/Pandu"><span data-i18n="p.more">View on GitHub →</span></a></div></div>
-          <div class="dots" aria-hidden="true"><button type="button" aria-label="Step 1" class="on"></button><button type="button" aria-label="Step 2"></button><button type="button" aria-label="Step 3"></button><button type="button" aria-label="Step 4"></button><button type="button" aria-label="Step 5"></button></div>
-        </div>
-      </div>
-      <div class="story" id="breathnew" style="--n:5;--tint:#34c759;--tint2:#5ac8fa">
-        <div class="sticky">
-          <div class="stage"><div class="tint" aria-hidden="true"></div><div class="device phone"><div class="screen"><img src="assets/story/breathnew-ozet.webp" alt="BreathNew: Dashboard" decoding="async" class="on"><img src="assets/story/breathnew-saglik.webp" alt="BreathNew: Health milestones" decoding="async"><img src="assets/story/breathnew-rozetler.webp" alt="BreathNew: Badges" decoding="async"><img src="assets/story/breathnew-fiyat-gecmisi.webp" alt="BreathNew: Price history" decoding="async"><img src="assets/story/breathnew-zam-ekleme.webp" alt="BreathNew: Adding a price change" decoding="async"></div></div></div>
-          <div class="copy"><div class="step on"><span class="tag">iOS</span><h3 class="big">BreathNew</h3><p class="tagline" data-i18n="breath.tagline">See what quitting gives you back.</p></div><div class="step"><p class="label" data-i18n="p.problem">Problem</p><p class="statement" data-i18n="breath.problem">People who quit smoking want to see what it has given them, and a wrong number breaks that trust.</p></div><div class="step"><p class="label" data-i18n="p.built">What I built</p><p class="statement" data-i18n="breath.built">A tracker for savings and health milestones, with milestones sourced from WHO, CDC and NHS.</p></div><div class="step"><p class="label" data-i18n="p.decision">Decision</p><p class="statement" data-i18n="breath.decision">Savings are calculated per price period, so a price increase never rewrites the past. No account and no tracking.</p></div><div class="step"><p class="label" data-i18n="p.stack">Under the hood</p><div class="stack big-stack"><span>SwiftUI</span><span>MVVM</span><span>String Catalogs (TR/EN)</span><span>Local notifications</span></div><a class="btn primary repo" href="https://github.com/aliyakarr9/BreathNewV2-iOS"><span data-i18n="p.more">View on GitHub →</span></a></div></div>
-          <div class="dots" aria-hidden="true"><button type="button" aria-label="Step 1" class="on"></button><button type="button" aria-label="Step 2"></button><button type="button" aria-label="Step 3"></button><button type="button" aria-label="Step 4"></button><button type="button" aria-label="Step 5"></button></div>
-        </div>
-      </div>
-      <div class="story" id="dynamicnotch" style="--n:5;--tint:#8e8e93;--tint2:#0a84ff">
-        <div class="sticky">
-          <div class="stage"><div class="tint" aria-hidden="true"></div><div class="device mac"><div class="bezel"><div class="screen"><img src="assets/story/notch-kapali-muzik.webp" alt="DynamicNotch: Closed notch with now playing" decoding="async" class="on"><img src="assets/story/notch-sahne.webp" alt="DynamicNotch: Open panel" decoding="async"><img src="assets/story/notch-raf.webp" alt="DynamicNotch: File shelf with AirDrop" decoding="async"><img src="assets/story/notch-video.webp" alt="DynamicNotch: Video thumbnail" decoding="async"><img src="assets/story/notch-zamanlayici.webp" alt="DynamicNotch: Timer" decoding="async"></div></div><div class="base"></div></div></div>
-          <div class="copy"><div class="step on"><span class="tag">macOS</span><h3 class="big">DynamicNotch</h3><p class="tagline" data-i18n="notch.tagline">Your notch, finally useful.</p></div><div class="step"><p class="label" data-i18n="p.problem">Problem</p><p class="statement" data-i18n="notch.problem">The MacBook notch takes up screen space and does nothing.</p></div><div class="step"><p class="label" data-i18n="p.built">What I built</p><p class="statement" data-i18n="notch.built">A control surface in the notch: now playing, volume, timer, calendar, and a drag-and-drop file shelf with AirDrop and Dropbox.</p></div><div class="step"><p class="label" data-i18n="p.decision">Decision</p><p class="statement" data-i18n="notch.decision">It reads the notch size from the screen, so it also works on displays without a notch.</p></div><div class="step"><p class="label" data-i18n="p.stack">Under the hood</p><div class="stack big-stack"><span>SwiftUI + AppKit</span><span>NSPanel</span><span>@Observable</span><span>Dropbox OAuth (PKCE)</span></div><a class="btn primary repo" href="https://github.com/aliyakarr9/DynamicNotch"><span data-i18n="p.more">View on GitHub →</span></a></div></div>
-          <div class="dots" aria-hidden="true"><button type="button" aria-label="Step 1" class="on"></button><button type="button" aria-label="Step 2"></button><button type="button" aria-label="Step 3"></button><button type="button" aria-label="Step 4"></button><button type="button" aria-label="Step 5"></button></div>
-        </div>
-      </div>
-      <div class="story" id="focusflow" style="--n:5;--tint:#ff7a45;--tint2:#ffb340">
-        <div class="sticky">
-          <div class="stage"><div class="tint" aria-hidden="true"></div><div class="device browser"><div class="bezel"><div class="bar"><i></i><i></i><i></i></div><div class="screen"><img src="assets/story/focus-bugun.webp" alt="FocusFlow Pro: Today view" decoding="async" class="on"><img src="assets/story/focus-ders-programi.webp" alt="FocusFlow Pro: Class schedule" decoding="async"><img src="assets/story/focus-pomodoro.webp" alt="FocusFlow Pro: Pomodoro timer" decoding="async"><img src="assets/story/focus-asistan.webp" alt="FocusFlow Pro: AI assistant with confirmation" decoding="async"><img src="assets/story/focus-analiz.webp" alt="FocusFlow Pro: Analytics" decoding="async"></div></div></div></div>
-          <div class="copy"><div class="step on"><span class="tag" data-i18n="focus.tag">Desktop · Web</span><h3 class="big">FocusFlow Pro</h3><p class="tagline" data-i18n="focus.tagline">Four apps, one place.</p></div><div class="step"><p class="label" data-i18n="p.problem">Problem</p><p class="statement" data-i18n="focus.problem">Tasks, Pomodoro, habits and a class schedule usually live in four different apps.</p></div><div class="step"><p class="label" data-i18n="p.built">What I built</p><p class="statement" data-i18n="focus.built">One place for all four, plus an AI assistant that can edit your data.</p></div><div class="step"><p class="label" data-i18n="p.decision">Decision</p><p class="statement" data-i18n="focus.decision">The assistant only acts through validated actions, and every change it makes can be undone with one click.</p></div><div class="step"><p class="label" data-i18n="p.stack">Under the hood</p><div class="stack big-stack"><span>Python</span><span>Flask</span><span>Vanilla JS</span><span>Gemini API</span><span>pywebview</span></div><a class="btn primary repo" href="https://github.com/aliyakarr9/FocusFlowPro"><span data-i18n="p.more">View on GitHub →</span></a></div></div>
-          <div class="dots" aria-hidden="true"><button type="button" aria-label="Step 1" class="on"></button><button type="button" aria-label="Step 2"></button><button type="button" aria-label="Step 3"></button><button type="button" aria-label="Step 4"></button><button type="button" aria-label="Step 5"></button></div>
-        </div>
-      </div>
-    </div>
+    <div class="stories" id="stories"></div>
   </section>
 
   <section id="process">
     <div class="wrap">
-      <h2 class="reveal" data-i18n="process.title">How I work on a product</h2>
-      <p class="section-lead reveal" style="--d:.08s" data-i18n="process.lead">For Pandu I keep three documents next to the code. The other projects are getting the same treatment.</p>
-      <div class="grid3">
-        <a class="card reveal" href="https://github.com/aliyakarr9/Pandu/blob/main/docs/PRD.md">
-          <h3 data-i18n="doc.prd">Product requirements</h3>
-          <p data-i18n="doc.prd.d">The problem, who it's for, what's in and out of scope, success metrics and open risks.</p>
-          <span class="go" data-i18n="doc.read">Read (Turkish) →</span>
-        </a>
-        <a class="card reveal" href="https://github.com/aliyakarr9/Pandu/blob/main/docs/KARARLAR.md">
-          <h3 data-i18n="doc.dec">Decision log</h3>
-          <p data-i18n="doc.dec.d">Twelve product decisions, each with the reason behind it and what it cost.</p>
-          <span class="go" data-i18n="doc.read">Read (Turkish) →</span>
-        </a>
-        <a class="card reveal" href="https://github.com/aliyakarr9/Pandu/blob/main/docs/YOL-HARITASI.md">
-          <h3 data-i18n="doc.road">Roadmap</h3>
-          <p data-i18n="doc.road.d">What comes next, in priority order, and the question each item answers.</p>
-          <span class="go" data-i18n="doc.read">Read (Turkish) →</span>
-        </a>
-      </div>
-      <div class="grid2">
-        <div class="card reveal"><h3 data-i18n="v1">Starting from the problem</h3><p data-i18n="v1.d">I try to write down who something is for and how I'd know it works before adding features.</p></div>
-        <div class="card reveal"><h3 data-i18n="v2">Writing down trade-offs</h3><p data-i18n="v2.d">Every decision costs something, and I'd like the cost to be on record next to the reason.</p></div>
-        <div class="card reveal"><h3 data-i18n="v3">Offline first</h3><p data-i18n="v3.d">Apps that work without an internet connection. Your data stays on your device unless you choose otherwise.</p></div>
-        <div class="card reveal"><h3 data-i18n="v4">Details people feel</h3><p data-i18n="v4.d">I treat haptics, Reduce Motion support, VoiceOver labels and Dark Mode as part of the feature.</p></div>
-      </div>
+      <h2 class="reveal" data-bind="process:title"></h2>
+      <p class="section-lead reveal" style="--d:.08s" data-bind="process:lead"></p>
+      <div class="grid3" id="documents"></div>
+      <div class="grid2" id="principles"></div>
     </div>
   </section>
 
   <section id="now">
     <div class="wrap">
-      <h2 class="reveal" data-i18n="now.title">Currently working on</h2>
-      <ul class="list">
-        <li class="reveal"><span class="dot"></span><div><strong>Pandu</strong> · <span data-i18n="now.1">A TestFlight build and observed play tests, following its roadmap.</span></div></li>
-        <li class="reveal"><span class="dot"></span><div><strong data-i18n="now.2t">Parking lot analysis</strong> · <span data-i18n="now.2">A computer-vision system that detects free parking spaces (graduation project).</span></div></li>
-        <li class="reveal"><span class="dot"></span><div><strong>Market Simulator</strong> · <span data-i18n="now.3">A 2D isometric pixel-art store simulation in Unity 6.</span></div></li>
-      </ul>
+      <h2 class="reveal" data-bind="about:now_title"></h2>
+      <ul class="list" id="now-list"></ul>
     </div>
   </section>
 
   <section id="about">
     <div class="wrap">
-      <h2 class="reveal" data-i18n="about.title">About</h2>
-      <p class="section-lead reveal" style="--d:.08s" data-i18n="about.lead">I'm a third-year Information Systems and Technologies student who likes taking an idea from a problem statement to a shipped app. Next, I'm aiming for a master's in Engineering Management and a path into product management.</p>
+      <h2 class="reveal" data-bind="about:title"></h2>
+      <p class="section-lead reveal" style="--d:.08s" data-bind="about:lead"></p>
       <div class="cols reveal" style="--d:.1s">
-        <div>
-          <h3 data-i18n="about.edu">Education</h3>
-          <ul>
-            <li><strong data-i18n="edu.1">B.Sc. Information Systems and Technologies</strong><br><span style="color:var(--muted)" data-i18n="edu.1d">Eastern Mediterranean University · in progress</span></li>
-            <li><strong data-i18n="edu.2">A.A.S. Computer Programming</strong><br><span style="color:var(--muted)" data-i18n="edu.2d">Ankara University · graduated</span></li>
-          </ul>
-        </div>
-        <div>
-          <h3 data-i18n="about.tools">Tools</h3>
-          <ul>
-            <li><strong data-i18n="tools.daily">Daily:</strong> Swift · SwiftUI · Xcode · Git</li>
-            <li><strong data-i18n="tools.also">Also:</strong> Python · C# · C/C++ · Java · SQL · Unity · Godot · Aseprite</li>
-          </ul>
-        </div>
-        <div>
-          <h3 data-i18n="about.certs">Certifications</h3>
-          <ul>
-            <li>Cisco CCNAv7: Introduction to Networks</li>
-            <li>Cisco IT Essentials</li>
-          </ul>
-        </div>
+        <div><h3 data-ui="about.edu">Education</h3><ul id="education"></ul></div>
+        <div><h3 data-ui="about.tools">Tools</h3><ul>
+          <li><strong data-ui="tools.daily">Daily:</strong> <span id="tools-daily"></span></li>
+          <li><strong data-ui="tools.also">Also:</strong> <span id="tools-also"></span></li></ul></div>
+        <div><h3 data-ui="about.certs">Certifications</h3><ul id="certs"></ul></div>
       </div>
     </div>
   </section>
 
   <section id="contact" class="contact">
     <div class="wrap">
-      <h2 class="reveal" data-i18n="contact.title">Let's talk</h2>
-      <p class="section-lead reveal" style="--d:.08s;"margin-left:auto;margin-right:auto" data-i18n="contact.lead">Internships, collaborations or feedback on one of my apps: my inbox is open.</p>
+      <h2 class="reveal" data-bind="site:contact.title"></h2>
+      <p class="section-lead reveal" style="--d:.08s;margin-left:auto;margin-right:auto" data-bind="site:contact.lead"></p>
       <div class="actions reveal" style="--d:.16s">
-        <a class="btn primary" href="mailto:aliyakar785@gmail.com">aliyakar785@gmail.com</a>
-        <a class="btn" href="https://www.linkedin.com/in/aliyakar0/">LinkedIn</a>
-        <a class="btn" href="https://github.com/aliyakarr9">GitHub</a>
+        <a class="btn primary" id="mail-btn"></a>
+        <a class="btn" data-href="linkedin">LinkedIn</a>
+        <a class="btn" data-href="github">GitHub</a>
       </div>
     </div>
   </section>
 </main>
 
 <footer>
-  <div class="wrap">© <span id="year">2026</span> Ali Yakar · <span data-i18n="footer">Built by hand, hosted on GitHub Pages.</span></div>
+  <div class="wrap">© <span id="year">2026</span> Ali Yakar · <span data-bind="site:footer"></span></div>
 </footer>
+
+<noscript><div class="wrap" style="padding:40px 24px"><p>Ali Yakar · iOS developer and aspiring product manager. This site needs JavaScript to show its content. You can also find me on <a href="https://github.com/aliyakarr9">GitHub</a> and <a href="https://www.linkedin.com/in/aliyakar0/">LinkedIn</a>.</p></div></noscript>
 
 <script>
 (function(){
-  var tr = {
-    "nav.projects":"Projeler","nav.process":"Çalışma şeklim","nav.about":"Hakkımda","nav.contact":"İletişim",
-    "hero.eyebrow":"iOS Geliştirici · Ürün Yönetimine İlerliyor",
-    "hero.hi":"Merhaba, ben",
-    "hero.lead":"Kendi uygulamalarımı tasarlıyor, geliştiriyor ve belgeliyorum. Hedefim ürün yönetimi.",
-    "hero.meta":"Doğu Akdeniz Üniversitesi Bilişim Sistemleri ve Teknolojileri öğrencisi · Ankara Üniversitesi Bilgisayar Programcılığı mezunu",
-    "hero.cta":"Projelerime göz at","hero.cv":"CV'yi indir",
-    "projects.title":"Geliştirdiklerim",
-    "projects.lead":"Her proje bir problemle başlıyor. Yaptıklarımın çoğu internetsiz çalışıyor ve veriniz cihazınızda kalıyor.",
-    "p.problem":"Problem","p.built":"Ne yaptım","p.tradeoff":"Bedeli","p.decision":"Karar","p.more":"GitHub'da incele →",
-    "pandu.problem":"Bir grup tabu oynamak istiyor ama kimse kutuyu getirmemiş.",
-    "pandu.built":"İki takım için telefonu elden ele dolaştırarak oynanan bir oyun: 7 pakette 3.200'den fazla kart. Hesap yok, internet yok, reklam yok, kilitli paket yok.",
-    "pandu.tradeoff":"İnternet olmadığı için kullanım verisi de yok. Başarıyı insanları oynarken izleyerek ölçmek gerekiyor.",
-    "breath.problem":"Sigarayı bırakanlar bunun kendilerine ne kazandırdığını görmek istiyor ve tek bir yanlış rakam bu güveni bozuyor.",
-    "breath.built":"Tasarrufu ve sağlık aşamalarını izleyen bir uygulama. Aşamalar Dünya Sağlık Örgütü, CDC ve NHS kaynaklarına dayanıyor.",
-    "breath.decision":"Tasarruf her fiyat dönemi için ayrı hesaplanıyor; zam geldiğinde geçmiş değişmiyor. Hesap yok, izleme yok.",
-    "notch.problem":"MacBook'un çentiği ekranda yer kaplıyor ama hiçbir işe yaramıyor.",
-    "notch.built":"Çentiği bir kontrol alanına çeviren uygulama: çalan parça, ses, zamanlayıcı, takvim ve AirDrop ile Dropbox destekli sürükle-bırak dosya rafı.",
-    "notch.decision":"Çentik ölçüsünü ekrandan okuyor, bu yüzden çentiksiz ekranlarda da çalışıyor.",
-    "focus.tag":"Masaüstü · Web",
-    "focus.problem":"Görevler, Pomodoro, alışkanlıklar ve ders programı genelde dört ayrı uygulamada duruyor.",
-    "focus.built":"Dördü tek bir yerde, üstüne verilerinizi düzenleyebilen bir yapay zekâ asistanı.",
-    "focus.decision":"Asistan yalnızca doğrulanmış eylemlerle işlem yapıyor ve yaptığı her değişiklik tek tıkla geri alınabiliyor.",
-    "process.title":"Bir ürün üzerinde nasıl çalışırım",
-    "process.lead":"Pandu için kodun yanında üç belge tutuyorum. Diğer projeler de aynı yapıya kavuşuyor.",
-    "doc.prd":"Ürün gereksinimleri","doc.prd.d":"Problem, hedef kullanıcı, kapsamın içi ve dışı, başarı ölçütleri ve açık riskler.",
-    "doc.dec":"Karar kaydı","doc.dec.d":"On iki ürün kararı; her birinin gerekçesi ve bedeliyle.",
-    "doc.road":"Yol haritası","doc.road.d":"Sırada ne var, hangi öncelikle ve her adım hangi soruyu yanıtlıyor.",
-    "doc.read":"Oku →",
-    "v1":"Problemden başlamak","v1.d":"Özellik eklemeden önce bir şeyin kimin için olduğunu ve işe yaradığını nasıl anlayacağımı yazmaya çalışıyorum.",
-    "v2":"Trade-off'ları yazmak","v2.d":"Her kararın bir bedeli var; o bedelin gerekçenin yanında kayıtlı durmasını istiyorum.",
-    "v3":"Önce çevrimdışı","v3.d":"İnternetsiz çalışan uygulamalar. Siz başka türlü seçmedikçe veriniz cihazınızda kalır.",
-    "v4":"Hissedilen detaylar","v4.d":"Titreşim, Hareketi Azalt desteği, VoiceOver etiketleri ve Koyu Mod'u özelliğin bir parçası sayıyorum.",
-    "now.title":"Şu an üzerinde çalıştıklarım",
-    "now.1":"Yol haritasındaki sırayla TestFlight sürümü ve gözlemli oyun testleri.",
-    "now.2t":"Otopark analizi","now.2":"Boş park yerlerini tespit eden bilgisayarlı görü sistemi (bitirme projesi).",
-    "now.3":"Unity 6 ile 2D izometrik piksel-art mağaza simülasyonu.",
-    "about.title":"Hakkımda",
-    "about.lead":"Bilişim Sistemleri ve Teknolojileri 3. sınıf öğrencisiyim. Bir fikri problem tanımından yayınlanmış bir uygulamaya kadar götürmeyi seviyorum. Sıradaki hedefim Engineering Management yüksek lisansı ve ürün yönetiminde bir kariyer.",
-    "about.edu":"Eğitim","about.tools":"Araçlar","about.certs":"Sertifikalar",
-    "edu.1":"Bilişim Sistemleri ve Teknolojileri (Lisans)","edu.1d":"Doğu Akdeniz Üniversitesi · devam ediyor",
-    "edu.2":"Bilgisayar Programcılığı (Önlisans)","edu.2d":"Ankara Üniversitesi · mezun",
-    "tools.daily":"Her gün:","tools.also":"Ayrıca:",
-    "contact.title":"Konuşalım",
-    "contact.lead":"Staj, iş birliği ya da uygulamalarımdan biri hakkında geri bildirim: kapım açık.",
-    "pandu.tagline":"Kutusuz tabu.","breath.tagline":"Bırakmanın sana neler kazandırdığını gör.","notch.tagline":"Çentiğin sonunda bir işe yarıyor.","focus.tagline":"Dört uygulama, tek yer.","p.stack":"Kaputun altında",
-    "footer":"Elle yazıldı, GitHub Pages'te yayında.",
-    "s.1":"baştan sona geliştirilmiş uygulama","s.2":"Pandu için yazılmış kart","s.3":"kayıt altındaki ürün kararı","s.4":"uygulamalarımdaki izleyici sayısı"
+  var UI = {
+    en: {"nav.projects":"Projects","nav.process":"How I work","nav.about":"About","nav.contact":"Contact","hero.cta":"See my work","hero.cv":"Download CV",
+         "about.edu":"Education","about.tools":"Tools","about.certs":"Certifications","tools.daily":"Daily:","tools.also":"Also:",
+         "stack":"Under the hood","more":"View project →",
+         "title":"Ali Yakar · iOS Developer & Aspiring Product Manager"},
+    tr: {"nav.projects":"Projeler","nav.process":"Çalışma şeklim","nav.about":"Hakkımda","nav.contact":"İletişim","hero.cta":"Projelerime göz at","hero.cv":"CV'yi indir",
+         "about.edu":"Eğitim","about.tools":"Araçlar","about.certs":"Sertifikalar","tools.daily":"Her gün:","tools.also":"Ayrıca:",
+         "stack":"Kaputun altında","more":"Projeyi incele →",
+         "title":"Ali Yakar · iOS Geliştirici ve Ürün Yönetimi Adayı"}
   };
-  var nodes = document.querySelectorAll("[data-i18n]");
-  var en = {};
-  nodes.forEach(function(n){ en[n.dataset.i18n] = n.textContent; });
-  var titles = {en: document.title, tr: "Ali Yakar · iOS Geliştirici ve Ürün Yönetimi Adayı"};
+  var lang = "en";
+  try { lang = localStorage.getItem("lang") || ""; } catch (e) {}
+  if (lang !== "en" && lang !== "tr") lang = (navigator.language || "").toLowerCase().indexOf("tr") === 0 ? "tr" : "en";
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  function setLang(lang){
-    var dict = lang === "tr" ? tr : en;
-    nodes.forEach(function(n){ var v = dict[n.dataset.i18n]; if (v) n.textContent = v; });
+  // ---------- tiny DOM helpers (text only, never HTML) ----------
+  function el(tag, cls, text){ var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
+  function bi(node, obj, key){ // bilingual text from key_en / key_tr
+    obj = obj || {};
+    node.dataset.en = obj[key + "_en"] || ""; node.dataset.tr = obj[key + "_tr"] || node.dataset.en;
+    node.textContent = node.dataset[lang]; return node;
+  }
+  function ui(node, key){ node.dataset.ui = key; node.textContent = UI[lang][key]; return node; }
+  function get(obj, path){ return path.split(".").reduce(function(o, k){ return o ? o[k] : undefined; }, obj); }
+  function safeUrl(u){ return /^(https?:\/\/|mailto:|\/)/i.test(u || "") ? u : "#"; }
+  function arr(a){ return Array.isArray(a) ? a : []; }
+
+  function applyLang(){
     document.documentElement.lang = lang;
-    document.title = titles[lang];
-    document.querySelectorAll(".lang button").forEach(function(b){
-      b.setAttribute("aria-pressed", b.dataset.lang === lang ? "true" : "false");
+    document.title = UI[lang].title;
+    document.querySelectorAll("[data-en]").forEach(function(n){ n.textContent = n.dataset[lang]; });
+    document.querySelectorAll("[data-ui]").forEach(function(n){ n.textContent = UI[lang][n.dataset.ui]; });
+    document.querySelectorAll(".lang button").forEach(function(b){ b.setAttribute("aria-pressed", b.dataset.lang === lang ? "true" : "false"); });
+    document.querySelectorAll("[data-count]").forEach(function(n){ if (n._done) n.textContent = fmt(+n.dataset.count) + (n.dataset.suffix || ""); });
+  }
+  document.querySelectorAll(".lang button").forEach(function(b){
+    b.addEventListener("click", function(){ lang = b.dataset.lang; try { localStorage.setItem("lang", lang); } catch (e) {} applyLang(); });
+  });
+  function fmt(n){ return n.toLocaleString(lang === "tr" ? "tr-TR" : "en-US"); }
+
+  // ---------- render ----------
+  function render(D){
+    var site = D.site || {}, c = site.contact || {};
+    document.querySelectorAll("[data-bind]").forEach(function(n){
+      var p = n.dataset.bind.split(":"), path = p[1].split("."), key = path.pop();
+      bi(n, path.length ? get(D[p[0]], path.join(".")) : D[p[0]], key);
     });
-    try { localStorage.setItem("lang", lang); } catch (e) {}
+    document.querySelectorAll("[data-text]").forEach(function(n){ var p = n.dataset.text.split(":"); n.textContent = get(D[p[0]], p[1]) || ""; });
+    document.querySelectorAll("[data-href]").forEach(function(n){ n.href = safeUrl(c[n.dataset.href]); });
+    var mail = document.getElementById("mail-btn"); mail.textContent = c.email || ""; mail.href = "mailto:" + (c.email || "");
+    if (c.cv){ var cv = document.getElementById("cv-btn"); cv.href = safeUrl(c.cv); cv.hidden = false; }
+
+    var stats = document.getElementById("stats");
+    arr(site.stats).forEach(function(s){
+      var d = el("div", "stat"), b = el("b", null, "0");
+      b.dataset.count = +s.value || 0; b.dataset.suffix = s.suffix || "";
+      d.appendChild(b); d.appendChild(bi(el("span"), s, "label")); stats.appendChild(d);
+    });
+
+    var stories = document.getElementById("stories");
+    arr(D.projects).forEach(function(p, pi){
+      var steps = arr(p.steps), shots = arr(p.screenshots), n = steps.length + 2;
+      var st = el("div", "story"); st.id = "project-" + (pi + 1);
+      st.style.setProperty("--n", n); st.style.setProperty("--tint", p.color1 || "#0a66ff"); st.style.setProperty("--tint2", p.color2 || "#8c52ff");
+      var sticky = el("div", "sticky"), stage = el("div", "stage"), tint = el("div", "tint");
+      var kind = ["phone","mac","browser"].indexOf(p.device) >= 0 ? p.device : "phone";
+      var dev = el("div", "device " + kind), screen = el("div", "screen");
+      shots.forEach(function(src, i){ var im = new Image(); im.src = safeUrl(src); im.alt = (p.name || "") + " " + (i + 1); im.decoding = "async"; if (i === 0) im.className = "on"; screen.appendChild(im); });
+      if (kind === "phone") dev.appendChild(screen);
+      else { var bz = el("div", "bezel");
+        if (kind === "browser"){ var bar = el("div", "bar"); bar.appendChild(el("i")); bar.appendChild(el("i")); bar.appendChild(el("i")); bz.appendChild(bar); }
+        bz.appendChild(screen); dev.appendChild(bz); if (kind === "mac") dev.appendChild(el("div", "base")); }
+      stage.appendChild(tint); stage.appendChild(dev);
+
+      var copy = el("div", "copy");
+      var s0 = el("div", "step on");
+      s0.appendChild(bi(el("span", "tag"), p, "platform")); s0.appendChild(el("h3", "big", p.name || "")); s0.appendChild(bi(el("p", "tagline"), p, "tagline"));
+      copy.appendChild(s0);
+      steps.forEach(function(s){ var d = el("div", "step"); d.appendChild(bi(el("p", "label"), s, "label")); d.appendChild(bi(el("p", "statement"), s, "text")); copy.appendChild(d); });
+      var last = el("div", "step"); last.appendChild(ui(el("p", "label"), "stack"));
+      var chips = el("div", "stack big-stack"); arr(p.stack).forEach(function(t){ chips.appendChild(el("span", null, t)); }); last.appendChild(chips);
+      if (p.link){ var a = el("a", "btn primary repo"); a.href = safeUrl(p.link); a.appendChild(ui(el("span"), "more")); last.appendChild(a); }
+      copy.appendChild(last);
+
+      var dots = el("div", "dots"); dots.setAttribute("aria-hidden", "true");
+      for (var i = 0; i < n; i++){ var b = el("button"); b.type = "button"; b.tabIndex = -1; if (i === 0) b.className = "on"; dots.appendChild(b); }
+      sticky.appendChild(stage); sticky.appendChild(copy); sticky.appendChild(dots); st.appendChild(sticky); stories.appendChild(st);
+    });
+
+    var docs = document.getElementById("documents");
+    arr((D.process || {}).documents).forEach(function(d){
+      var a = el("a", "card reveal"); a.href = safeUrl(d.link);
+      a.appendChild(bi(el("h3"), d, "title")); a.appendChild(bi(el("p"), d, "text")); a.appendChild(bi(el("span", "go"), d, "link_label")); docs.appendChild(a);
+    });
+    var pr = document.getElementById("principles");
+    arr((D.process || {}).principles).forEach(function(d){
+      var c2 = el("div", "card reveal"); c2.appendChild(bi(el("h3"), d, "title")); c2.appendChild(bi(el("p"), d, "text")); pr.appendChild(c2);
+    });
+
+    var A = D.about || {}, now = document.getElementById("now-list");
+    arr(A.now).forEach(function(d){
+      var li = el("li", "reveal"), box = el("div"); li.appendChild(el("span", "dot"));
+      box.appendChild(bi(el("strong"), d, "title")); box.appendChild(document.createTextNode(" · ")); box.appendChild(bi(el("span"), d, "text"));
+      li.appendChild(box); now.appendChild(li);
+    });
+    var edu = document.getElementById("education");
+    arr(A.education).forEach(function(d){
+      var li = el("li"); li.appendChild(bi(el("strong"), d, "title")); li.appendChild(el("br"));
+      var sp = bi(el("span"), d, "detail"); sp.style.color = "var(--muted)"; li.appendChild(sp); edu.appendChild(li);
+    });
+    document.getElementById("tools-daily").textContent = arr(A.tools_daily).join(" · ");
+    document.getElementById("tools-also").textContent = arr(A.tools_also).join(" · ");
+    var certs = document.getElementById("certs"); arr(A.certifications).forEach(function(t){ certs.appendChild(el("li", null, t)); });
+
+    applyLang();
+    motion();
   }
 
-  var saved = null;
-  try { saved = localStorage.getItem("lang"); } catch (e) {}
-  var initial = saved || ((navigator.language || "").toLowerCase().indexOf("tr") === 0 ? "tr" : "en");
-  if (initial !== "en") setLang(initial);
-  document.querySelectorAll(".lang button").forEach(function(b){
-    b.addEventListener("click", function(){ setLang(b.dataset.lang); });
-  });
+  // ---------- motion ----------
+  function countUp(n){
+    var target = +n.dataset.count, suf = n.dataset.suffix || "";
+    if (reduce || target === 0){ n.textContent = fmt(target) + suf; n._done = true; return; }
+    var t0 = null, dur = 1400;
+    function step(t){ if (!t0) t0 = t; var k = Math.min(1, (t - t0) / dur); k = 1 - Math.pow(1 - k, 3);
+      n.textContent = fmt(Math.round(target * k)) + suf; if (k < 1) requestAnimationFrame(step); else n._done = true; }
+    requestAnimationFrame(step);
+  }
+  function motion(){
+    if ("IntersectionObserver" in window){
+      var io = new IntersectionObserver(function(entries){
+        entries.forEach(function(e){ if (!e.isIntersecting) return;
+          e.target.classList.add("in"); e.target.querySelectorAll("[data-count]").forEach(countUp); io.unobserve(e.target); });
+      }, {threshold:.15, rootMargin:"0px 0px -40px 0px"});
+      document.querySelectorAll(".reveal").forEach(function(n){ io.observe(n); });
+      var links = {};
+      document.querySelectorAll('.nav-links a[href^="#"]').forEach(function(a){ links[a.getAttribute("href").slice(1)] = a; });
+      var navIO = new IntersectionObserver(function(entries){
+        entries.forEach(function(e){ var a = links[e.target.id]; if (!a || !e.isIntersecting) return;
+          Object.keys(links).forEach(function(k){ links[k].classList.remove("active"); }); a.classList.add("active"); });
+      }, {rootMargin:"-45% 0px -50% 0px"});
+      Object.keys(links).forEach(function(id){ var s = document.getElementById(id); if (s) navIO.observe(s); });
+    } else {
+      document.querySelectorAll(".reveal").forEach(function(n){ n.classList.add("in"); });
+      document.querySelectorAll("[data-count]").forEach(countUp);
+    }
+
+    var bar = document.querySelector(".progress"), head = document.querySelector("header");
+    var stories = [].slice.call(document.querySelectorAll(".story"));
+    stories.forEach(function(st){
+      st._steps = st.querySelectorAll(".step"); st._imgs = st.querySelectorAll(".screen img"); st._dots = st.querySelectorAll(".dots button");
+      st._dev = st.querySelector(".device"); st._tint = st.querySelector(".tint"); st._idx = 0;
+      st._dots.forEach(function(d, i){ d.addEventListener("click", function(){
+        var total = st.offsetHeight - window.innerHeight;
+        window.scrollTo({top: st.offsetTop + total * (i + 0.5) / st._steps.length, behavior: reduce ? "auto" : "smooth"}); }); });
+    });
+    function ease(t){ return 1 - Math.pow(1 - t, 3); }
+    function frame(){
+      var h = document.documentElement, max = h.scrollHeight - h.clientHeight, vh = window.innerHeight;
+      bar.style.transform = "scaleX(" + (max > 0 ? h.scrollTop / max : 0) + ")";
+      head.classList.toggle("scrolled", h.scrollTop > 8);
+      stories.forEach(function(st){
+        var r = st.getBoundingClientRect(); if (r.bottom < -vh || r.top > vh * 1.5) return;
+        var total = st.offsetHeight - vh, n = st._steps.length;
+        var p = Math.min(1, Math.max(0, -r.top / total)), idx = Math.min(n - 1, Math.floor(p * n));
+        if (idx !== st._idx){
+          var shot = st._imgs.length ? Math.min(st._imgs.length - 1, Math.round(idx * (st._imgs.length - 1) / Math.max(1, n - 1))) : 0;
+          st._steps.forEach(function(e, i){ e.classList.toggle("on", i === idx); e.classList.toggle("past", i < idx); });
+          st._imgs.forEach(function(e, i){ e.classList.toggle("on", i === shot); });
+          st._dots.forEach(function(e, i){ e.classList.toggle("on", i === idx); });
+          st._idx = idx;
+        }
+        if (!reduce){
+          var enter = ease(Math.min(1, Math.max(0, 1 - r.top / vh))), leave = Math.min(1, Math.max(0, (-r.top - total) / vh));
+          st._dev.style.setProperty("--s", (0.82 + 0.18 * enter - 0.06 * leave).toFixed(4));
+          st._dev.style.setProperty("--y", ((1 - enter) * 90).toFixed(1) + "px");
+          st._tint.style.setProperty("--glow", (0.7 + 0.3 * enter + 0.15 * Math.sin(p * Math.PI)).toFixed(3));
+        }
+      });
+      ticking = false;
+    }
+    var ticking = false;
+    window.addEventListener("scroll", function(){ if (!ticking){ ticking = true; requestAnimationFrame(frame); } }, {passive:true});
+    window.addEventListener("resize", frame);
+    frame();
+  }
 
   document.getElementById("year").textContent = new Date().getFullYear();
 
-
-  // ---------- motion ----------
-  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var fmt = function(n){ return n.toLocaleString(document.documentElement.lang === "tr" ? "tr-TR" : "en-US"); };
-
-  function countUp(el){
-    var target = +el.dataset.count, suf = el.dataset.suffix || "";
-    if (reduce || target === 0){ el.textContent = fmt(target) + suf; return; }
-    var t0 = null, dur = 1400;
-    function step(t){ if(!t0) t0 = t; var k = Math.min(1,(t-t0)/dur); k = 1 - Math.pow(1-k,3);
-      el.textContent = fmt(Math.round(target*k)) + suf; if (k < 1) requestAnimationFrame(step); }
-    requestAnimationFrame(step);
-  }
-
-  if ("IntersectionObserver" in window){
-    var io = new IntersectionObserver(function(entries){
-      entries.forEach(function(e){
-        if (!e.isIntersecting) return;
-        e.target.classList.add("in");
-        e.target.querySelectorAll("[data-count]").forEach(countUp);
-        io.unobserve(e.target);
-      });
-    }, {threshold:.15, rootMargin:"0px 0px -40px 0px"});
-    document.querySelectorAll(".reveal").forEach(function(el){ io.observe(el); });
-
-    // active nav link
-    var links = {};
-    document.querySelectorAll('.nav-links a[href^="#"]').forEach(function(a){ links[a.getAttribute("href").slice(1)] = a; });
-    var navIO = new IntersectionObserver(function(entries){
-      entries.forEach(function(e){
-        var a = links[e.target.id]; if (!a) return;
-        if (e.isIntersecting){ Object.values(links).forEach(function(l){ l.classList.remove("active"); }); a.classList.add("active"); }
-      });
-    }, {rootMargin:"-45% 0px -50% 0px"});
-    Object.keys(links).forEach(function(id){ var s = document.getElementById(id); if (s) navIO.observe(s); });
-  } else {
-    document.querySelectorAll(".reveal").forEach(function(el){ el.classList.add("in"); });
-  }
-
-  // scroll progress, header shadow, phone parallax
-  var bar = document.querySelector(".progress"), head = document.querySelector("header");
-  var pars = [].slice.call(document.querySelectorAll("[data-parallax]"));
-  var ticking = false;
-  function onScroll(){
-    var h = document.documentElement, max = h.scrollHeight - h.clientHeight;
-    bar.style.transform = "scaleX(" + (max > 0 ? h.scrollTop / max : 0) + ")";
-    head.classList.toggle("scrolled", h.scrollTop > 8);
-    if (!reduce && window.innerWidth > 820){
-      pars.forEach(function(p){
-        var r = p.getBoundingClientRect(), vh = window.innerHeight;
-        if (r.bottom < 0 || r.top > vh) return;
-        var k = (r.top + r.height/2 - vh/2) / vh; // -1..1
-        var imgs = p.querySelectorAll("img");
-        if (imgs[0]) imgs[0].style.transform = "translateY(" + (k*30) + "px)";
-        if (imgs[1]) imgs[1].style.transform = "translateY(" + (k*-50) + "px)";
-      });
-    }
-    ticking = false;
-  }
-  window.addEventListener("scroll", function(){ if (!ticking){ ticking = true; requestAnimationFrame(onScroll); } }, {passive:true});
-  window.addEventListener("resize", onScroll);
-  onScroll();
-
-
-  // ---------- product stories ----------
-  var stories = [].slice.call(document.querySelectorAll(".story"));
-  stories.forEach(function(st){
-    st._steps = st.querySelectorAll(".step");
-    st._imgs = st.querySelectorAll(".screen img");
-    st._dots = st.querySelectorAll(".dots button");
-    st._dev = st.querySelector(".device");
-    st._tint = st.querySelector(".tint");
-    st._idx = 0;
-    st._dots.forEach(function(d, i){
-      d.addEventListener("click", function(){
-        var total = st.offsetHeight - window.innerHeight;
-        window.scrollTo({top: st.offsetTop + total * (i + 0.5) / st._steps.length, behavior: reduce ? "auto" : "smooth"});
-      });
-    });
+  // ---------- load content ----------
+  var files = ["site", "projects", "process", "about"];
+  Promise.all(files.map(function(f){
+    return fetch("data/" + f + ".json", {cache: "no-cache"}).then(function(r){ if (!r.ok) throw new Error(f); return r.json(); });
+  })).then(function(res){
+    var D = {}; files.forEach(function(f, i){ D[f] = res[i]; }); render(D);
+  }).catch(function(){
+    document.querySelectorAll(".reveal").forEach(function(n){ n.classList.add("in"); });
+    document.querySelector(".lead").textContent = "Content could not be loaded. Please refresh the page.";
   });
-  function ease(t){ return 1 - Math.pow(1 - t, 3); }
-  function updateStories(){
-    var vh = window.innerHeight;
-    stories.forEach(function(st){
-      var r = st.getBoundingClientRect();
-      if (r.bottom < -vh || r.top > vh * 1.5) return;
-      var total = st.offsetHeight - vh, n = st._steps.length;
-      var p = Math.min(1, Math.max(0, -r.top / total));
-      var idx = Math.min(n - 1, Math.floor(p * n));
-      if (idx !== st._idx){
-        st._steps.forEach(function(el, i){ el.classList.toggle("on", i === idx); el.classList.toggle("past", i < idx); });
-        st._imgs.forEach(function(el, i){ el.classList.toggle("on", i === Math.min(idx, st._imgs.length - 1)); });
-        st._dots.forEach(function(el, i){ el.classList.toggle("on", i === idx); });
-        st._idx = idx;
-      }
-      if (!reduce){
-        var enter = ease(Math.min(1, Math.max(0, 1 - r.top / vh)));
-        var leave = Math.min(1, Math.max(0, (-r.top - total) / vh));
-        st._dev.style.setProperty("--s", (0.82 + 0.18 * enter - 0.06 * leave).toFixed(4));
-        st._dev.style.setProperty("--y", ((1 - enter) * 90).toFixed(1) + "px");
-        st._tint.style.setProperty("--glow", (0.7 + 0.3 * enter + 0.15 * Math.sin(p * Math.PI)).toFixed(3));
-      }
-    });
-  }
-  window.addEventListener("scroll", function(){ requestAnimationFrame(updateStories); }, {passive:true});
-  window.addEventListener("resize", updateStories);
-  updateStories();
-
-  // Show the CV button only when cv.pdf exists
-  fetch("cv.pdf", {method: "HEAD"}).then(function(r){
-    if (r.ok) document.getElementById("cv-btn").hidden = false;
-  }).catch(function(){});
 })();
 </script>
 </body>

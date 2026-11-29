@@ -1,0 +1,180 @@
+[
+  {
+    "name": "Pandu",
+    "platform_en": "iOS",
+    "platform_tr": "iOS",
+    "device": "phone",
+    "color1": "#7b61ff",
+    "color2": "#ffd23f",
+    "link": "https://github.com/aliyakarr9/Pandu",
+    "tagline_en": "Taboo, without the box.",
+    "tagline_tr": "Kutusuz tabu.",
+    "steps": [
+      {
+        "label_en": "Problem",
+        "label_tr": "Problem",
+        "text_en": "A group wants to play a taboo-style word game and nobody brought the box.",
+        "text_tr": "Bir grup tabu oynamak istiyor ama kimse kutuyu getirmemiş."
+      },
+      {
+        "label_en": "What I built",
+        "label_tr": "Ne yaptım",
+        "text_en": "A pass-the-phone game for two teams with 3,200+ cards in 7 packs. No account, no network, no ads, no locked packs.",
+        "text_tr": "İki takım için telefonu elden ele dolaştırarak oynanan bir oyun: 7 pakette 3.200'den fazla kart. Hesap yok, internet yok, reklam yok, kilitli paket yok."
+      },
+      {
+        "label_en": "Trade-off",
+        "label_tr": "Bedeli",
+        "text_en": "With no network there is no usage data, so success has to be measured by watching people play.",
+        "text_tr": "İnternet olmadığı için kullanım verisi de yok. Başarıyı insanları oynarken izleyerek ölçmek gerekiyor."
+      }
+    ],
+    "stack": [
+      "SwiftUI",
+      "MVVM",
+      "JSON content packs",
+      "Haptics",
+      "Canvas"
+    ],
+    "screenshots": [
+      "/assets/story/pandu-paketler.webp",
+      "/assets/story/pandu-kurulum.webp",
+      "/assets/story/pandu-oyun.webp",
+      "/assets/story/pandu-sira-devri.webp",
+      "/assets/story/pandu-kazanan.webp"
+    ]
+  },
+  {
+    "name": "BreathNew",
+    "platform_en": "iOS",
+    "platform_tr": "iOS",
+    "device": "phone",
+    "color1": "#34c759",
+    "color2": "#5ac8fa",
+    "link": "https://github.com/aliyakarr9/BreathNewV2-iOS",
+    "tagline_en": "See what quitting gives you back.",
+    "tagline_tr": "Bırakmanın sana neler kazandırdığını gör.",
+    "steps": [
+      {
+        "label_en": "Problem",
+        "label_tr": "Problem",
+        "text_en": "People who quit smoking want to see what it has given them, and a wrong number breaks that trust.",
+        "text_tr": "Sigarayı bırakanlar bunun kendilerine ne kazandırdığını görmek istiyor ve tek bir yanlış rakam bu güveni bozuyor."
+      },
+      {
+        "label_en": "What I built",
+        "label_tr": "Ne yaptım",
+        "text_en": "A tracker for savings and health milestones, with milestones sourced from WHO, CDC and NHS.",
+        "text_tr": "Tasarrufu ve sağlık aşamalarını izleyen bir uygulama. Aşamalar Dünya Sağlık Örgütü, CDC ve NHS kaynaklarına dayanıyor."
+      },
+      {
+        "label_en": "Decision",
+        "label_tr": "Karar",
+        "text_en": "Savings are calculated per price period, so a price increase never rewrites the past. No account and no tracking.",
+        "text_tr": "Tasarruf her fiyat dönemi için ayrı hesaplanıyor; zam geldiğinde geçmiş değişmiyor. Hesap yok, izleme yok."
+      }
+    ],
+    "stack": [
+      "SwiftUI",
+      "MVVM",
+      "String Catalogs (TR/EN)",
+      "Local notifications"
+    ],
+    "screenshots": [
+      "/assets/story/breathnew-ozet.webp",
+      "/assets/story/breathnew-saglik.webp",
+      "/assets/story/breathnew-rozetler.webp",
+      "/assets/story/breathnew-fiyat-gecmisi.webp",
+      "/assets/story/breathnew-zam-ekleme.webp"
+    ]
+  },
+  {
+    "name": "DynamicNotch",
+    "platform_en": "macOS",
+    "platform_tr": "macOS",
+    "device": "mac",
+    "color1": "#8e8e93",
+    "color2": "#0a84ff",
+    "link": "https://github.com/aliyakarr9/DynamicNotch",
+    "tagline_en": "Your notch, finally useful.",
+    "tagline_tr": "Çentiğin sonunda bir işe yarıyor.",
+    "steps": [
+      {
+        "label_en": "Problem",
+        "label_tr": "Problem",
+        "text_en": "The MacBook notch takes up screen space and does nothing.",
+        "text_tr": "MacBook'un çentiği ekranda yer kaplıyor ama hiçbir işe yaramıyor."
+      },
+      {
+        "label_en": "What I built",
+        "label_tr": "Ne yaptım",
+        "text_en": "A control surface in the notch: now playing, volume, timer, calendar, and a drag-and-drop file shelf with AirDrop and Dropbox.",
+        "text_tr": "Çentiği bir kontrol alanına çeviren uygulama: çalan parça, ses, zamanlayıcı, takvim ve AirDrop ile Dropbox destekli sürükle-bırak dosya rafı."
+      },
+      {
+        "label_en": "Decision",
+        "label_tr": "Karar",
+        "text_en": "It reads the notch size from the screen, so it also works on displays without a notch.",
+        "text_tr": "Çentik ölçüsünü ekrandan okuyor, bu yüzden çentiksiz ekranlarda da çalışıyor."
+      }
+    ],
+    "stack": [
+      "SwiftUI + AppKit",
+      "NSPanel",
+      "@Observable",
+      "Dropbox OAuth (PKCE)"
+    ],
+    "screenshots": [
+      "/assets/story/notch-kapali-muzik.webp",
+      "/assets/story/notch-sahne.webp",
+      "/assets/story/notch-raf.webp",
+      "/assets/story/notch-video.webp",
+      "/assets/story/notch-zamanlayici.webp"
+    ]
+  },
+  {
+    "name": "FocusFlow Pro",
+    "platform_en": "Desktop · Web",
+    "platform_tr": "Masaüstü · Web",
+    "device": "browser",
+    "color1": "#ff7a45",
+    "color2": "#ffb340",
+    "link": "https://github.com/aliyakarr9/FocusFlowPro",
+    "tagline_en": "Four apps, one place.",
+    "tagline_tr": "Dört uygulama, tek yer.",
+    "steps": [
+      {
+        "label_en": "Problem",
+        "label_tr": "Problem",
+        "text_en": "Tasks, Pomodoro, habits and a class schedule usually live in four different apps.",
+        "text_tr": "Görevler, Pomodoro, alışkanlıklar ve ders programı genelde dört ayrı uygulamada duruyor."
+      },
+      {
+        "label_en": "What I built",
+        "label_tr": "Ne yaptım",
+        "text_en": "One place for all four, plus an AI assistant that can edit your data.",
+        "text_tr": "Dördü tek bir yerde, üstüne verilerinizi düzenleyebilen bir yapay zekâ asistanı."
+      },
+      {
+        "label_en": "Decision",
+        "label_tr": "Karar",
+        "text_en": "The assistant only acts through validated actions, and every change it makes can be undone with one click.",
+        "text_tr": "Asistan yalnızca doğrulanmış eylemlerle işlem yapıyor ve yaptığı her değişiklik tek tıkla geri alınabiliyor."
+      }
+    ],
+    "stack": [
+      "Python",
+      "Flask",
+      "Vanilla JS",
+      "Gemini API",
+      "pywebview"
+    ],
+    "screenshots": [
+      "/assets/story/focus-bugun.webp",
+      "/assets/story/focus-ders-programi.webp",
+      "/assets/story/focus-pomodoro.webp",
+      "/assets/story/focus-asistan.webp",
+      "/assets/story/focus-analiz.webp"
+    ]
+  }
+]

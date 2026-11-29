@@ -1,0 +1,61 @@
+{
+  "title_en": "How I work on a product",
+  "title_tr": "Bir ürün üzerinde nasıl çalışırım",
+  "lead_en": "For Pandu I keep three documents next to the code. The other projects are getting the same treatment.",
+  "lead_tr": "Pandu için kodun yanında üç belge tutuyorum. Diğer projeler de aynı yapıya kavuşuyor.",
+  "documents": [
+    {
+      "title_en": "Product requirements",
+      "title_tr": "Ürün gereksinimleri",
+      "text_en": "The problem, who it's for, what's in and out of scope, success metrics and open risks.",
+      "text_tr": "Problem, hedef kullanıcı, kapsamın içi ve dışı, başarı ölçütleri ve açık riskler.",
+      "link_label_en": "Read (Turkish) →",
+      "link_label_tr": "Oku →",
+      "link": "https://github.com/aliyakarr9/Pandu/blob/main/docs/PRD.md"
+    },
+    {
+      "title_en": "Decision log",
+      "title_tr": "Karar kaydı",
+      "text_en": "Twelve product decisions, each with the reason behind it and what it cost.",
+      "text_tr": "On iki ürün kararı; her birinin gerekçesi ve bedeliyle.",
+      "link_label_en": "Read (Turkish) →",
+      "link_label_tr": "Oku →",
+      "link": "https://github.com/aliyakarr9/Pandu/blob/main/docs/KARARLAR.md"
+    },
+    {
+      "title_en": "Roadmap",
+      "title_tr": "Yol haritası",
+      "text_en": "What comes next, in priority order, and the question each item answers.",
+      "text_tr": "Sırada ne var, hangi öncelikle ve her adım hangi soruyu yanıtlıyor.",
+      "link_label_en": "Read (Turkish) →",
+      "link_label_tr": "Oku →",
+      "link": "https://github.com/aliyakarr9/Pandu/blob/main/docs/YOL-HARITASI.md"
+    }
+  ],
+  "principles": [
+    {
+      "title_en": "Starting from the problem",
+      "title_tr": "Problemden başlamak",
+      "text_en": "I try to write down who something is for and how I'd know it works before adding features.",
+      "text_tr": "Özellik eklemeden önce bir şeyin kimin için olduğunu ve işe yaradığını nasıl anlayacağımı yazmaya çalışıyorum."
+    },
+    {
+      "title_en": "Writing down trade-offs",
+      "title_tr": "Trade-off'ları yazmak",
+      "text_en": "Every decision costs something, and I'd like the cost to be on record next to the reason.",
+      "text_tr": "Her kararın bir bedeli var; o bedelin gerekçenin yanında kayıtlı durmasını istiyorum."
+    },
+    {
+      "title_en": "Offline first",
+      "title_tr": "Önce çevrimdışı",
+      "text_en": "Apps that work without an internet connection. Your data stays on your device unless you choose otherwise.",
+      "text_tr": "İnternetsiz çalışan uygulamalar. Siz başka türlü seçmedikçe veriniz cihazınızda kalır."
+    },
+    {
+      "title_en": "Details people feel",
+      "title_tr": "Hissedilen detaylar",
+      "text_en": "I treat haptics, Reduce Motion support, VoiceOver labels and Dark Mode as part of the feature.",
+      "text_tr": "Titreşim, Hareketi Azalt desteği, VoiceOver etiketleri ve Koyu Mod'u özelliğin bir parçası sayıyorum."
+    }
+  ]
+}

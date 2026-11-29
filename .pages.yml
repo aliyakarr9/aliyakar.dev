@@ -1,0 +1,178 @@
+media:
+  input: assets
+  output: /assets
+  rename: safe
+  categories: [image, document]
+
+content:
+  - name: projects
+    label: Projeler
+    type: file
+    path: data/projects.json
+    format: json
+    list:
+      collapsible:
+        collapsed: true
+        summary: "{name}"
+    fields:
+      - { name: name, label: Proje adı, type: string, required: true }
+      - { name: tagline_tr, label: Slogan (TR), type: string }
+      - { name: tagline_en, label: Slogan (EN), type: string }
+      - { name: platform_tr, label: Platform etiketi (TR), type: string }
+      - { name: platform_en, label: Platform etiketi (EN), type: string }
+      - name: device
+        label: Cihaz çerçevesi
+        type: select
+        options:
+          values:
+            - { value: phone, label: iPhone }
+            - { value: mac, label: MacBook }
+            - { value: browser, label: Tarayıcı penceresi }
+      - { name: color1, label: Renk 1 (hex), type: string, description: "Örnek: #7b61ff" }
+      - { name: color2, label: Renk 2 (hex), type: string }
+      - { name: link, label: Proje linki, type: string, description: GitHub ya da App Store adresi }
+      - name: screenshots
+        label: Ekran görüntüleri
+        type: image
+        list: true
+        description: Kaydırdıkça sırayla gösterilir. iPhone için dikey, diğerleri için yatay görsel kullan.
+      - name: steps
+        label: Hikâye adımları
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{label_tr}"
+        fields:
+          - { name: label_tr, label: Başlık (TR), type: string, description: "Örnek: Problem, Ne yaptım, Karar" }
+          - { name: label_en, label: Başlık (EN), type: string }
+          - { name: text_tr, label: Metin (TR), type: text }
+          - { name: text_en, label: Metin (EN), type: text }
+      - { name: stack, label: Teknolojiler, type: string, list: true }
+
+  - name: site
+    label: Ana sayfa ve iletişim
+    type: file
+    path: data/site.json
+    format: json
+    fields:
+      - name: hero
+        label: Açılış bölümü
+        type: object
+        fields:
+          - { name: eyebrow_tr, label: Üst satır (TR), type: string }
+          - { name: eyebrow_en, label: Üst satır (EN), type: string }
+          - { name: greeting_tr, label: Selamlama (TR), type: string }
+          - { name: greeting_en, label: Selamlama (EN), type: string }
+          - { name: name, label: Renkli isim, type: string }
+          - { name: lead_tr, label: Tanıtım cümlesi (TR), type: text }
+          - { name: lead_en, label: Tanıtım cümlesi (EN), type: text }
+          - { name: meta_tr, label: Eğitim satırı (TR), type: text }
+          - { name: meta_en, label: Eğitim satırı (EN), type: text }
+      - name: stats
+        label: Sayaçlar
+        type: object
+        list:
+          collapsible:
+            summary: "{value}{suffix} {label_tr}"
+        fields:
+          - { name: value, label: Sayı, type: number }
+          - { name: suffix, label: Sonek, type: string, description: "Örnek: +" }
+          - { name: label_tr, label: Açıklama (TR), type: string }
+          - { name: label_en, label: Açıklama (EN), type: string }
+      - name: projects_intro
+        label: Projeler bölümü başlığı
+        type: object
+        fields:
+          - { name: title_tr, label: Başlık (TR), type: string }
+          - { name: title_en, label: Başlık (EN), type: string }
+          - { name: lead_tr, label: Açıklama (TR), type: text }
+          - { name: lead_en, label: Açıklama (EN), type: text }
+      - name: contact
+        label: İletişim
+        type: object
+        fields:
+          - { name: title_tr, label: Başlık (TR), type: string }
+          - { name: title_en, label: Başlık (EN), type: string }
+          - { name: lead_tr, label: Açıklama (TR), type: text }
+          - { name: lead_en, label: Açıklama (EN), type: text }
+          - { name: email, label: E-posta, type: string }
+          - { name: linkedin, label: LinkedIn adresi, type: string }
+          - { name: github, label: GitHub adresi, type: string }
+          - { name: cv, label: CV dosyası (PDF), type: file, description: Yüklersen sitede "CV'yi indir" butonu görünür. }
+      - { name: footer_tr, label: Alt bilgi (TR), type: string }
+      - { name: footer_en, label: Alt bilgi (EN), type: string }
+
+  - name: process
+    label: Çalışma şeklim
+    type: file
+    path: data/process.json
+    format: json
+    fields:
+      - { name: title_tr, label: Başlık (TR), type: string }
+      - { name: title_en, label: Başlık (EN), type: string }
+      - { name: lead_tr, label: Açıklama (TR), type: text }
+      - { name: lead_en, label: Açıklama (EN), type: text }
+      - name: documents
+        label: Belgeler (linkli kartlar)
+        type: object
+        list:
+          collapsible:
+            summary: "{title_tr}"
+        fields:
+          - { name: title_tr, label: Başlık (TR), type: string }
+          - { name: title_en, label: Başlık (EN), type: string }
+          - { name: text_tr, label: Metin (TR), type: text }
+          - { name: text_en, label: Metin (EN), type: text }
+          - { name: link_label_tr, label: Link yazısı (TR), type: string }
+          - { name: link_label_en, label: Link yazısı (EN), type: string }
+          - { name: link, label: Link, type: string }
+      - name: principles
+        label: İlkeler
+        type: object
+        list:
+          collapsible:
+            summary: "{title_tr}"
+        fields:
+          - { name: title_tr, label: Başlık (TR), type: string }
+          - { name: title_en, label: Başlık (EN), type: string }
+          - { name: text_tr, label: Metin (TR), type: text }
+          - { name: text_en, label: Metin (EN), type: text }
+
+  - name: about
+    label: Hakkımda ve güncel işler
+    type: file
+    path: data/about.json
+    format: json
+    fields:
+      - { name: now_title_tr, label: "Güncel işler başlığı (TR)", type: string }
+      - { name: now_title_en, label: "Güncel işler başlığı (EN)", type: string }
+      - name: now
+        label: Şu an üzerinde çalıştıklarım
+        type: object
+        list:
+          collapsible:
+            summary: "{title_tr}"
+        fields:
+          - { name: title_tr, label: Ad (TR), type: string }
+          - { name: title_en, label: Ad (EN), type: string }
+          - { name: text_tr, label: Açıklama (TR), type: text }
+          - { name: text_en, label: Açıklama (EN), type: text }
+      - { name: title_tr, label: Hakkımda başlığı (TR), type: string }
+      - { name: title_en, label: Hakkımda başlığı (EN), type: string }
+      - { name: lead_tr, label: Hakkımda metni (TR), type: text }
+      - { name: lead_en, label: Hakkımda metni (EN), type: text }
+      - name: education
+        label: Eğitim
+        type: object
+        list:
+          collapsible:
+            summary: "{title_tr}"
+        fields:
+          - { name: title_tr, label: Bölüm (TR), type: string }
+          - { name: title_en, label: Bölüm (EN), type: string }
+          - { name: detail_tr, label: Okul ve durum (TR), type: string }
+          - { name: detail_en, label: Okul ve durum (EN), type: string }
+      - { name: tools_daily, label: Her gün kullandığım araçlar, type: string, list: true }
+      - { name: tools_also, label: Diğer araçlar, type: string, list: true }
+      - { name: certifications, label: Sertifikalar, type: string, list: true }
