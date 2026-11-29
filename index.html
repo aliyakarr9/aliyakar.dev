@@ -14,6 +14,7 @@
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://aliyakar.dev/assets/pandu-oyun.webp">
 <link rel="canonical" href="https://aliyakar.dev/">
+<script>document.documentElement.classList.add("js")</script>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <style>
 :root{
@@ -115,10 +116,42 @@ a.card .go{color:var(--accent);font-size:15px;font-weight:600;margin-top:12px;di
 .contact{text-align:center;padding:96px 0}
 .contact .actions{justify-content:center}
 footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:14px;text-align:center}
+
+/* ---------- motion ---------- */
+.progress{position:fixed;top:0;left:0;height:2px;width:100%;background:var(--accent);transform-origin:0 50%;transform:scaleX(0);z-index:20}
+header{transition:box-shadow .3s ease}
+header.scrolled{box-shadow:0 1px 0 var(--line),0 6px 20px rgba(0,0,0,.05)}
+.nav-links a.active{color:var(--text)}
+.hero{position:relative}
+.glow{position:absolute;inset:-120px -10% auto auto;width:620px;height:620px;border-radius:50%;pointer-events:none;z-index:-1;
+  background:radial-gradient(closest-side,rgba(10,102,255,.18),rgba(140,82,255,.10) 55%,transparent 75%);filter:blur(10px);
+  animation:float 14s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-40px,30px) scale(1.08)}}
+.gradient-text{background:linear-gradient(90deg,var(--text) 0%,var(--accent) 60%,#8c52ff 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:64px;padding-top:32px;border-top:1px solid var(--line)}
+.stat b{display:block;font-size:clamp(28px,4vw,40px);letter-spacing:-.03em;font-weight:700;font-variant-numeric:tabular-nums}
+.stat span{color:var(--muted);font-size:15px}
+@media (max-width:720px){.stats{grid-template-columns:repeat(2,1fr)}}
+
+html.js .reveal{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+html.js .reveal.in{opacity:1;transform:none}
+html.js .project .shots{transform:scale(.94);opacity:0;transition:transform 1.1s cubic-bezier(.2,.7,.2,1) .15s,opacity 1.1s ease .15s}
+html.js .project.in .shots{transform:none;opacity:1}
+.shots img{will-change:transform}
+.project{transition:box-shadow .3s ease}
+.project:hover{box-shadow:var(--shadow)}
+.stack span{transition:border-color .2s,color .2s}
+.project:hover .stack span{border-color:color-mix(in srgb,var(--accent) 35%,var(--line))}
+@media (prefers-reduced-motion:reduce){
+  html.js .reveal,html.js .project .shots{opacity:1!important;transform:none!important}
+  .glow{animation:none}
+}
 </style>
 </head>
 <body>
 
+<div class="progress" aria-hidden="true"></div>
 <header>
   <div class="wrap">
     <nav aria-label="Main">
@@ -139,11 +172,12 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-s
 
 <main id="top">
   <div class="wrap hero">
-    <p class="eyebrow" data-i18n="hero.eyebrow">iOS Developer · Aspiring Product Manager</p>
-    <h1 data-i18n="hero.title">Hi, I'm Ali.</h1>
-    <p class="lead" data-i18n="hero.lead">I design, build and document my own apps, and I'm working toward product management.</p>
-    <p class="meta" data-i18n="hero.meta">Information Systems student at Eastern Mediterranean University · Computer Programming graduate (A.A.S.), Ankara University</p>
-    <div class="actions">
+    <div class="glow" aria-hidden="true"></div>
+    <p class="eyebrow reveal" data-i18n="hero.eyebrow">iOS Developer · Aspiring Product Manager</p>
+    <h1 class="reveal" style="--d:.08s"><span data-i18n="hero.hi">Hi, I'm</span> <span class="gradient-text">Ali.</span></h1>
+    <p class="lead reveal" style="--d:.16s" data-i18n="hero.lead">I design, build and document my own apps, and I'm working toward product management.</p>
+    <p class="meta reveal" style="--d:.24s" data-i18n="hero.meta">Information Systems student at Eastern Mediterranean University · Computer Programming graduate (A.A.S.), Ankara University</p>
+    <div class="actions reveal" style="--d:.32s">
       <a class="btn primary" href="#projects" data-i18n="hero.cta">See my work</a>
       <a class="btn" id="cv-btn" href="cv.pdf" download hidden>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>
@@ -155,15 +189,21 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-s
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
         LinkedIn</a>
     </div>
+    <div class="stats reveal" style="--d:.4s">
+      <div class="stat"><b data-count="4">4</b><span data-i18n="s.1">apps built end to end</span></div>
+      <div class="stat"><b data-count="3200" data-suffix="+">3,200+</b><span data-i18n="s.2">cards written for Pandu</span></div>
+      <div class="stat"><b data-count="12">12</b><span data-i18n="s.3">product decisions on record</span></div>
+      <div class="stat"><b data-count="0">0</b><span data-i18n="s.4">trackers in my apps</span></div>
+    </div>
   </div>
 
   <section id="projects">
     <div class="wrap">
-      <h2 data-i18n="projects.title">What I've built</h2>
-      <p class="section-lead" data-i18n="projects.lead">Every project starts from a problem. Most of what I make runs offline and keeps your data on your device.</p>
+      <h2 class="reveal" data-i18n="projects.title">What I've built</h2>
+      <p class="section-lead reveal" style="--d:.08s" data-i18n="projects.lead">Every project starts from a problem. Most of what I make runs offline and keeps your data on your device.</p>
 
       <div class="projects">
-        <article class="project">
+        <article class="project reveal">
           <div>
             <span class="tag">iOS</span>
             <h3>🐼 Pandu</h3>
@@ -175,13 +215,13 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-s
             <div class="stack"><span>SwiftUI</span><span>MVVM</span><span>JSON content packs</span><span>Haptics</span></div>
             <a class="more" href="https://github.com/aliyakarr9/Pandu" data-i18n="p.more">View on GitHub →</a>
           </div>
-          <div class="shots phone">
+          <div class="shots phone" data-parallax>
             <img src="assets/pandu-paketler.webp" width="600" height="1304" loading="lazy" alt="Pandu pack selection screen">
             <img src="assets/pandu-oyun.webp" width="600" height="1304" loading="lazy" alt="Pandu gameplay screen with a card and score">
           </div>
         </article>
 
-        <article class="project">
+        <article class="project reveal">
           <div>
             <span class="tag">iOS</span>
             <h3>🫁 BreathNew</h3>
@@ -193,13 +233,13 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-s
             <div class="stack"><span>SwiftUI</span><span>MVVM</span><span>String Catalogs (TR/EN)</span><span>Local notifications</span></div>
             <a class="more" href="https://github.com/aliyakarr9/BreathNewV2-iOS" data-i18n="p.more">View on GitHub →</a>
           </div>
-          <div class="shots phone">
+          <div class="shots phone" data-parallax>
             <img src="assets/breathnew-ozet.webp" width="600" height="1305" loading="lazy" alt="BreathNew dashboard with smoke-free time and recovery ring">
             <img src="assets/breathnew-saglik.webp" width="600" height="1305" loading="lazy" alt="BreathNew health milestones timeline">
           </div>
         </article>
 
-        <article class="project">
+        <article class="project reveal">
           <div>
             <span class="tag">macOS</span>
             <h3>🏝 DynamicNotch</h3>
@@ -216,7 +256,7 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-s
           </div>
         </article>
 
-        <article class="project">
+        <article class="project reveal">
           <div>
             <span class="tag" data-i18n="focus.tag">Desktop · Web</span>
             <h3>⏱ FocusFlow Pro</h3>
@@ -238,50 +278,50 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-s
 
   <section id="process">
     <div class="wrap">
-      <h2 data-i18n="process.title">How I work on a product</h2>
-      <p class="section-lead" data-i18n="process.lead">For Pandu I keep three documents next to the code. The other projects are getting the same treatment.</p>
+      <h2 class="reveal" data-i18n="process.title">How I work on a product</h2>
+      <p class="section-lead reveal" style="--d:.08s" data-i18n="process.lead">For Pandu I keep three documents next to the code. The other projects are getting the same treatment.</p>
       <div class="grid3">
-        <a class="card" href="https://github.com/aliyakarr9/Pandu/blob/main/docs/PRD.md">
+        <a class="card reveal" href="https://github.com/aliyakarr9/Pandu/blob/main/docs/PRD.md">
           <h3 data-i18n="doc.prd">Product requirements</h3>
           <p data-i18n="doc.prd.d">The problem, who it's for, what's in and out of scope, success metrics and open risks.</p>
           <span class="go" data-i18n="doc.read">Read (Turkish) →</span>
         </a>
-        <a class="card" href="https://github.com/aliyakarr9/Pandu/blob/main/docs/KARARLAR.md">
+        <a class="card reveal" href="https://github.com/aliyakarr9/Pandu/blob/main/docs/KARARLAR.md">
           <h3 data-i18n="doc.dec">Decision log</h3>
           <p data-i18n="doc.dec.d">Twelve product decisions, each with the reason behind it and what it cost.</p>
           <span class="go" data-i18n="doc.read">Read (Turkish) →</span>
         </a>
-        <a class="card" href="https://github.com/aliyakarr9/Pandu/blob/main/docs/YOL-HARITASI.md">
+        <a class="card reveal" href="https://github.com/aliyakarr9/Pandu/blob/main/docs/YOL-HARITASI.md">
           <h3 data-i18n="doc.road">Roadmap</h3>
           <p data-i18n="doc.road.d">What comes next, in priority order, and the question each item answers.</p>
           <span class="go" data-i18n="doc.read">Read (Turkish) →</span>
         </a>
       </div>
       <div class="grid2">
-        <div class="card"><h3 data-i18n="v1">Starting from the problem</h3><p data-i18n="v1.d">I try to write down who something is for and how I'd know it works before adding features.</p></div>
-        <div class="card"><h3 data-i18n="v2">Writing down trade-offs</h3><p data-i18n="v2.d">Every decision costs something, and I'd like the cost to be on record next to the reason.</p></div>
-        <div class="card"><h3 data-i18n="v3">Offline first</h3><p data-i18n="v3.d">Apps that work without an internet connection. Your data stays on your device unless you choose otherwise.</p></div>
-        <div class="card"><h3 data-i18n="v4">Details people feel</h3><p data-i18n="v4.d">I treat haptics, Reduce Motion support, VoiceOver labels and Dark Mode as part of the feature.</p></div>
+        <div class="card reveal"><h3 data-i18n="v1">Starting from the problem</h3><p data-i18n="v1.d">I try to write down who something is for and how I'd know it works before adding features.</p></div>
+        <div class="card reveal"><h3 data-i18n="v2">Writing down trade-offs</h3><p data-i18n="v2.d">Every decision costs something, and I'd like the cost to be on record next to the reason.</p></div>
+        <div class="card reveal"><h3 data-i18n="v3">Offline first</h3><p data-i18n="v3.d">Apps that work without an internet connection. Your data stays on your device unless you choose otherwise.</p></div>
+        <div class="card reveal"><h3 data-i18n="v4">Details people feel</h3><p data-i18n="v4.d">I treat haptics, Reduce Motion support, VoiceOver labels and Dark Mode as part of the feature.</p></div>
       </div>
     </div>
   </section>
 
   <section id="now">
     <div class="wrap">
-      <h2 data-i18n="now.title">Currently working on</h2>
+      <h2 class="reveal" data-i18n="now.title">Currently working on</h2>
       <ul class="list">
-        <li><span class="dot"></span><div><strong>Pandu</strong> · <span data-i18n="now.1">A TestFlight build and observed play tests, following its roadmap.</span></div></li>
-        <li><span class="dot"></span><div><strong data-i18n="now.2t">Parking lot analysis</strong> · <span data-i18n="now.2">A computer-vision system that detects free parking spaces (graduation project).</span></div></li>
-        <li><span class="dot"></span><div><strong>Market Simulator</strong> · <span data-i18n="now.3">A 2D isometric pixel-art store simulation in Unity 6.</span></div></li>
+        <li class="reveal"><span class="dot"></span><div><strong>Pandu</strong> · <span data-i18n="now.1">A TestFlight build and observed play tests, following its roadmap.</span></div></li>
+        <li class="reveal"><span class="dot"></span><div><strong data-i18n="now.2t">Parking lot analysis</strong> · <span data-i18n="now.2">A computer-vision system that detects free parking spaces (graduation project).</span></div></li>
+        <li class="reveal"><span class="dot"></span><div><strong>Market Simulator</strong> · <span data-i18n="now.3">A 2D isometric pixel-art store simulation in Unity 6.</span></div></li>
       </ul>
     </div>
   </section>
 
   <section id="about">
     <div class="wrap">
-      <h2 data-i18n="about.title">About</h2>
-      <p class="section-lead" data-i18n="about.lead">I'm a third-year Information Systems and Technologies student who likes taking an idea from a problem statement to a shipped app. Next, I'm aiming for a master's in Engineering Management and a path into product management.</p>
-      <div class="cols">
+      <h2 class="reveal" data-i18n="about.title">About</h2>
+      <p class="section-lead reveal" style="--d:.08s" data-i18n="about.lead">I'm a third-year Information Systems and Technologies student who likes taking an idea from a problem statement to a shipped app. Next, I'm aiming for a master's in Engineering Management and a path into product management.</p>
+      <div class="cols reveal" style="--d:.1s">
         <div>
           <h3 data-i18n="about.edu">Education</h3>
           <ul>
@@ -309,9 +349,9 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-s
 
   <section id="contact" class="contact">
     <div class="wrap">
-      <h2 data-i18n="contact.title">Let's talk</h2>
-      <p class="section-lead" style="margin-left:auto;margin-right:auto" data-i18n="contact.lead">Internships, collaborations or feedback on one of my apps: my inbox is open.</p>
-      <div class="actions">
+      <h2 class="reveal" data-i18n="contact.title">Let's talk</h2>
+      <p class="section-lead reveal" style="--d:.08s;"margin-left:auto;margin-right:auto" data-i18n="contact.lead">Internships, collaborations or feedback on one of my apps: my inbox is open.</p>
+      <div class="actions reveal" style="--d:.16s">
         <a class="btn primary" href="mailto:aliyakar785@gmail.com">aliyakar785@gmail.com</a>
         <a class="btn" href="https://www.linkedin.com/in/aliyakar0/">LinkedIn</a>
         <a class="btn" href="https://github.com/aliyakarr9">GitHub</a>
@@ -329,7 +369,7 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-s
   var tr = {
     "nav.projects":"Projeler","nav.process":"Çalışma şeklim","nav.about":"Hakkımda","nav.contact":"İletişim",
     "hero.eyebrow":"iOS Geliştirici · Ürün Yönetimine İlerliyor",
-    "hero.title":"Merhaba, ben Ali.",
+    "hero.hi":"Merhaba, ben",
     "hero.lead":"Kendi uygulamalarımı tasarlıyor, geliştiriyor ve belgeliyorum. Hedefim ürün yönetimi.",
     "hero.meta":"Doğu Akdeniz Üniversitesi Bilişim Sistemleri ve Teknolojileri öğrencisi · Ankara Üniversitesi Bilgisayar Programcılığı mezunu",
     "hero.cta":"Projelerime göz at","hero.cv":"CV'yi indir",
@@ -371,7 +411,8 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-s
     "tools.daily":"Her gün:","tools.also":"Ayrıca:",
     "contact.title":"Konuşalım",
     "contact.lead":"Staj, iş birliği ya da uygulamalarımdan biri hakkında geri bildirim: kapım açık.",
-    "footer":"Elle yazıldı, GitHub Pages'te yayında."
+    "footer":"Elle yazıldı, GitHub Pages'te yayında.",
+    "s.1":"baştan sona geliştirilmiş uygulama","s.2":"Pandu için yazılmış kart","s.3":"kayıt altındaki ürün kararı","s.4":"uygulamalarımdaki izleyici sayısı"
   };
   var nodes = document.querySelectorAll("[data-i18n]");
   var en = {};
@@ -398,6 +439,69 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-s
   });
 
   document.getElementById("year").textContent = new Date().getFullYear();
+
+
+  // ---------- motion ----------
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var fmt = function(n){ return n.toLocaleString(document.documentElement.lang === "tr" ? "tr-TR" : "en-US"); };
+
+  function countUp(el){
+    var target = +el.dataset.count, suf = el.dataset.suffix || "";
+    if (reduce || target === 0){ el.textContent = fmt(target) + suf; return; }
+    var t0 = null, dur = 1400;
+    function step(t){ if(!t0) t0 = t; var k = Math.min(1,(t-t0)/dur); k = 1 - Math.pow(1-k,3);
+      el.textContent = fmt(Math.round(target*k)) + suf; if (k < 1) requestAnimationFrame(step); }
+    requestAnimationFrame(step);
+  }
+
+  if ("IntersectionObserver" in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (!e.isIntersecting) return;
+        e.target.classList.add("in");
+        e.target.querySelectorAll("[data-count]").forEach(countUp);
+        io.unobserve(e.target);
+      });
+    }, {threshold:.15, rootMargin:"0px 0px -40px 0px"});
+    document.querySelectorAll(".reveal").forEach(function(el){ io.observe(el); });
+
+    // active nav link
+    var links = {};
+    document.querySelectorAll('.nav-links a[href^="#"]').forEach(function(a){ links[a.getAttribute("href").slice(1)] = a; });
+    var navIO = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        var a = links[e.target.id]; if (!a) return;
+        if (e.isIntersecting){ Object.values(links).forEach(function(l){ l.classList.remove("active"); }); a.classList.add("active"); }
+      });
+    }, {rootMargin:"-45% 0px -50% 0px"});
+    Object.keys(links).forEach(function(id){ var s = document.getElementById(id); if (s) navIO.observe(s); });
+  } else {
+    document.querySelectorAll(".reveal").forEach(function(el){ el.classList.add("in"); });
+  }
+
+  // scroll progress, header shadow, phone parallax
+  var bar = document.querySelector(".progress"), head = document.querySelector("header");
+  var pars = [].slice.call(document.querySelectorAll("[data-parallax]"));
+  var ticking = false;
+  function onScroll(){
+    var h = document.documentElement, max = h.scrollHeight - h.clientHeight;
+    bar.style.transform = "scaleX(" + (max > 0 ? h.scrollTop / max : 0) + ")";
+    head.classList.toggle("scrolled", h.scrollTop > 8);
+    if (!reduce && window.innerWidth > 820){
+      pars.forEach(function(p){
+        var r = p.getBoundingClientRect(), vh = window.innerHeight;
+        if (r.bottom < 0 || r.top > vh) return;
+        var k = (r.top + r.height/2 - vh/2) / vh; // -1..1
+        var imgs = p.querySelectorAll("img");
+        if (imgs[0]) imgs[0].style.transform = "translateY(" + (k*30) + "px)";
+        if (imgs[1]) imgs[1].style.transform = "translateY(" + (k*-50) + "px)";
+      });
+    }
+    ticking = false;
+  }
+  window.addEventListener("scroll", function(){ if (!ticking){ ticking = true; requestAnimationFrame(onScroll); } }, {passive:true});
+  window.addEventListener("resize", onScroll);
+  onScroll();
 
   // Show the CV button only when cv.pdf exists
   fetch("cv.pdf", {method: "HEAD"}).then(function(r){
