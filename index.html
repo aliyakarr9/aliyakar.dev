@@ -262,6 +262,17 @@ html.js .duo:not(.in) .phone:nth-child(2){transform:translateY(90px) rotate(8deg
   .duo .phone{height:82%}.duo .phone:nth-child(1){left:9%;top:14%}.duo .phone:nth-child(2){right:8%;top:3%}
 }
 @media (prefers-reduced-motion:reduce){html.js .duo .phone{opacity:1!important}html.js .duo:not(.in) .phone:nth-child(1){transform:rotate(-5deg)}html.js .duo:not(.in) .phone:nth-child(2){transform:rotate(4deg)}}
+
+/* hero: a landscape screenshot gets a display frame and sits behind the phone */
+.duo .device{position:absolute;transition:transform 1.1s cubic-bezier(.2,.7,.2,1),opacity .8s ease}
+.duo .wide{width:92%;right:0;top:9%;padding:10px 10px 12px;border-radius:18px;background:#0e0e10;box-shadow:0 34px 80px -22px rgba(0,0,0,.4);transform:rotate(2deg)}
+.duo .wide .screen{border-radius:8px;background:#dbdbdb}
+.duo .wide .screen img{position:static;display:block;width:100%;height:auto;opacity:1;transform:none}
+.duo.mixed .phone{height:70%;left:2%;top:27%;right:auto;transform:rotate(-5deg);z-index:2;transition-delay:.12s}
+html.js .duo:not(.in) .device{opacity:0}
+html.js .duo:not(.in) .wide{transform:translateY(50px) rotate(5deg)}
+@media (max-width:900px){.duo.mixed .phone{height:74%;left:4%;top:24%}.duo .wide{top:6%}}
+@media (prefers-reduced-motion:reduce){html.js .duo .device{opacity:1!important}html.js .duo:not(.in) .wide{transform:rotate(2deg)}}
 </style>
 </head>
 <body>
@@ -415,12 +426,16 @@ html.js .duo:not(.in) .phone:nth-child(2){transform:translateY(90px) rotate(8deg
     var mail = document.getElementById("mail-btn"); mail.textContent = c.email || ""; mail.href = "mailto:" + (c.email || "");
     if (c.cv){ var cv = document.getElementById("cv-btn"); cv.href = safeUrl(c.cv); cv.hidden = false; }
 
-    var duo = document.getElementById("hero-duo");
-    arr((site.hero || {}).images).slice(0, 2).forEach(function(src){
-      var ph = el("div", "device phone"), sc = el("div", "screen"), im = new Image();
-      im.src = safeUrl(src); im.alt = ""; im.className = "on"; im.fetchPriority = "high"; sc.appendChild(im); ph.appendChild(sc); duo.appendChild(ph);
+    var duo = document.getElementById("hero-duo"), heroShots = arr((site.hero || {}).images).slice(0, 2), pending = heroShots.length;
+    function heroReady(){ if (--pending > 0) return; requestAnimationFrame(function(){ requestAnimationFrame(function(){ duo.classList.add("in"); }); }); }
+    heroShots.forEach(function(src){
+      var dv = el("div", "device phone"), sc = el("div", "screen"), im = new Image();
+      im.alt = ""; im.className = "on"; im.fetchPriority = "high";
+      im.onload = function(){ if (im.naturalWidth > im.naturalHeight){ dv.className = "device wide"; duo.classList.add("mixed"); } heroReady(); };
+      im.onerror = heroReady;
+      sc.appendChild(im); dv.appendChild(sc); duo.appendChild(dv); im.src = safeUrl(src);
     });
-    requestAnimationFrame(function(){ requestAnimationFrame(function(){ duo.classList.add("in"); }); });
+    setTimeout(function(){ duo.classList.add("in"); }, 2500);
     var stats = document.getElementById("stats");
     arr(site.stats).forEach(function(s){
       var d = el("div", "stat"), b = el("b", null, "0");

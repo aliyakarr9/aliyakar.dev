@@ -69,7 +69,7 @@ content:
             type: image
             list:
               max: 2
-            description: İki dikey ekran görüntüsü. İlki solda, ikincisi sağda durur.
+            description: En fazla iki görsel. Dikey olan telefon çerçevesine, yatay olan ekran çerçevesine girer.
       - name: stats
         label: Sayaçlar
         type: object
