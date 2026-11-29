@@ -299,6 +299,11 @@ html.js .scene:not(.in) .notch{opacity:0;transform:translateX(-50%) scale(.42,.2
 @media (max-width:900px){.hero{gap:0}.hero-copy{display:contents}.hero .scene{order:4;margin:40px auto 8px}.hero .stats{order:5;margin-top:28px}}
 main{transition:opacity .22s ease,transform .32s cubic-bezier(.2,.7,.2,1)}
 main.leaving{opacity:0;transform:translateY(10px);transition-duration:.13s,.13s}
+#projects{padding-top:0}
+.intro{min-height:46vh;display:grid;align-content:center;justify-items:center;text-align:center;padding-top:64px;padding-bottom:8px}
+.intro h2{font-size:clamp(34px,4.6vw,56px)}
+.intro .section-lead{max-width:52ch;margin-top:14px}
+@media (max-width:820px){.intro{min-height:0;padding-top:72px;padding-bottom:0}}
 </style>
 </head>
 <body>
@@ -342,7 +347,7 @@ main.leaving{opacity:0;transform:translateY(10px);transition-duration:.13s,.13s}
   </div>
 
   <section id="projects">
-    <div class="wrap">
+    <div class="wrap intro">
       <h2 class="reveal" data-bind="site:projects_intro.title"></h2>
       <p class="section-lead reveal" style="--d:.08s" data-bind="site:projects_intro.lead"></p>
     </div>
