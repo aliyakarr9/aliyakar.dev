@@ -64,12 +64,9 @@ content:
           - { name: headline_en, label: Başlık (EN), type: string }
           - { name: lead_tr, label: Tanıtım cümlesi (TR), type: text }
           - { name: lead_en, label: Tanıtım cümlesi (EN), type: text }
-          - name: images
-            label: Açılıştaki telefon ekranları
-            type: image
-            list:
-              max: 2
-            description: En fazla iki görsel. Dikey olan telefon çerçevesine, yatay olan ekran çerçevesine girer.
+          - { name: phone_image, label: Telefon ekranı, type: image, description: Dikey ekran görüntüsü (mobil uygulama). }
+          - { name: desktop_image, label: Bilgisayar ekranı, type: image, description: "Yatay ekran görüntüsü, 16:10 (masaüstü uygulaması)." }
+          - { name: notch_image, label: Çentik paneli, type: image, description: Bilgisayar ekranının üst ortasında açılan panel. }
       - name: stats
         label: Sayaçlar
         type: object

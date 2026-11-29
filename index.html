@@ -273,6 +273,29 @@ html.js .duo:not(.in) .device{opacity:0}
 html.js .duo:not(.in) .wide{transform:translateY(50px) rotate(5deg)}
 @media (max-width:900px){.duo.mixed .phone{height:74%;left:4%;top:24%}.duo .wide{top:6%}}
 @media (prefers-reduced-motion:reduce){html.js .duo .device{opacity:1!important}html.js .duo:not(.in) .wide{transform:rotate(2deg)}}
+
+/* ---------- hero scene: laptop (desktop app + notch panel) with a phone in front ---------- */
+.hero{grid-template-columns:.9fr 1.1fr}
+.scene{position:relative;width:100%;padding:0 0 7% 0}
+.hmac{position:relative;width:100%;transition:transform 1s cubic-bezier(.2,.7,.2,1),opacity .7s ease}
+.hmac .lid{background:#0e0e10;border-radius:18px 18px 0 0;padding:1.9% 1.9% 2.4%;box-shadow:0 0 0 1px rgba(255,255,255,.06) inset,0 40px 90px -30px rgba(0,0,0,.45)}
+.hmac .display{position:relative;aspect-ratio:16/10;border-radius:6px;overflow:hidden;background:linear-gradient(160deg,#dfe3ee,#c9cfe0)}
+.hmac .display .app{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top left}
+.hmac .display .notch{position:absolute;top:0;left:50%;width:46%;height:auto;transform:translateX(-50%);transform-origin:50% 0;filter:drop-shadow(0 10px 18px rgba(0,0,0,.35));
+  transition:transform .7s cubic-bezier(.2,.9,.25,1) .55s,opacity .3s ease .55s}
+.hmac .deck{height:0;padding-top:2.6%;width:112%;margin-left:-6%;border-radius:0 0 14px 14px;background:linear-gradient(#d7d8dd,#a9aab1);position:relative}
+.hmac .deck::after{content:"";position:absolute;left:50%;top:0;width:16%;height:38%;transform:translateX(-50%);border-radius:0 0 8px 8px;background:rgba(0,0,0,.14)}
+.hphone{position:absolute;right:-3%;bottom:0;width:23%;aspect-ratio:560/1218;border-radius:13%/6%;padding:1%;background:#0e0e10;z-index:2;
+  box-shadow:inset 0 0 0 1.5px #2c2c30,0 30px 60px -18px rgba(0,0,0,.5);transition:transform 1s cubic-bezier(.2,.7,.2,1) .2s,opacity .6s ease .2s}
+.hphone img{display:block;width:100%;height:100%;object-fit:cover;object-position:top;border-radius:11%/5.2%}
+.scene.solo{display:flex;justify-content:center;padding:0}.scene.solo .hphone{position:relative;right:auto;width:46%}
+html.js .scene:not(.in) .hmac{opacity:0;transform:translateY(40px)}
+html.js .scene:not(.in) .hphone{opacity:0;transform:translateY(70px)}
+html.js .scene:not(.in) .notch{opacity:0;transform:translateX(-50%) scale(.42,.2)}
+@media (prefers-color-scheme:dark){.hmac .deck{background:linear-gradient(#5c5d63,#38393e)}}
+@media (max-width:900px){.hero{grid-template-columns:1fr}.scene{max-width:560px;margin:0 auto;width:94%}.hphone{right:-2%}}
+@media (prefers-reduced-motion:reduce){html.js .scene .hmac,html.js .scene .hphone,html.js .scene .notch{opacity:1!important}html.js .scene:not(.in) .hmac,html.js .scene:not(.in) .hphone{transform:none}html.js .scene:not(.in) .notch{transform:translateX(-50%)}}
+@media (max-width:900px){.hero{gap:0}.hero-copy{display:contents}.hero .scene{order:4;margin:40px auto 8px}.hero .stats{order:5;margin-top:28px}}
 </style>
 </head>
 <body>
@@ -312,7 +335,7 @@ html.js .duo:not(.in) .wide{transform:translateY(50px) rotate(5deg)}
       </div>
       <div class="stats reveal" style="--d:.24s" id="stats"></div>
     </div>
-    <div class="duo" id="hero-duo" aria-hidden="true"></div>
+    <div class="scene" id="hero-scene" aria-hidden="true"></div>
   </div>
 
   <section id="projects">
@@ -426,16 +449,19 @@ html.js .duo:not(.in) .wide{transform:translateY(50px) rotate(5deg)}
     var mail = document.getElementById("mail-btn"); mail.textContent = c.email || ""; mail.href = "mailto:" + (c.email || "");
     if (c.cv){ var cv = document.getElementById("cv-btn"); cv.href = safeUrl(c.cv); cv.hidden = false; }
 
-    var duo = document.getElementById("hero-duo"), heroShots = arr((site.hero || {}).images).slice(0, 2), pending = heroShots.length;
-    function heroReady(){ if (--pending > 0) return; requestAnimationFrame(function(){ requestAnimationFrame(function(){ duo.classList.add("in"); }); }); }
-    heroShots.forEach(function(src){
-      var dv = el("div", "device phone"), sc = el("div", "screen"), im = new Image();
-      im.alt = ""; im.className = "on"; im.fetchPriority = "high";
-      im.onload = function(){ if (im.naturalWidth > im.naturalHeight){ dv.className = "device wide"; duo.classList.add("mixed"); } heroReady(); };
-      im.onerror = heroReady;
-      sc.appendChild(im); dv.appendChild(sc); duo.appendChild(dv); im.src = safeUrl(src);
-    });
-    setTimeout(function(){ duo.classList.add("in"); }, 2500);
+    var scene = document.getElementById("hero-scene"), H = site.hero || {}, pending = 0;
+    function heroImg(src, cls){ var im = new Image(); im.alt = ""; if (cls) im.className = cls; im.fetchPriority = "high"; pending++;
+      im.onload = im.onerror = function(){ if (--pending <= 0) requestAnimationFrame(function(){ requestAnimationFrame(function(){ scene.classList.add("in"); }); }); };
+      im.src = safeUrl(src); return im; }
+    if (H.desktop_image || H.notch_image){
+      var mac = el("div", "hmac"), lid = el("div", "lid"), disp = el("div", "display");
+      if (H.desktop_image) disp.appendChild(heroImg(H.desktop_image, "app"));
+      if (H.notch_image) disp.appendChild(heroImg(H.notch_image, "notch"));
+      lid.appendChild(disp); mac.appendChild(lid); mac.appendChild(el("div", "deck")); scene.appendChild(mac);
+    }
+    if (H.phone_image){ var hp = el("div", "hphone"); hp.appendChild(heroImg(H.phone_image)); scene.appendChild(hp); }
+    if (!H.desktop_image && !H.notch_image) scene.classList.add("solo");
+    setTimeout(function(){ scene.classList.add("in"); }, 2500);
     var stats = document.getElementById("stats");
     arr(site.stats).forEach(function(s){
       var d = el("div", "stat"), b = el("b", null, "0");

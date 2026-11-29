@@ -4,10 +4,9 @@
     "headline_tr": "Kendi uygulamalarımı tasarlıyor, geliştiriyor ve belgeliyorum.",
     "lead_en": "iOS developer working toward product management. Every app starts from a problem, and every decision is written down with its reason and its cost.",
     "lead_tr": "Ürün yönetimine ilerleyen bir iOS geliştiricisiyim. Her uygulama bir problemle başlıyor; aldığım her kararı gerekçesi ve bedeliyle yazıyorum.",
-    "images": [
-      "/assets/story/pandu-paketler.webp",
-      "/assets/story/notch-sahne.webp"
-    ]
+    "phone_image": "/assets/story/pandu-oyun.webp",
+    "desktop_image": "/assets/story/focus-bugun.webp",
+    "notch_image": "/assets/hero/notch-panel.webp"
   },
   "stats": [
     {
