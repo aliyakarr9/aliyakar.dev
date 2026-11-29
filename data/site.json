@@ -30,8 +30,8 @@
     {
       "value": 12,
       "suffix": "",
-      "label_en": "product decisions on record",
-      "label_tr": "kayıt altındaki ürün kararı"
+      "label_en": "product decisions, each with its reasoning",
+      "label_tr": "gerekçesiyle yazılmış ürün kararı"
     }
   ],
   "projects_intro": {
