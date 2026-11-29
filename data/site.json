@@ -2,8 +2,8 @@
   "hero": {
     "headline_en": "I design, build and document my own apps.",
     "headline_tr": "Kendi uygulamalarımı tasarlıyor, geliştiriyor ve belgeliyorum.",
-    "lead_en": "iOS developer working toward product management. Every app starts from a problem, and every decision is written down with its reason and its cost.",
-    "lead_tr": "Ürün yönetimine ilerleyen bir iOS geliştiricisiyim. Her uygulama bir problemle başlıyor; aldığım her kararı gerekçesi ve bedeliyle yazıyorum.",
+    "lead_en": "iOS developer working toward product management. Every app starts from a problem, and every decision is written down with the reasoning behind it.",
+    "lead_tr": "Ürün yönetimine ilerleyen bir iOS geliştiricisiyim. Her uygulama bir problemle başlıyor; aldığım her kararı gerekçesiyle birlikte yazıyorum.",
     "phone_image": "/assets/story/pandu-oyun.webp",
     "desktop_image": "/assets/story/focus-bugun.webp",
     "notch_image": "/assets/hero/notch-panel.webp"
