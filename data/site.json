@@ -16,6 +16,12 @@
       "label_tr": "baştan sona geliştirilmiş uygulama"
     },
     {
+      "value": 3,
+      "suffix": "",
+      "label_en": "platforms: iOS, macOS and desktop",
+      "label_tr": "platform: iOS, macOS ve masaüstü"
+    },
+    {
       "value": 3200,
       "suffix": "+",
       "label_en": "cards written for Pandu",
@@ -26,12 +32,6 @@
       "suffix": "",
       "label_en": "product decisions on record",
       "label_tr": "kayıt altındaki ürün kararı"
-    },
-    {
-      "value": 0,
-      "suffix": "",
-      "label_en": "trackers in my apps",
-      "label_tr": "uygulamalarımdaki izleyici sayısı"
     }
   ],
   "projects_intro": {
