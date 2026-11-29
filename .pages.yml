@@ -60,15 +60,16 @@ content:
         label: Açılış bölümü
         type: object
         fields:
-          - { name: eyebrow_tr, label: Üst satır (TR), type: string }
-          - { name: eyebrow_en, label: Üst satır (EN), type: string }
-          - { name: greeting_tr, label: Selamlama (TR), type: string }
-          - { name: greeting_en, label: Selamlama (EN), type: string }
-          - { name: name, label: Renkli isim, type: string }
+          - { name: headline_tr, label: Başlık (TR), type: string }
+          - { name: headline_en, label: Başlık (EN), type: string }
           - { name: lead_tr, label: Tanıtım cümlesi (TR), type: text }
           - { name: lead_en, label: Tanıtım cümlesi (EN), type: text }
-          - { name: meta_tr, label: Eğitim satırı (TR), type: text }
-          - { name: meta_en, label: Eğitim satırı (EN), type: text }
+          - name: images
+            label: Açılıştaki telefon ekranları
+            type: image
+            list:
+              max: 2
+            description: İki dikey ekran görüntüsü. İlki solda, ikincisi sağda durur.
       - name: stats
         label: Sayaçlar
         type: object

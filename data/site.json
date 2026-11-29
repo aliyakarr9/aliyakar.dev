@@ -1,14 +1,13 @@
 {
   "hero": {
-    "eyebrow_en": "iOS Developer · Aspiring Product Manager",
-    "eyebrow_tr": "iOS Geliştirici · Ürün Yönetimine İlerliyor",
-    "greeting_en": "Hi, I'm",
-    "greeting_tr": "Merhaba, ben",
-    "name": "Ali.",
-    "lead_en": "I design, build and document my own apps, and I'm working toward product management.",
-    "lead_tr": "Kendi uygulamalarımı tasarlıyor, geliştiriyor ve belgeliyorum. Hedefim ürün yönetimi.",
-    "meta_en": "Information Systems student at Eastern Mediterranean University · Computer Programming graduate (A.A.S.), Ankara University",
-    "meta_tr": "Doğu Akdeniz Üniversitesi Bilişim Sistemleri ve Teknolojileri öğrencisi · Ankara Üniversitesi Bilgisayar Programcılığı mezunu"
+    "headline_en": "I build apps that work offline and write down why.",
+    "headline_tr": "İnternetsiz çalışan uygulamalar yapıyorum ve nedenini yazıyorum.",
+    "lead_en": "iOS developer on the way to product management. Four apps so far, each with its problem, decisions and trade-offs on record.",
+    "lead_tr": "Ürün yönetimine ilerleyen bir iOS geliştiricisiyim. Şimdiye kadar dört uygulama; her birinin problemi, kararları ve bedelleri kayıt altında.",
+    "images": [
+      "/assets/story/pandu-oyun.webp",
+      "/assets/story/breathnew-ozet.webp"
+    ]
   },
   "stats": [
     {
