@@ -4,20 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ali Yakar · iOS Developer & Aspiring Product Manager</title>
-<meta name="description" content="Ali Yakar designs, builds and documents his own apps: offline-first iOS and macOS apps built with SwiftUI. Information Systems student at Eastern Mediterranean University, working toward product management.">
+<meta name="description" content="Ali Yakar designs and builds his own apps for iOS, macOS and the web, and writes down the reasoning behind each product decision. Information Systems student working toward product management.">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0b0b0f" media="(prefers-color-scheme: dark)">
 <meta property="og:title" content="Ali Yakar · iOS Developer & Aspiring Product Manager">
-<meta property="og:description" content="I design, build and document my own apps, and I'm working toward product management.">
+<meta property="og:description" content="I design and build my own apps for iOS, macOS and the web, and I'm working toward product management.">
 <meta property="og:url" content="https://aliyakar.dev/">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://aliyakar.dev/assets/story/pandu-oyun.webp">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://aliyakar.dev/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://aliyakar.dev/">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Ali Yakar","url":"https://aliyakar.dev/","jobTitle":"iOS Developer","alumniOf":["Ankara University","Eastern Mediterranean University"],"sameAs":["https://github.com/aliyakarr9","https://www.linkedin.com/in/aliyakar0/"]}</script>
 <script>document.documentElement.classList.add("js")</script>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <style>
 :root{
   --bg:#ffffff; --bg-soft:#f5f5f7; --card:#ffffff; --text:#1d1d1f; --muted:#6e6e73;
@@ -40,7 +43,6 @@ a:hover{text-decoration:underline}
 img{max-width:100%;height:auto;display:block}
 .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
-
 /* nav */
 header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 82%,transparent);
   backdrop-filter:saturate(180%) blur(16px);-webkit-backdrop-filter:saturate(180%) blur(16px);border-bottom:1px solid var(--line)}
@@ -54,13 +56,10 @@ nav{display:flex;align-items:center;justify-content:space-between;height:56px}
 .lang button{background:none;border:0;color:var(--muted);font:inherit;font-size:13px;font-weight:600;padding:4px 10px;cursor:pointer}
 .lang button[aria-pressed="true"]{background:var(--text);color:var(--bg)}
 @media (max-width:720px){.nav-links a{display:none}}
-
 /* hero */
 .hero{padding-top:96px;padding-bottom:72px}
-.eyebrow{color:var(--accent);font-weight:600;font-size:15px;margin-bottom:12px}
 h1{font-size:clamp(40px,7vw,68px);line-height:1.05;letter-spacing:-.035em;font-weight:700;max-width:14ch}
 .lead{font-size:clamp(19px,2.4vw,23px);color:var(--muted);max-width:40ch;margin-top:20px;line-height:1.45}
-.meta{color:var(--muted);font-size:15px;margin-top:20px}
 .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
 .btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:999px;font-size:15px;font-weight:600;
   border:1px solid var(--line);color:var(--text);background:var(--card);transition:transform .15s ease}
@@ -70,42 +69,23 @@ h1{font-size:clamp(40px,7vw,68px);line-height:1.05;letter-spacing:-.035em;font-w
 .btn.primary{background:var(--btn);border-color:var(--btn);color:#fff}
 .btn svg{width:17px;height:17px}
 .btn[hidden]{display:none}
-
 /* sections */
 section{padding:72px 0;border-top:1px solid var(--line)}
 h2{font-size:clamp(30px,4vw,40px);letter-spacing:-.025em;line-height:1.1;font-weight:700}
 .section-lead{color:var(--muted);margin-top:12px;max-width:60ch}
-
-/* projects */
-.projects{display:grid;gap:28px;margin-top:40px}
-.project{display:grid;grid-template-columns:1.1fr 1fr;gap:32px;align-items:center;background:var(--bg-soft);
-  border-radius:var(--radius);padding:36px;overflow:hidden}
-.project:nth-child(even) .shots{order:-1}
 .tag{display:inline-block;font-size:13px;font-weight:600;color:var(--accent);background:var(--accent-soft);
   padding:3px 10px;border-radius:999px;margin-bottom:12px}
-.project h3{font-size:28px;letter-spacing:-.02em;line-height:1.15}
-.project dl{margin-top:16px;display:grid;gap:10px}
-.project dt{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
-.project dd{margin-top:2px}
 .stack{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
 .stack span{font-size:13px;color:var(--muted);border:1px solid var(--line);padding:2px 10px;border-radius:999px}
-.project .more{display:inline-block;margin-top:18px;font-weight:600;font-size:15px}
-.shots{display:flex;gap:16px;justify-content:center}
-.shots img{border-radius:14px;box-shadow:var(--shadow);background:var(--card)}
-.shots.phone img{width:min(180px,42%);border-radius:22px}
-@media (max-width:820px){.project{grid-template-columns:1fr;padding:24px}.project:nth-child(even) .shots{order:0}}
-
 /* how I work */
 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:36px}
-.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-top:20px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
 .card h3{font-size:19px;letter-spacing:-.01em;margin-bottom:6px}
 .card p{color:var(--muted);font-size:16px}
 a.card{color:inherit;transition:transform .15s ease,border-color .15s ease}
 a.card:hover{text-decoration:none;transform:translateY(-2px);border-color:var(--accent)}
 a.card .go{color:var(--accent);font-size:15px;font-weight:600;margin-top:12px;display:inline-block}
-@media (max-width:820px){.grid3,.grid2{grid-template-columns:1fr}}
-
+@media (max-width:820px){.grid3{grid-template-columns:1fr}}
 /* now / about */
 .list{list-style:none;margin-top:28px;display:grid;gap:14px}
 .list li{display:flex;gap:14px;align-items:flex-start}
@@ -115,46 +95,29 @@ a.card .go{color:var(--accent);font-size:15px;font-weight:600;margin-top:12px;di
 @media (max-width:820px){.cols{grid-template-columns:1fr}}
 .cols h3{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600;margin-bottom:10px}
 .cols ul{list-style:none;display:grid;gap:6px}
-
 /* contact */
 .contact{text-align:center;padding:96px 0}
 .contact .actions{justify-content:center}
 footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:14px;text-align:center}
-
 /* ---------- motion ---------- */
 .progress{position:fixed;top:0;left:0;height:2px;width:100%;background:var(--accent);transform-origin:0 50%;transform:scaleX(0);z-index:20}
 header{transition:box-shadow .3s ease}
 header.scrolled{box-shadow:0 1px 0 var(--line),0 6px 20px rgba(0,0,0,.05)}
 .nav-links a.active{color:var(--text)}
 .hero{position:relative}
-.glow{position:absolute;inset:-120px -10% auto auto;width:620px;height:620px;border-radius:50%;pointer-events:none;z-index:-1;
-  background:radial-gradient(closest-side,rgba(10,102,255,.18),rgba(140,82,255,.10) 55%,transparent 75%);filter:blur(10px);
-  animation:float 14s ease-in-out infinite}
-@keyframes float{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-40px,30px) scale(1.08)}}
-.gradient-text{background:linear-gradient(90deg,var(--text) 0%,var(--accent) 60%,#8c52ff 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
-
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:64px;padding-top:32px;border-top:1px solid var(--line)}
 .stat b{display:block;font-size:clamp(28px,4vw,40px);letter-spacing:-.03em;font-weight:700;font-variant-numeric:tabular-nums}
 .stat span{color:var(--muted);font-size:15px}
 @media (max-width:720px){.stats{grid-template-columns:repeat(2,1fr)}}
-
 html.js .reveal{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
 html.js .reveal.in{opacity:1;transform:none}
-html.js .project .shots{transform:scale(.94);opacity:0;transition:transform 1.1s cubic-bezier(.2,.7,.2,1) .15s,opacity 1.1s ease .15s}
-html.js .project.in .shots{transform:none;opacity:1}
-.shots img{will-change:transform}
-.project{transition:box-shadow .3s ease}
-.project:hover{box-shadow:var(--shadow)}
 .stack span{transition:border-color .2s,color .2s}
-.project:hover .stack span{border-color:color-mix(in srgb,var(--accent) 35%,var(--line))}
 @media (prefers-reduced-motion:reduce){
-  html.js .reveal,html.js .project .shots{opacity:1!important;transform:none!important}
-  .glow{animation:none}
+  html.js .reveal{opacity:1!important;transform:none!important}
 }
-
 /* ---------- product stories (scroll-driven) ---------- */
 #projects{padding-bottom:0}
-.story{position:relative;height:calc(var(--n) * 80vh + 100vh)}
+.story{position:relative;height:calc(var(--n) * 55vh + 100vh)}
 .sticky{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;grid-template-columns:1.05fr 1fr;align-items:center;gap:56px;
   max-width:var(--max);margin:0 auto;padding:56px 56px 0 24px}
 .stage{position:relative;height:100%;display:flex;align-items:center;justify-content:center}
@@ -163,7 +126,7 @@ html.js .project.in .shots{transform:none;opacity:1}
   transform:scale(var(--glow,1))}
 .device{position:relative;transform:translateY(var(--y,0px)) scale(var(--s,1));will-change:transform}
 .screen{position:relative;overflow:hidden}
-.screen img{position:absolute;left:0;top:0;width:100%;opacity:0;transform:scale(1.035);transition:opacity .7s ease,transform 1s cubic-bezier(.2,.7,.2,1)}
+.screen img{position:absolute;left:0;top:0;width:100%;opacity:0;transform:scale(1.035);transition:opacity .4s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
 .screen img.on{opacity:1;transform:none}
 .phone{height:min(640px,76vh);aspect-ratio:560/1218;border-radius:54px;padding:11px;background:#0e0e10;
   box-shadow:inset 0 0 0 2px #2c2c30,0 40px 90px -20px rgba(0,0,0,.35)}
@@ -181,7 +144,7 @@ html.js .project.in .shots{transform:none;opacity:1}
 .browser .screen{aspect-ratio:1120/700;background:#f6f1eb}
 .copy{position:relative;height:62vh}
 .step{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;opacity:0;transform:translateY(48px);
-  transition:opacity .6s ease,transform .9s cubic-bezier(.2,.7,.2,1);pointer-events:none}
+  transition:opacity .35s ease,transform .5s cubic-bezier(.2,.7,.2,1);pointer-events:none}
 .step.on{opacity:1;transform:none;pointer-events:auto}
 .step.past{transform:translateY(-48px)}
 .step .big{font-size:clamp(52px,7.4vw,96px);line-height:1;letter-spacing:-.045em;font-weight:700}
@@ -195,7 +158,7 @@ html.js .project.in .shots{transform:none;opacity:1}
 .dots button{width:6px;height:6px;border-radius:3px;border:0;padding:0;background:var(--line);cursor:pointer;transition:height .3s ease,background .3s ease}
 .dots button.on{height:22px;background:var(--text)}
 @media (max-width:820px){
-  .story{height:calc(var(--n) * 75vh + 100vh)}
+  .story{height:calc(var(--n) * 50vh + 100vh)}
   .sticky{grid-template-columns:1fr;grid-template-rows:54% 46%;gap:0;padding:64px 20px 16px;align-items:stretch}
   .phone{height:min(48vh,440px);border-radius:40px;padding:8px}.phone .screen{border-radius:33px}
   .mac,.browser{width:100%}
@@ -209,12 +172,11 @@ html.js .project.in .shots{transform:none;opacity:1}
   .dots{display:none}
 }
 @media (prefers-reduced-motion:reduce){.device{transform:none!important}}
-
 /* ---------- quality pass ---------- */
 .skip{position:absolute;left:16px;top:-60px;z-index:30;background:var(--text);color:var(--bg);padding:10px 16px;border-radius:10px;font-weight:600;font-size:15px}
 .skip:focus{top:12px;text-decoration:none}
 section[id],main[id]{scroll-margin-top:64px}
-section[id]:focus,main[id]:focus{outline:none}
+section[id]:focus,main[id]:focus,.story:focus{outline:none}
 h1,h2,.statement,.step .big{text-wrap:balance}
 .lead,.section-lead,.card p,.principle p{text-wrap:pretty}
 header .wrap,footer .wrap{padding-left:max(24px,env(safe-area-inset-left));padding-right:max(24px,env(safe-area-inset-right))}
@@ -222,8 +184,6 @@ header .wrap,footer .wrap{padding-left:max(24px,env(safe-area-inset-left));paddi
 /* quieter chrome: sentence-case labels, no gradient type */
 .label,.cols h3{text-transform:none;letter-spacing:0;font-size:15px}
 .tagline{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:color-mix(in srgb,var(--tint) 46%,var(--text))}
-.gradient-text{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:inherit}
-.glow{opacity:.55}
 html.js .reveal{transform:translateY(14px);transition-duration:.6s}
 /* principles: plain two-column list instead of boxed cards */
 .principles{display:grid;grid-template-columns:repeat(2,1fr);gap:28px 48px;margin-top:48px;padding-top:36px;border-top:1px solid var(--line)}
@@ -242,39 +202,16 @@ html.js .reveal{transform:translateY(14px);transition-duration:.6s}
 main{overflow-x:clip}
 .step .big{font-size:clamp(46px,6.2vw,80px);overflow-wrap:anywhere}
 @media (max-width:820px){.step .big{font-size:44px}}
-
 /* ---------- hero: copy left, apps right ---------- */
 .hero{display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center;padding-top:56px;padding-bottom:64px;min-height:min(760px,calc(100svh - 56px))}
 .hero h1{font-size:clamp(34px,4.5vw,58px);line-height:1.06;max-width:none}
 .hero .lead{max-width:31ch;margin-top:20px}
 .stats{grid-template-columns:repeat(2,minmax(0,220px));justify-content:start;gap:18px 36px;margin-top:40px;padding-top:22px}
 .stat b{font-size:22px;letter-spacing:-.02em}.stat span{font-size:14px}
-.duo{position:relative;height:min(640px,72vh);min-height:460px}
-.duo .phone{position:absolute;height:86%;transition:transform 1.1s cubic-bezier(.2,.7,.2,1),opacity .8s ease}
-.duo .phone:nth-child(1){left:4%;top:12%;transform:rotate(-5deg)}
-.duo .phone:nth-child(2){right:2%;top:2%;transform:rotate(4deg);transition-delay:.12s}
-html.js .duo:not(.in) .phone{opacity:0}
-html.js .duo:not(.in) .phone:nth-child(1){transform:translateY(60px) rotate(-9deg)}
-html.js .duo:not(.in) .phone:nth-child(2){transform:translateY(90px) rotate(8deg)}
 @media (max-width:900px){
   .hero{grid-template-columns:1fr;gap:28px;padding-top:44px;min-height:0}
   .hero h1{max-width:none}.hero .lead{max-width:36ch}
-  .duo{height:400px;min-height:0;max-width:400px;margin:0 auto;width:100%}
-  .duo .phone{height:82%}.duo .phone:nth-child(1){left:9%;top:14%}.duo .phone:nth-child(2){right:8%;top:3%}
 }
-@media (prefers-reduced-motion:reduce){html.js .duo .phone{opacity:1!important}html.js .duo:not(.in) .phone:nth-child(1){transform:rotate(-5deg)}html.js .duo:not(.in) .phone:nth-child(2){transform:rotate(4deg)}}
-
-/* hero: a landscape screenshot gets a display frame and sits behind the phone */
-.duo .device{position:absolute;transition:transform 1.1s cubic-bezier(.2,.7,.2,1),opacity .8s ease}
-.duo .wide{width:92%;right:0;top:9%;padding:10px 10px 12px;border-radius:18px;background:#0e0e10;box-shadow:0 34px 80px -22px rgba(0,0,0,.4);transform:rotate(2deg)}
-.duo .wide .screen{border-radius:8px;background:#dbdbdb}
-.duo .wide .screen img{position:static;display:block;width:100%;height:auto;opacity:1;transform:none}
-.duo.mixed .phone{height:70%;left:2%;top:27%;right:auto;transform:rotate(-5deg);z-index:2;transition-delay:.12s}
-html.js .duo:not(.in) .device{opacity:0}
-html.js .duo:not(.in) .wide{transform:translateY(50px) rotate(5deg)}
-@media (max-width:900px){.duo.mixed .phone{height:74%;left:4%;top:24%}.duo .wide{top:6%}}
-@media (prefers-reduced-motion:reduce){html.js .duo .device{opacity:1!important}html.js .duo:not(.in) .wide{transform:rotate(2deg)}}
-
 /* ---------- hero scene: laptop (desktop app + notch panel) with a phone in front ---------- */
 .hero{grid-template-columns:.9fr 1.1fr}
 .scene{position:relative;width:100%;padding:0 0 7% 0}
@@ -304,6 +241,53 @@ main.leaving{opacity:0;transform:translateY(10px);transition-duration:.13s,.13s}
 .intro h2{font-size:clamp(34px,4.6vw,56px)}
 .intro .section-lead{max-width:52ch;margin-top:14px}
 @media (max-width:820px){.intro{min-height:0;padding-top:72px;padding-bottom:0}}
+/* ---------- audit fixes ---------- */
+:root{--tag:#0a55d6}
+@media (prefers-color-scheme:dark){:root{--tag:#7fb0ff}}
+.tag{color:var(--tag)}
+nav{gap:20px}.nav-gap{flex:1}
+.nav-tools{display:flex;align-items:center;gap:10px}
+.menu-btn{display:none;width:40px;height:40px;border:1px solid var(--line);border-radius:12px;background:none;color:var(--text);align-items:center;justify-content:center;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.menu-btn svg{width:20px;height:20px}
+@media (max-width:720px){
+  .menu-btn{display:inline-flex}
+  .nav-links{display:none;position:absolute;left:0;right:0;top:56px;flex-direction:column;align-items:stretch;gap:0;padding:6px 24px 14px;
+    background:var(--bg);border-bottom:1px solid var(--line);box-shadow:0 14px 30px rgba(0,0,0,.12)}
+  header.open .nav-links{display:flex}
+  .nav-links a{display:block;padding:13px 0;font-size:17px;color:var(--text);border-bottom:1px solid var(--line)}
+  .nav-links a:last-child{border-bottom:0}
+}
+/* nothing visible moves while content loads */
+html.js:not(.ready) main > section,html.js:not(.ready) footer{display:none}
+html.js:not(.ready) .hero{min-height:calc(100svh - 56px)}
+/* skip to the next project */
+.next-project{position:absolute;top:70px;right:24px;z-index:3;font:inherit;font-size:13px;font-weight:600;color:var(--muted);background:color-mix(in srgb,var(--bg) 80%,transparent);
+  border:1px solid var(--line);border-radius:999px;padding:6px 14px;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.next-project:hover{color:var(--text)}
+.dots{top:56%}
+@media (max-width:820px){.next-project{top:auto;bottom:max(12px,env(safe-area-inset-bottom));right:16px}}
+/* small phones: give the text more room */
+@media (max-width:820px) and (max-height:620px){
+  .sticky{grid-template-rows:46% 54%}
+  .phone{height:38vh;border-radius:30px;padding:6px}.phone .screen{border-radius:25px}
+  .step .big{font-size:36px}.statement{font-size:20px}
+  .big-stack{margin-bottom:12px}.big-stack span{font-size:13px;padding:4px 10px}
+}
+/* short screens (phone held sideways): no pinning, plain stacked layout */
+@media (max-height:520px){
+  .story{height:auto!important;padding:40px 0;border-top:1px solid var(--line)}
+  .sticky{position:static;height:auto;overflow:visible;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);grid-template-rows:auto;gap:28px;padding:0 24px;align-items:start}
+  .stage{height:auto;position:sticky;top:68px}
+  .tint{display:none}
+  .device{transform:none!important}
+  .phone{height:min(300px,78vh);border-radius:30px;padding:6px}.phone .screen{border-radius:25px}
+  .mac,.browser{width:100%}
+  .copy{height:auto}
+  .step{position:static;opacity:1!important;transform:none!important;pointer-events:auto;margin-bottom:22px;padding-top:0}
+  .step .big{font-size:34px}.statement{font-size:20px;max-width:none}
+  .dots,.next-project{display:none}
+  .intro{min-height:0;padding-top:48px}
+}
 </style>
 </head>
 <body>
@@ -314,15 +298,21 @@ main.leaving{opacity:0;transform:translateY(10px);transition-duration:.13s,.13s}
   <div class="wrap">
     <nav aria-label="Main">
       <a class="brand" href="#top">Ali Yakar</a>
-      <div class="nav-links">
+      <span class="nav-gap"></span>
+      <div class="nav-links" id="nav-links">
         <a href="#projects" data-ui="nav.projects">Projects</a>
         <a href="#process" data-ui="nav.process">How I work</a>
         <a href="#about" data-ui="nav.about">About</a>
         <a href="#contact" data-ui="nav.contact">Contact</a>
+      </div>
+      <div class="nav-tools">
         <div class="lang" role="group" aria-label="Language">
           <button type="button" data-lang="en" aria-pressed="true">EN</button>
           <button type="button" data-lang="tr" aria-pressed="false">TR</button>
         </div>
+        <button type="button" class="menu-btn" aria-expanded="false" aria-controls="nav-links" aria-label="Menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
       </div>
     </nav>
   </div>
@@ -408,15 +398,17 @@ main.leaving{opacity:0;transform:translateY(10px);transition-duration:.13s,.13s}
   var UI = {
     en: {"nav.projects":"Projects","nav.process":"How I work","nav.about":"About","nav.contact":"Contact","hero.cta":"See the apps","hero.cv":"Download CV",
          "about.edu":"Education","about.tools":"Tools","about.certs":"Certifications","tools.daily":"Daily:","tools.also":"Also:",
-         "stack":"Built with","more":"View project","skip":"Skip to projects",
+         "stack":"Built with","more":"View project","skip":"Skip to projects","next":"Next project","after":"Continue",
          "title":"Ali Yakar · iOS Developer & Aspiring Product Manager"},
     tr: {"nav.projects":"Projeler","nav.process":"Çalışma şeklim","nav.about":"Hakkımda","nav.contact":"İletişim","hero.cta":"Uygulamaları gör","hero.cv":"CV'yi indir",
          "about.edu":"Eğitim","about.tools":"Araçlar","about.certs":"Sertifikalar","tools.daily":"Her gün:","tools.also":"Ayrıca:",
-         "stack":"Kullanılanlar","more":"Projeyi incele","skip":"Projelere geç",
+         "stack":"Kullanılanlar","more":"Projeyi incele","skip":"Projelere geç","next":"Sonraki proje","after":"Devam et",
          "title":"Ali Yakar · iOS Geliştirici ve Ürün Yönetimi Adayı"}
   };
   var lang = "en";
   try { lang = localStorage.getItem("lang") || ""; } catch (e) {}
+  var qLang = (/[?&]lang=(en|tr)\b/.exec(location.search) || [])[1];
+  if (qLang) lang = qLang;
   if (lang !== "en" && lang !== "tr") lang = (navigator.language || "").toLowerCase().indexOf("tr") === 0 ? "tr" : "en";
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -438,10 +430,13 @@ main.leaving{opacity:0;transform:translateY(10px);transition-duration:.13s,.13s}
     document.querySelectorAll("[data-en]").forEach(function(n){ n.textContent = n.dataset[lang]; });
     document.querySelectorAll("[data-ui]").forEach(function(n){ n.textContent = UI[lang][n.dataset.ui]; });
     document.querySelectorAll(".lang button").forEach(function(b){ b.setAttribute("aria-pressed", b.dataset.lang === lang ? "true" : "false"); });
+    document.querySelectorAll("img[data-alt-en]").forEach(function(n){ n.alt = lang === "tr" ? n.dataset.altTr : n.dataset.altEn; });
     document.querySelectorAll("[data-count]").forEach(function(n){ if (n._done) n.textContent = fmt(+n.dataset.count) + (n.dataset.suffix || ""); });
   }
   document.querySelectorAll(".lang button").forEach(function(b){
-    b.addEventListener("click", function(){ lang = b.dataset.lang; try { localStorage.setItem("lang", lang); } catch (e) {} applyLang(); });
+    b.addEventListener("click", function(){ lang = b.dataset.lang; try { localStorage.setItem("lang", lang); } catch (e) {}
+      try { history.replaceState(null, "", location.pathname + "?lang=" + lang + location.hash); } catch (e) {}
+      applyLang(); });
   });
   function fmt(n){ return n.toLocaleString(lang === "tr" ? "tr-TR" : "en-US"); }
 
@@ -485,7 +480,7 @@ main.leaving{opacity:0;transform:translateY(10px);transition-duration:.13s,.13s}
       var sticky = el("div", "sticky"), stage = el("div", "stage"), tint = el("div", "tint");
       var kind = ["phone","mac","browser"].indexOf(p.device) >= 0 ? p.device : "phone";
       var dev = el("div", "device " + kind), screen = el("div", "screen");
-      shots.forEach(function(src, i){ var im = new Image(); im.src = safeUrl(src); im.alt = (p.name || "") + " " + (i + 1); im.decoding = "async"; if (pi > 0 || i > 0) im.loading = "lazy"; if (i === 0) im.className = "on"; screen.appendChild(im); });
+      shots.forEach(function(src, i){ var im = new Image(); im.src = safeUrl(src); im.alt = (p.name || "") + " · " + (i + 1) + "/" + shots.length; im.dataset.altEn = (p.name || "") + ", screen " + (i + 1) + " of " + shots.length; im.dataset.altTr = (p.name || "") + ", " + shots.length + " ekrandan " + (i + 1) + "."; im.decoding = "async"; if (pi > 0 || i > 0) im.loading = "lazy"; if (i === 0) im.className = "on"; screen.appendChild(im); });
       if (kind === "phone") dev.appendChild(screen);
       else { var bz = el("div", "bezel");
         if (kind === "browser"){ var bar = el("div", "bar"); bar.appendChild(el("i")); bar.appendChild(el("i")); bar.appendChild(el("i")); bz.appendChild(bar); }
@@ -505,7 +500,9 @@ main.leaving{opacity:0;transform:translateY(10px);transition-duration:.13s,.13s}
 
       var dots = el("div", "dots"); dots.setAttribute("aria-hidden", "true");
       for (var i = 0; i < n; i++){ var b = el("button"); b.type = "button"; b.tabIndex = -1; if (i === 0) b.className = "on"; dots.appendChild(b); }
-      sticky.appendChild(stage); sticky.appendChild(copy); sticky.appendChild(dots); st.appendChild(sticky); stories.appendChild(st);
+      var nx = el("button", "next-project"); nx.type = "button"; ui(nx, pi < arr(D.projects).length - 1 ? "next" : "after");
+      nx.addEventListener("click", function(){ var t = st.nextElementSibling || document.getElementById("process"); if (t) jumpTo(t, null); });
+      sticky.appendChild(stage); sticky.appendChild(copy); sticky.appendChild(dots); sticky.appendChild(nx); st.appendChild(sticky); stories.appendChild(st);
     });
 
     var docs = document.getElementById("documents");
@@ -534,7 +531,12 @@ main.leaving{opacity:0;transform:translateY(10px);transition-duration:.13s,.13s}
     var certs = document.getElementById("certs"); arr(A.certifications).forEach(function(t){ certs.appendChild(el("li", null, t)); });
 
     applyLang();
+    document.documentElement.classList.add("ready");
     motion();
+    if (location.hash.length > 1){
+      var deep = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+      if (deep) requestAnimationFrame(function(){ requestAnimationFrame(function(){ landOn(deep, deep.id); }); });
+    }
   }
 
   // ---------- motion ----------
@@ -574,12 +576,13 @@ main.leaving{opacity:0;transform:translateY(10px);transition-duration:.13s,.13s}
         var total = st.offsetHeight - window.innerHeight;
         window.scrollTo({top: st.offsetTop + total * (i + 0.5) / st._steps.length, behavior: reduce ? "auto" : "smooth"}); }); });
     });
+    var flatMQ = window.matchMedia("(max-height: 520px)");
     function ease(t){ return 1 - Math.pow(1 - t, 3); }
     function frame(){
       var h = document.documentElement, max = h.scrollHeight - h.clientHeight, vh = window.innerHeight;
       bar.style.transform = "scaleX(" + (max > 0 ? h.scrollTop / max : 0) + ")";
       head.classList.toggle("scrolled", h.scrollTop > 8);
-      if (reduce) { ticking = false; return; }
+      if (reduce || flatMQ.matches) { ticking = false; return; }
       var rects = stories.map(function(st){ return {top: st.getBoundingClientRect().top, h: st.offsetHeight}; });
       stories.forEach(function(st, si){
         var top = rects[si].top, height = rects[si].h;
@@ -608,17 +611,19 @@ main.leaving{opacity:0;transform:translateY(10px);transition-duration:.13s,.13s}
 
 
   // ---------- section jumps: quick fade instead of a long scroll ----------
-  document.addEventListener("click", function(e){
-    var a = e.target.closest ? e.target.closest('a[href^="#"]') : null;
-    if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-    var id = a.getAttribute("href").slice(1), target = document.getElementById(id);
-    if (!target) return;
-    e.preventDefault();
+  var headerEl = document.querySelector("header"), menuBtn = document.querySelector(".menu-btn");
+  function setMenu(open){ headerEl.classList.toggle("open", open); menuBtn.setAttribute("aria-expanded", open ? "true" : "false"); }
+  menuBtn.addEventListener("click", function(){ setMenu(!headerEl.classList.contains("open")); });
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape") setMenu(false); });
+  function landOn(target, id){
+    var y = id === "top" ? 0 : target.getBoundingClientRect().top + window.pageYOffset - 56;
+    window.scrollTo(0, Math.max(0, y));
+  }
+  function jumpTo(target, id){
     var main = document.querySelector("main");
     function go(){
-      var y = id === "top" ? 0 : target.getBoundingClientRect().top + window.pageYOffset - 56;
-      window.scrollTo(0, Math.max(0, y));
-      try { history.pushState(null, "", "#" + id); } catch (err) {}
+      landOn(target, id);
+      if (id) { try { history.pushState(null, "", location.pathname + location.search + "#" + id); } catch (err) {} }
       if (!target.hasAttribute("tabindex")) target.setAttribute("tabindex", "-1");
       target.focus({preventScroll: true});
       main.classList.remove("leaving");
@@ -626,6 +631,14 @@ main.leaving{opacity:0;transform:translateY(10px);transition-duration:.13s,.13s}
     if (reduce) { go(); return; }
     main.classList.add("leaving");
     setTimeout(go, 140);
+  }
+  document.addEventListener("click", function(e){
+    var a = e.target.closest ? e.target.closest('a[href^="#"]') : null;
+    if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var id = a.getAttribute("href").slice(1), target = document.getElementById(id);
+    if (!target) return;
+    e.preventDefault(); setMenu(false);
+    jumpTo(target, id);
   });
 
   document.getElementById("year").textContent = new Date().getFullYear();
@@ -637,8 +650,9 @@ main.leaving{opacity:0;transform:translateY(10px);transition-duration:.13s,.13s}
   })).then(function(res){
     var D = {}; files.forEach(function(f, i){ D[f] = res[i]; }); render(D);
   }).catch(function(){
+    document.documentElement.classList.add("ready");
     document.querySelectorAll(".reveal").forEach(function(n){ n.classList.add("in"); });
-    document.querySelector(".lead").textContent = "Content could not be loaded. Please refresh the page.";
+    document.querySelector(".lead").textContent = lang === "tr" ? "İçerik yüklenemedi. Lütfen sayfayı yenileyin." : "Content could not be loaded. Please refresh the page.";
   });
 })();
 </script>

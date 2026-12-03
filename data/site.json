@@ -18,8 +18,8 @@
     {
       "value": 3,
       "suffix": "",
-      "label_en": "platforms: iOS, macOS and desktop",
-      "label_tr": "platform: iOS, macOS ve masaüstü"
+      "label_en": "platforms: iOS, macOS and web",
+      "label_tr": "platform: iOS, macOS ve web"
     },
     {
       "value": 3200,
@@ -50,6 +50,6 @@
     "github": "https://github.com/aliyakarr9",
     "cv": ""
   },
-  "footer_en": "Built by hand, hosted on GitHub Pages.",
-  "footer_tr": "Elle yazıldı, GitHub Pages'te yayında."
+  "footer_en": "Hosted on GitHub Pages.",
+  "footer_tr": "GitHub Pages'te yayında."
 }

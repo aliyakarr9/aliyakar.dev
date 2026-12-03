@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found · Ali Yakar</title>
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+:root{--bg:#fff;--text:#1d1d1f;--muted:#6e6e73;--btn:#0a66ff}
+@media (prefers-color-scheme:dark){:root{--bg:#0b0b0f;--text:#f5f5f7;--muted:#a1a1a6;--btn:#2563eb}}
+*{box-sizing:border-box;margin:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:24px;text-align:center;-webkit-font-smoothing:antialiased}
+h1{font-size:clamp(34px,6vw,56px);letter-spacing:-.03em;line-height:1.05}
+p{color:var(--muted);font-size:19px;margin:14px 0 28px;line-height:1.5}
+a{display:inline-block;background:var(--btn);color:#fff;text-decoration:none;font-weight:600;font-size:15px;padding:11px 22px;border-radius:999px}
+a:focus-visible{outline:2px solid var(--btn);outline-offset:3px}
+</style>
+</head>
+<body>
+<main>
+  <h1 id="t">This page doesn't exist.</h1>
+  <p id="d">The address may be mistyped, or the page may have moved.</p>
+  <a href="/" id="b">Go to the home page</a>
+</main>
+<script>
+if ((navigator.language || "").toLowerCase().indexOf("tr") === 0) {
+  document.documentElement.lang = "tr";
+  document.title = "Sayfa bulunamadı · Ali Yakar";
+  document.getElementById("t").textContent = "Böyle bir sayfa yok.";
+  document.getElementById("d").textContent = "Adres yanlış yazılmış ya da sayfa taşınmış olabilir.";
+  document.getElementById("b").textContent = "Ana sayfaya dön";
+}
+</script>
+</body>
+</html>
