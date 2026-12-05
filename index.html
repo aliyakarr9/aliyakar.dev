@@ -288,6 +288,42 @@ html.js:not(.ready) .hero{min-height:calc(100svh - 56px)}
   .dots,.next-project{display:none}
   .intro{min-height:0;padding-top:48px}
 }
+/* ---------- 3D mode (html.three): the hero and the projects become one scroll-driven scene; without it the classic page below is used ---------- */
+#track{display:none}
+html.three #track{display:block;position:relative;min-height:100svh;margin-top:-56px}
+html.three .hero,html.three #projects .intro,html.three #stories{display:none}
+#stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--bg)}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .7s ease}
+html.three-loaded #gl{opacity:1}
+html.three #projects{padding:0;border:0}
+.ov{padding:0;border:0;position:absolute;top:50%;width:min(430px,36vw);margin-top:-150px;opacity:0;visibility:hidden;will-change:transform,opacity}
+#ov-0{opacity:1;visibility:visible}
+.ov.left{left:max(24px,calc((100vw - 1180px)/2))}
+.ov.right{right:max(24px,calc((100vw - 1180px)/2))}
+.ov h1{font-size:clamp(34px,4.2vw,58px);line-height:1.05;letter-spacing:-.035em;font-weight:700;text-wrap:balance}
+.ov h2{font-size:clamp(40px,4.7vw,66px);line-height:1;letter-spacing:-.045em;font-weight:700;overflow-wrap:anywhere}
+.ov p{color:var(--muted);font-size:19px;line-height:1.5;margin-top:16px;text-wrap:pretty}
+.ov .tagline{font-size:clamp(20px,2.2vw,27px);font-weight:600;letter-spacing:-.02em;line-height:1.25;margin-top:12px}
+.ov .body{font-size:17px;max-width:38ch}
+.ov .tag{margin-bottom:12px}
+.ov .actions{margin-top:24px;gap:10px}
+.ov > .btn{margin-top:22px}
+#rail{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);z-index:4;display:flex;gap:4px;padding:4px;border:1px solid var(--line);border-radius:999px;background:color-mix(in srgb,var(--bg) 72%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+#rail:empty{display:none}
+#rail button{font:inherit;font-size:13px;font-weight:600;color:var(--muted);background:none;border:0;border-radius:999px;padding:6px 12px;cursor:pointer;white-space:nowrap;touch-action:manipulation}
+#rail button.on{background:var(--text);color:var(--bg)}
+#load3d{position:absolute;left:50%;bottom:34px;width:160px;height:3px;margin-left:-80px;border-radius:2px;background:var(--line);overflow:hidden;transition:opacity .4s ease}
+#bar{display:block;height:100%;background:var(--text);transform-origin:0 50%;transform:scaleX(0);transition:transform .2s ease}
+html.three-loaded #load3d{opacity:0}
+html.three-portrait .ov{top:auto;bottom:86px;left:20px;right:20px;width:auto;margin-top:0}
+html.three-portrait .ov h2{font-size:44px}html.three-portrait .ov h1{font-size:30px}
+html.three-portrait .ov p{font-size:16px;margin-top:10px}html.three-portrait .ov .tagline{font-size:20px}
+html.three-portrait .ov .body{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+html.three-portrait .ov > .btn{margin-top:14px;padding:9px 16px}
+html.three-portrait .ov .actions{margin-top:16px}html.three-portrait .ov .actions .btn{padding:9px 15px;font-size:14px}
+html.three-portrait #rail{bottom:max(14px,env(safe-area-inset-bottom));max-width:calc(100vw - 24px);overflow-x:auto}
+html.three-portrait #rail button{font-size:11px;padding:6px 7px}
+html.three header{background:color-mix(in srgb,var(--bg) 55%,transparent)}
 </style>
 </head>
 <body>
@@ -319,6 +355,24 @@ html.js:not(.ready) .hero{min-height:calc(100svh - 56px)}
 </header>
 
 <main id="top">
+  <div id="track">
+    <div id="stage">
+      <canvas id="gl" aria-hidden="true"></canvas>
+      <div id="overlays">
+        <section class="ov left" id="ov-0">
+          <h1 data-bind="site:hero.headline"></h1>
+          <p data-bind="site:hero.lead"></p>
+          <div class="actions">
+            <a class="btn primary" href="#projects" data-ui="hero.cta">See the apps</a>
+            <a class="btn" data-href="github" rel="me">GitHub</a>
+            <a class="btn" data-href="linkedin" rel="me">LinkedIn</a>
+          </div>
+        </section>
+      </div>
+      <nav id="rail" aria-label="Projects"></nav>
+      <div id="load3d" aria-hidden="true"><span id="bar"></span></div>
+    </div>
+  </div>
   <div class="wrap hero">
     <div class="hero-copy">
       <h1 class="reveal" data-bind="site:hero.headline"></h1>
@@ -412,6 +466,21 @@ html.js:not(.ready) .hero{min-height:calc(100svh - 56px)}
   if (lang !== "en" && lang !== "tr") lang = (navigator.language || "").toLowerCase().indexOf("tr") === 0 ? "tr" : "en";
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  // ---------- 3D mode: only where it can run well; everything else keeps the classic page ----------
+  var three = null, track = document.getElementById("track");
+  var want3d = !reduce && /[?&]3d=1\b/.test(location.search) && innerHeight >= 520 && (function(){
+    try { var c = document.createElement("canvas"); return !!(window.WebGLRenderingContext && (c.getContext("webgl2") || c.getContext("webgl"))); } catch (e) { return false; }
+  })();
+  function set3d(on){
+    var h = document.documentElement.classList;
+    h.toggle("three", on); if (!on) { h.remove("three-portrait"); h.remove("three-loaded"); }
+  }
+  if (want3d) { set3d(true); document.documentElement.classList.toggle("three-portrait", innerWidth / innerHeight < 0.85); }
+  function projectsTop(){
+    if (three) return three.stationTop(1);
+    return track.getBoundingClientRect().top + window.pageYOffset + (track.offsetHeight - innerHeight) / 4.55;
+  }
+
   // ---------- tiny DOM helpers (text only, never HTML) ----------
   function el(tag, cls, text){ var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
   function bi(node, obj, key){ // bilingual text from key_en / key_tr
@@ -435,7 +504,7 @@ html.js:not(.ready) .hero{min-height:calc(100svh - 56px)}
   }
   document.querySelectorAll(".lang button").forEach(function(b){
     b.addEventListener("click", function(){ lang = b.dataset.lang; try { localStorage.setItem("lang", lang); } catch (e) {}
-      try { history.replaceState(null, "", location.pathname + "?lang=" + lang + location.hash); } catch (e) {}
+      try { var q = new URLSearchParams(location.search); q.set("lang", lang); history.replaceState(null, "", location.pathname + "?" + q + location.hash); } catch (e) {}
       applyLang(); });
   });
   function fmt(n){ return n.toLocaleString(lang === "tr" ? "tr-TR" : "en-US"); }
@@ -616,7 +685,7 @@ html.js:not(.ready) .hero{min-height:calc(100svh - 56px)}
   menuBtn.addEventListener("click", function(){ setMenu(!headerEl.classList.contains("open")); });
   document.addEventListener("keydown", function(e){ if (e.key === "Escape") setMenu(false); });
   function landOn(target, id){
-    var y = id === "top" ? 0 : target.getBoundingClientRect().top + window.pageYOffset - 56;
+    var y = id === "top" ? 0 : (want3d && id === "projects") ? projectsTop() : target.getBoundingClientRect().top + window.pageYOffset - 56;
     window.scrollTo(0, Math.max(0, y));
   }
   function jumpTo(target, id){
@@ -649,6 +718,10 @@ html.js:not(.ready) .hero{min-height:calc(100svh - 56px)}
     return fetch("data/" + f + ".json", {cache: "no-cache"}).then(function(r){ if (!r.ok) throw new Error(f); return r.json(); });
   })).then(function(res){
     var D = {}; files.forEach(function(f, i){ D[f] = res[i]; }); render(D);
+    if (want3d) import("./assets/scene.js").then(function(m){
+      three = m.start(D.site, D.projects); applyLang();
+      if (location.hash === "#projects") window.scrollTo(0, projectsTop());
+    }).catch(function(){ want3d = false; set3d(false); });
   }).catch(function(){
     document.documentElement.classList.add("ready");
     document.querySelectorAll(".reveal").forEach(function(n){ n.classList.add("in"); });
