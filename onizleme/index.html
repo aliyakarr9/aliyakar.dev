@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3D scroll preview · Ali Yakar</title>
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<style>
+:root{--bg:#fff;--text:#1d1d1f;--muted:#6e6e73;--line:rgba(0,0,0,.1);--btn:#0a66ff;--tag:#0a55d6}
+@media (prefers-color-scheme:dark){:root{--bg:#0b0b0f;--text:#f5f5f7;--muted:#a1a1a6;--line:rgba(255,255,255,.12);--btn:#2563eb;--tag:#7fb0ff}}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased;line-height:1.5}
+#track{position:relative}
+#stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block}
+header{position:fixed;top:0;left:0;right:0;z-index:5;height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 max(24px,calc((100vw - 1180px)/2));font-size:15px}
+header b{font-weight:600}
+header a{color:var(--muted);text-decoration:none;font-weight:600;border:1px solid var(--line);border-radius:999px;padding:6px 14px;background:color-mix(in srgb,var(--bg) 70%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.ov{position:absolute;top:50%;width:min(430px,36vw);margin-top:-150px;opacity:0;will-change:transform,opacity}
+.ov.left{left:max(24px,calc((100vw - 1180px)/2))}
+.ov.right{right:max(24px,calc((100vw - 1180px)/2))}
+.ov h1{font-size:clamp(34px,4.2vw,58px);line-height:1.05;letter-spacing:-.035em;font-weight:700;text-wrap:balance}
+.ov h2{font-size:clamp(40px,4.7vw,66px);line-height:1;letter-spacing:-.045em;font-weight:700;overflow-wrap:anywhere}
+.ov p{color:var(--muted);font-size:19px;margin-top:16px;text-wrap:pretty}
+.ov .tagline{font-size:clamp(20px,2.2vw,27px);font-weight:600;letter-spacing:-.02em;line-height:1.25;margin-top:12px}
+.ov .body{font-size:17px;max-width:38ch}
+.tag{display:inline-block;font-size:13px;font-weight:600;color:var(--tag);background:color-mix(in srgb,var(--tag) 12%,transparent);padding:3px 10px;border-radius:999px;margin-bottom:12px}
+.btn{display:inline-block;margin-top:22px;background:var(--btn);color:#fff;text-decoration:none;font-weight:600;font-size:15px;padding:11px 20px;border-radius:999px}
+.hint{margin-top:26px;font-size:14px;color:var(--muted)}
+#rail{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);z-index:4;display:flex;gap:4px;padding:4px;border:1px solid var(--line);border-radius:999px;background:color-mix(in srgb,var(--bg) 72%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+#rail button{font:inherit;font-size:13px;font-weight:600;color:var(--muted);background:none;border:0;border-radius:999px;padding:6px 12px;cursor:pointer;white-space:nowrap;touch-action:manipulation}
+#rail button.on{background:var(--text);color:var(--bg)}
+#load{position:fixed;inset:0;z-index:9;background:var(--bg);display:grid;place-items:center;transition:opacity .5s ease,visibility .5s}
+#load div{width:160px;height:3px;border-radius:2px;background:var(--line);overflow:hidden}
+#bar{display:block;height:100%;background:var(--text);transform-origin:0 50%;transform:scaleX(0);transition:transform .2s ease}
+html.loaded #load{opacity:0;visibility:hidden}
+.after{max-width:760px;margin:0 auto;padding:96px 24px 120px;position:relative;z-index:2}
+.after h2{font-size:clamp(30px,4vw,40px);letter-spacing:-.025em;line-height:1.1}
+.after p{color:var(--muted);font-size:18px;margin-top:14px}
+:focus-visible{outline:2px solid var(--btn);outline-offset:3px;border-radius:8px}
+html.portrait .ov{top:auto;bottom:86px;left:20px;right:20px;width:auto;margin-top:0}
+html.portrait .ov h2{font-size:44px}html.portrait .ov h1{font-size:32px}
+html.portrait .ov p{font-size:16px;margin-top:10px}html.portrait .ov .tagline{font-size:20px}
+html.portrait .ov .body{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+html.portrait .btn{margin-top:14px;padding:9px 16px}
+html.portrait .hint{display:none}
+html.portrait #rail{bottom:max(14px,env(safe-area-inset-bottom));max-width:calc(100vw - 24px);overflow-x:auto}
+html.portrait #rail button{font-size:11px;padding:6px 7px}
+</style>
+</head>
+<body>
+<div id="load" aria-hidden="true"><div><span id="bar"></span></div></div>
+<header><b>Ali Yakar</b><a href="../" id="back">Back to the current site</a></header>
+<main>
+  <div id="track">
+    <div id="stage">
+      <canvas id="gl" aria-hidden="true"></canvas>
+      <div id="overlays">
+        <section class="ov left" id="ov-0"><h1></h1><p></p><p class="hint" id="hint">Scroll to fly through the apps. Move the mouse to look around.</p></section>
+      </div>
+      <nav id="rail" aria-label="Projects"></nav>
+    </div>
+  </div>
+  <div class="after">
+    <h2 id="a1">The rest of the page continues as it is today.</h2>
+    <p id="a2">How I work, About and Contact would follow here as ordinary sections. This page is only a preview of the scroll-driven 3D part.</p>
+  </div>
+</main>
+<script>
+if ((/[?&]lang=tr\b/.test(location.search)) || (!/[?&]lang=en\b/.test(location.search) && (navigator.language || "").toLowerCase().indexOf("tr") === 0)) {
+  document.documentElement.lang = "tr";
+  document.getElementById("back").textContent = "Mevcut siteye dön";
+  document.getElementById("hint").textContent = "Uygulamaların arasında uçmak için kaydır. Etrafa bakmak için fareyi oynat.";
+  document.getElementById("a1").textContent = "Sayfanın devamı bugünkü gibi sürer.";
+  document.getElementById("a2").textContent = "Çalışma şeklim, Hakkımda ve İletişim bölümleri burada normal bölümler olarak devam eder. Bu sayfa yalnızca kaydırmayla ilerleyen 3D kısmın önizlemesi.";
+}
+</script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
