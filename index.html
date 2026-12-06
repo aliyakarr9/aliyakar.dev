@@ -301,7 +301,7 @@ html.three #projects{padding:0;border:0}
 .ov.left{left:max(24px,calc((100vw - 1180px)/2))}
 .ov.right{right:max(24px,calc((100vw - 1180px)/2))}
 .ov h1{font-size:clamp(34px,4.2vw,58px);line-height:1.05;letter-spacing:-.035em;font-weight:700;text-wrap:balance}
-.ov h2{font-size:clamp(40px,4.7vw,66px);line-height:1;letter-spacing:-.045em;font-weight:700;overflow-wrap:anywhere}
+.ov h2{font-size:clamp(40px,4.4vw,62px);line-height:1;letter-spacing:-.045em;font-weight:700;overflow-wrap:anywhere}
 .ov p{color:var(--muted);font-size:19px;line-height:1.5;margin-top:16px;text-wrap:pretty}
 .ov .tagline{font-size:clamp(20px,2.2vw,27px);font-weight:600;letter-spacing:-.02em;line-height:1.25;margin-top:12px}
 .ov .body{font-size:17px;max-width:38ch}
@@ -468,7 +468,7 @@ html.three header{background:color-mix(in srgb,var(--bg) 55%,transparent)}
 
   // ---------- 3D mode: only where it can run well; everything else keeps the classic page ----------
   var three = null, track = document.getElementById("track");
-  var want3d = !reduce && /[?&]3d=1\b/.test(location.search) && innerHeight >= 520 && (function(){
+  var want3d = !reduce && !/[?&]3d=0\b/.test(location.search) && innerHeight >= 520 && !(navigator.connection && navigator.connection.saveData) && (function(){
     try { var c = document.createElement("canvas"); return !!(window.WebGLRenderingContext && (c.getContext("webgl2") || c.getContext("webgl"))); } catch (e) { return false; }
   })();
   function set3d(on){
