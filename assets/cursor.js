@@ -4,7 +4,7 @@ export function start() {
   const root = document.documentElement;
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const css = document.createElement("style");
-  css.textContent = "html.cur-on,html.cur-on *{cursor:none!important}.ctrail{position:fixed;left:0;top:0;width:100vw;height:100vh;z-index:1000;pointer-events:none}";
+  css.textContent = "html.cur-on,html.cur-on *{cursor:none!important}.ctrail{position:fixed;left:0;top:0;width:640px;height:640px;z-index:1000;pointer-events:none;mix-blend-mode:difference;will-change:transform}";
   document.head.appendChild(css);
   const cv = document.createElement("canvas"); cv.className = "ctrail"; cv.setAttribute("aria-hidden", "true"); document.body.appendChild(cv);
   const ctx = cv.getContext("2d");
@@ -21,13 +21,15 @@ export function start() {
   const nodes = Array.from({ length: N }, () => [-100, -100]);
   const sparks = [], ripples = [];
   let x = -100, y = -100, px = x, py = y, vx = 0, vy = 0, seen = false, over = false, down = false;
-  let shape = 0, hov = 0, spin = 0, still = 0, last = 0, run = false, ink = "#fff", inkAt = 0, alpha = 0;
+  let shape = 0, hov = 0, spin = 0, still = 0, last = 0, run = false, alpha = 0;
+  const ink = "#fff", BOX = 640;
 
   function frame(now) {
     const dt = Math.min(0.05, Math.max(0.001, (now - last) / 1000)); last = now;
-    const d = Math.min(2, devicePixelRatio || 1), W = innerWidth, H = innerHeight;
-    if (cv.width !== Math.round(W * d) || cv.height !== Math.round(H * d)) { cv.width = Math.round(W * d); cv.height = Math.round(H * d); }
-    if (now - inkAt > 600) { inkAt = now; ink = getComputedStyle(root).getPropertyValue("--text").trim() || "#fff"; }
+    // The canvas is a 640px window that travels with the pointer and is blended as a difference, so the comet is
+    // light on dark surfaces and dark on light ones, and only that window is ever recomposited.
+    const d = Math.min(2, devicePixelRatio || 1), W = BOX, H = BOX;
+    if (cv.width !== Math.round(W * d)) { cv.width = cv.height = Math.round(W * d); }
     const k = (rate) => 1 - Math.exp(-rate * dt);
     vx += ((x - px) / dt - vx) * k(18); vy += ((y - py) / dt - vy) * k(18); px = x; py = y;
     const speed = Math.hypot(vx, vy);
@@ -58,12 +60,15 @@ export function start() {
     // dust shed at speed
     if (speed > 900 && sparks.length < 46 && Math.random() < 0.55) { const s = nodes[4 + (Math.random() * 6 | 0)]; sparks.push({ x: s[0], y: s[1], vx: (Math.random() - 0.5) * 60 - vx * 0.03, vy: (Math.random() - 0.5) * 60 - vy * 0.03, t: 0, life: 0.45 + Math.random() * 0.3, r: 0.8 + Math.random() * 1.1 }); }
 
-    ctx.setTransform(d, 0, 0, d, 0, 0); ctx.clearRect(0, 0, W, H);
+    const ox0 = Math.round(x - BOX / 2), oy0 = Math.round(y - BOX / 2);
+    cv.style.transform = `translate3d(${ox0}px,${oy0}px,0)`;
+    ctx.setTransform(d, 0, 0, d, 0, 0); ctx.clearRect(0, 0, W, H); ctx.translate(-ox0, -oy0);
     ctx.strokeStyle = ink; ctx.fillStyle = ink; ctx.lineCap = "round"; ctx.lineJoin = "round";
     // the tail as a ribbon through the nodes (Catmull-Rom), thick and fading when flying, an even hairline when shaped
     const shaped = Math.min(1, shape * (1 - hov) + hov);
     const P = (i) => nodes[Math.max(0, Math.min(N - 1, i))];
     let ax = nodes[0][0], ay = nodes[0][1];
+    ctx.lineCap = "butt"; // round caps would overlap at every joint and bead the translucent tail
     for (let i = 0; i < N - 1; i++) {
       const p0 = P(i - 1), p1 = P(i), p2 = P(i + 1), p3 = P(i + 2);
       for (let s = 1; s <= 4; s++) {
@@ -76,6 +81,7 @@ export function start() {
         ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(bx, by); ctx.stroke(); ax = bx; ay = by;
       }
     }
+    ctx.lineCap = "round";
     // the head: stretched along its motion when flying, a small steady dot inside the 9 and the orbit
     const st = Math.min(6.5, speed * 0.0045) * (1 - shaped), r0 = 4.6 * (1 - shaped) + 3 * shaped - (hov > 0.5 && down ? 1 : 0);
     ctx.globalAlpha = alpha; ctx.beginPath(); ctx.ellipse(x, y, r0 + st, Math.max(2.2, r0 - st * 0.28), Math.atan2(vy, vx), 0, TAU); ctx.fill();
