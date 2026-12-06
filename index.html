@@ -1001,6 +1001,9 @@ html.three .contact .btn:is(:hover,:focus-visible,.hv) .sq i:nth-child(5){backgr
     jumpTo(target, id);
   });
 
+  // custom pointer, mouse only; ?cur=1..4 previews a design
+  var curMode = /[?&]cur=1\b/.test(location.search) ? 1 : 0;
+  if (curMode && window.matchMedia("(hover:hover) and (pointer:fine)").matches) import("./assets/cursor.js").then(function(m){ m.start(curMode); }).catch(function(){});
   if (window.matchMedia("(hover:hover)").matches) document.addEventListener("pointermove", function(e){
     var c = e.target.closest ? e.target.closest(".card,.principle,#now-list li,.cols > div,.contact .wrap") : null; if (!c) return;
     var r = c.getBoundingClientRect(); c.style.setProperty("--mx", (e.clientX - r.left) + "px"); c.style.setProperty("--my", (e.clientY - r.top) + "px");
