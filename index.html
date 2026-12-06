@@ -335,27 +335,26 @@ html.three main > section{border-top:0;padding:120px 0;position:relative}
 html.three #projects{padding:0}
 html.three main > section > .wrap{position:relative;z-index:1}
 html.three main > section:not(#projects)::before{content:"";position:absolute;inset:0;pointer-events:none;
-  background:radial-gradient(52% 60% at var(--gx,88%) 12%,color-mix(in srgb,var(--ga,var(--p1,#0a66ff)) 15%,transparent),transparent 72%),
-             radial-gradient(44% 52% at var(--hx,4%) 92%,color-mix(in srgb,var(--gb,var(--p2,#7b61ff)) 11%,transparent),transparent 72%)}
-html.three #process{--ga:var(--p1);--gb:var(--p4,var(--p1))}
-html.three #now{--ga:var(--p2,var(--p1));--gb:var(--p3,var(--p1));--gx:8%;--hx:96%}
-html.three #about{--ga:var(--p3,var(--p1));--gb:var(--p1)}
+  background:radial-gradient(52% 60% at var(--gx,88%) 12%,color-mix(in srgb,var(--text) 5%,transparent),transparent 72%)}
+html.three #now{--gx:8%}
+/* calm palette below the scene: neutral surfaces, one quiet accent */
+html.three :is(.card,.principle,#now-list li,.cols > div,.contact .wrap){--pc:color-mix(in srgb,var(--accent) 38%,var(--muted)) !important}
 html.three .contact::before{display:none}
 html.three section h2{font-size:clamp(34px,4.6vw,58px);line-height:1.04;letter-spacing:-.04em;text-wrap:balance}
 html.three .section-lead{font-size:19px;margin-top:16px}
 html.three :is(.card,.principle,#now-list li,.cols > div){position:relative;overflow:hidden;border:1px solid var(--line);border-radius:24px;
   background:color-mix(in srgb,var(--card) 74%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
 html.three :is(.card,.principle,#now-list li,.cols > div,.contact .wrap)::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .35s ease;
-  background:radial-gradient(280px circle at var(--mx,50%) var(--my,50%),color-mix(in srgb,var(--pc,var(--accent)) 17%,transparent),transparent 72%)}
+  background:radial-gradient(280px circle at var(--mx,50%) var(--my,50%),color-mix(in srgb,var(--text) 7%,transparent),transparent 72%)}
 html.three :is(.card,.principle,#now-list li,.cols > div,.contact .wrap):hover::after{opacity:1}
 html.three .grid3{gap:16px;margin-top:44px}
 html.three .card{padding:0 0 26px;display:flex;flex-direction:column}
-html.three a.card:hover{transform:none;border-color:color-mix(in srgb,var(--pc) 55%,var(--line))}
+html.three a.card:hover{transform:none;border-color:color-mix(in srgb,var(--text) 26%,transparent)}
 html.three .card > h3{margin:22px 26px 6px;font-size:21px;letter-spacing:-.02em}
 html.three .card > p{margin:0 26px}
-html.three .card > .go{margin:16px 26px 0;color:color-mix(in srgb,var(--pc) 62%,var(--text))}
+html.three .card > .go{margin:16px 26px 0;color:var(--text)}
 html.three .art{display:grid;place-items:end center;height:150px;overflow:hidden;perspective:700px;
-  background:linear-gradient(165deg,color-mix(in srgb,var(--pc) 24%,transparent),color-mix(in srgb,var(--pc) 5%,transparent))}
+  background:linear-gradient(165deg,color-mix(in srgb,var(--text) 8%,transparent),color-mix(in srgb,var(--text) 2%,transparent))}
 .sheet{display:grid;align-content:start;gap:9px;width:172px;height:112px;padding:16px 16px 0;border-radius:12px 12px 0 0;background:var(--card);
   box-shadow:0 -1px 0 var(--line),0 18px 40px rgba(0,0,0,.22);transform:rotateX(22deg) rotateZ(-5deg) translateY(10px);transform-origin:50% 100%;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
 html.three a.card:hover .sheet{transform:rotateX(6deg) rotateZ(-1deg) translateY(0)}
@@ -368,7 +367,7 @@ html.three a.card:hover .sheet{transform:rotateX(6deg) rotateZ(-1deg) translateY
 html.three .principles{gap:16px;margin-top:16px;padding-top:0;border-top:0}
 html.three .principle{padding:26px}
 html.three .principle h3{font-size:21px;letter-spacing:-.02em;margin:18px 0 6px}
-html.three .ic{display:grid;place-items:center;width:46px;height:46px;border-radius:14px;color:color-mix(in srgb,var(--pc) 70%,var(--text));background:color-mix(in srgb,var(--pc) 18%,transparent)}
+html.three .ic{display:grid;place-items:center;width:46px;height:46px;border-radius:14px;color:var(--text);background:color-mix(in srgb,var(--text) 8%,transparent)}
 .ic svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 html.three .list{grid-template-columns:repeat(3,1fr);gap:16px;margin-top:44px}
 html.three #now-list li{flex-direction:column;gap:18px;padding:26px}
@@ -385,8 +384,8 @@ html.three .cols li > strong[data-ui]{display:block;font-size:14px;color:var(--m
 html.three .cols .sep{display:none}
 html.three .chip{display:inline-block;margin:0 6px 6px 0;padding:5px 12px;border-radius:999px;border:1px solid var(--line);font-size:14px;font-weight:500;background:color-mix(in srgb,var(--text) 4%,transparent)}
 html.three .contact{padding:40px 24px 120px}
-html.three .contact .wrap{overflow:hidden;border:1px solid var(--line);border-radius:36px;padding:104px 28px;--pc:var(--p1);
-  background:radial-gradient(70% 90% at 12% 0%,color-mix(in srgb,var(--p1,#0a66ff) 22%,transparent),transparent 70%),radial-gradient(60% 80% at 92% 100%,color-mix(in srgb,var(--p2,#7b61ff) 20%,transparent),transparent 70%),color-mix(in srgb,var(--card) 80%,transparent)}
+html.three .contact .wrap{overflow:hidden;border:1px solid var(--line);border-radius:36px;padding:104px 28px;
+  background:radial-gradient(70% 90% at 12% 0%,color-mix(in srgb,var(--text) 7%,transparent),transparent 70%),color-mix(in srgb,var(--card) 80%,transparent)}
 html.three .contact .wrap > *{position:relative;z-index:1}
 html.three .contact h2{font-size:clamp(46px,7.4vw,96px);letter-spacing:-.05em;line-height:1}
 html.three .contact .section-lead{font-size:20px;margin-top:20px}
