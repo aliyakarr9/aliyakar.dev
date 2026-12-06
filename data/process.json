@@ -52,10 +52,10 @@
       "text_tr": "İnternetsiz çalışan uygulamalar. Siz başka türlü seçmedikçe veriniz cihazınızda kalır."
     },
     {
-      "title_en": "Details people feel",
-      "title_tr": "Hissedilen detaylar",
-      "text_en": "I treat haptics, Reduce Motion support, VoiceOver labels and Dark Mode as part of the feature.",
-      "text_tr": "Titreşim, Hareketi Azalt desteği, VoiceOver etiketleri ve Koyu Mod'u özelliğin bir parçası sayıyorum."
+      "title_en": "Details are part of the feature",
+      "title_tr": "Detaylar da özelliğin parçası",
+      "text_en": "I don't call a feature done until its haptics, VoiceOver labels, Dark Mode and Reduce Motion support are in place.",
+      "text_tr": "Bir özelliği titreşimi, VoiceOver etiketleri, Koyu Mod'u ve Hareketi Azalt desteği tamamlanmadan bitmiş saymıyorum."
     }
   ]
 }
