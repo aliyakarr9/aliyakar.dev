@@ -322,7 +322,14 @@ html.three-loaded #load3d{opacity:0}
 html.three-portrait .ov{top:auto;bottom:86px;left:20px;right:20px;width:auto;margin-top:0}
 html.three-portrait .ov h2{font-size:44px}html.three-portrait .ov h1{font-size:30px}
 html.three-portrait .ov p{font-size:16px;margin-top:10px}html.three-portrait .ov .tagline{font-size:20px}
-html.three-portrait .ov .body{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+@media (max-height:720px){html.three-portrait .ov h1{font-size:24px}html.three-portrait .ov .actions{margin-top:12px}html.three-portrait .ov h2{font-size:36px}html.three-portrait .ov p{font-size:14.5px;margin-top:8px}html.three-portrait .ov .tagline{font-size:18px}html.three-portrait .ov{bottom:74px}}
+/* tablets held upright: the same stacked layout, at a reading size */
+@media (min-width:700px){html.three-portrait .ov{left:56px;right:56px;bottom:120px;max-width:680px}
+  html.three-portrait .ov h2{font-size:76px}html.three-portrait .ov h1{font-size:52px}
+  html.three-portrait .ov p{font-size:21px;margin-top:14px}html.three-portrait .ov .tagline{font-size:30px}
+  html.three-portrait .ov > .btn{margin-top:24px;padding:13px 24px;font-size:17px}html.three-portrait .ov .actions{margin-top:26px}html.three-portrait .ov .actions .btn{padding:13px 22px;font-size:16px}
+  @media (max-height:1100px){html.three-portrait .ov h1{font-size:42px}html.three-portrait .ov h2{font-size:64px}html.three-portrait .ov{bottom:104px}}
+  html.three-portrait #rail{bottom:36px}html.three-portrait #rail button{font-size:14px;padding:8px 14px}}
 html.three-portrait .ov > .btn{margin-top:14px;padding:9px 16px}
 html.three-portrait .ov .actions{margin-top:16px}html.three-portrait .ov .actions .btn{padding:9px 15px;font-size:14px}
 html.three-portrait #rail{bottom:max(14px,env(safe-area-inset-bottom));max-width:calc(100vw - 24px);overflow-x:auto}
@@ -503,16 +510,16 @@ html.three .contact canvas.dots{display:block;position:absolute;inset:0;width:10
 html.three .contact .bubble{display:flex;gap:5px;position:absolute;left:50%;top:60px;margin-left:-29px;padding:13px 16px;border-radius:18px 18px 18px 6px;background:color-mix(in srgb,var(--text) 10%,transparent);opacity:0;transform-origin:0 100%}
 .contact .bubble i{width:7px;height:7px;border-radius:50%;background:var(--text);animation:bubdot 1s ease-in-out infinite}
 .contact .bubble i:nth-child(2){animation-delay:.16s}.contact .bubble i:nth-child(3){animation-delay:.32s}
-html.three .contact.go .bubble{animation:bub 1.9s cubic-bezier(.3,1.3,.5,1) .1s both}
+html.three .contact.go .bubble{animation:bub .95s cubic-bezier(.3,1.3,.5,1) .05s both}
 html.three .contact h2{overflow:hidden;padding:.16em .04em .14em;margin:-.16em 0 -.14em}
 html.three .contact .ch{display:inline-block;translate:0 125%;transform:translateY(calc(var(--k,0)*-.09em)) scale(calc(1 + var(--k,0)*.07));transition:transform .25s ease}
-html.three .contact.go .ch{translate:0 0;transition:translate 1s cubic-bezier(.16,1,.3,1) calc(1.7s + var(--i)*48ms),transform .25s ease}
+html.three .contact.go .ch{translate:0 0;transition:translate 1s cubic-bezier(.16,1,.3,1) calc(.75s + var(--i)*40ms),transform .25s ease}
 html.three .contact .section-lead{opacity:0;translate:0 10px}
-html.three .contact.go .section-lead{opacity:1;translate:0 0;transition:opacity .6s ease 2.35s,translate .6s ease 2.35s}
+html.three .contact.go .section-lead{opacity:1;translate:0 0;transition:opacity .5s ease .2s,translate .5s ease .2s}
 html.three .contact .actions .btn{position:relative;overflow:hidden;height:54px;padding:0 24px;font-size:16px;opacity:0;translate:0 14px;transition:border-color .2s ease,filter .2s ease}
 html.three .contact .actions .btn:hover{transform:none}
-html.three .contact.go .actions .btn{opacity:1;translate:0 0;transition:opacity .5s ease 2.6s,translate .7s cubic-bezier(.2,1.3,.4,1) 2.6s,border-color .2s ease,filter .2s ease}
-html.three .contact.go .actions .btn:nth-child(2){transition-delay:2.72s,2.72s,0s,0s}html.three .contact.go .actions .btn:nth-child(3){transition-delay:2.84s,2.84s,0s,0s}
+html.three .contact.go .actions .btn{opacity:1;translate:0 0;transition:opacity .4s ease .1s,translate .6s cubic-bezier(.2,1.3,.4,1) .1s,border-color .2s ease,filter .2s ease}
+html.three .contact.go .actions .btn:nth-child(2){transition-delay:.19s,.19s,0s,0s}html.three .contact.go .actions .btn:nth-child(3){transition-delay:.28s,.28s,0s,0s}
 /* e-mail: the address gives way to the action while a send sweep crosses the button */
 html.three #mail-btn{display:inline-grid;place-items:center}
 html.three #mail-btn .m1,html.three #mail-btn .m2{display:block;grid-area:1/1;transition:translate .5s cubic-bezier(.3,1.3,.5,1),opacity .3s ease}
@@ -684,7 +691,7 @@ html.three .contact .btn:is(:hover,:focus-visible,.hv) .sq i:nth-child(5){backgr
 
   // ---------- 3D mode: only where it can run well; everything else keeps the classic page ----------
   var three = null, track = document.getElementById("track");
-  var want3d = !reduce && !/[?&]3d=0\b/.test(location.search) && innerHeight >= 520 && !(navigator.connection && navigator.connection.saveData) && (function(){
+  var want3d = !reduce && !/[?&]3d=0\b/.test(location.search) && innerHeight >= 520 && innerWidth >= 340 && !(navigator.connection && navigator.connection.saveData) && (function(){
     try { var c = document.createElement("canvas"); return !!(window.WebGLRenderingContext && (c.getContext("webgl2") || c.getContext("webgl"))); } catch (e) { return false; }
   })();
   function set3d(on){
@@ -1024,8 +1031,8 @@ html.three .contact .btn:is(:hover,:focus-visible,.hv) .sq i:nth-child(5){backgr
     new IntersectionObserver(function(es){ es.forEach(function(e){
       on = e.isIntersecting; if (on) { size(); if (!raf) raf = requestAnimationFrame(draw); }
       if (e.intersectionRatio > 0.45 && !sec.classList.contains("go")) { sec.classList.add("go");
-        if (!hover) btns.forEach(function(b, i){ timers.push(setTimeout(function(){ b.classList.add("hv"); }, 3300 + i * 700));
-          if (!i) timers.push(setTimeout(function(){ b.classList.remove("hv"); }, 5200)); }); } // the address has to come back on phones
+        if (!hover) btns.forEach(function(b, i){ timers.push(setTimeout(function(){ b.classList.add("hv"); }, 2200 + i * 700));
+          if (!i) timers.push(setTimeout(function(){ b.classList.remove("hv"); }, 4100)); }); } // the address has to come back on phones
       else if (!e.isIntersecting) { sec.classList.remove("go"); timers.forEach(clearTimeout); timers = []; btns.forEach(function(b){ b.classList.remove("hv"); }); }
     }); }, {threshold: [0, 0.45]}).observe(sec);
   };
@@ -1048,7 +1055,7 @@ html.three .contact .btn:is(:hover,:focus-visible,.hv) .sq i:nth-child(5){backgr
     return fetch("data/" + f + ".json", {cache: "no-cache"}).then(function(r){ if (!r.ok) throw new Error(f); return r.json(); });
   })).then(function(res){
     var D = {}; files.forEach(function(f, i){ D[f] = res[i]; }); render(D);
-    if (want3d) import("./assets/scene.js?v=2").then(function(m){
+    if (want3d) import("./assets/scene.js?v=3").then(function(m){
       three = m.start(D.site, D.projects); applyLang();
       if (location.hash === "#projects") window.scrollTo(0, projectsTop());
     }).catch(function(err){ want3d = false; set3d(false); if (window.console) console.error("3D scene failed, showing the classic page", err); });
