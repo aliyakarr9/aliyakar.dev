@@ -721,7 +721,7 @@ html.three header{background:color-mix(in srgb,var(--bg) 55%,transparent)}
     if (want3d) import("./assets/scene.js").then(function(m){
       three = m.start(D.site, D.projects); applyLang();
       if (location.hash === "#projects") window.scrollTo(0, projectsTop());
-    }).catch(function(){ want3d = false; set3d(false); });
+    }).catch(function(err){ want3d = false; set3d(false); if (window.console) console.error("3D scene failed, showing the classic page", err); });
   }).catch(function(){
     document.documentElement.classList.add("ready");
     document.querySelectorAll(".reveal").forEach(function(n){ n.classList.add("in"); });
