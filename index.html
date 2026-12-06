@@ -325,7 +325,7 @@ html.three-portrait #rail{bottom:max(14px,env(safe-area-inset-bottom));max-width
 html.three-portrait #rail button{font-size:11px;padding:6px 7px}
 html.three header{background:color-mix(in srgb,var(--bg) 55%,transparent)}
 /* ---------- 3D mode: the sections below the scene share its look (soft colour, depth, large type) ---------- */
-#band,.art,.ic{display:none}
+#band,.art,.demo{display:none}
 html.three #band{display:block;padding:88px 24px 0}
 .stats3{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
 .stats3 .stat{padding:4px 28px;border-left:1px solid var(--line)}.stats3 .stat:first-child{padding-left:0;border-left:0}
@@ -365,10 +365,49 @@ html.three a.card:hover .sheet{transform:rotateX(6deg) rotateZ(-1deg) translateY
 .sheet .tl{display:flex;justify-content:space-between;align-items:center;height:22px;background:linear-gradient(var(--pc),var(--pc)) 0 50%/45% 2px no-repeat,linear-gradient(color-mix(in srgb,var(--text) 16%,transparent),color-mix(in srgb,var(--text) 16%,transparent)) 0 50%/100% 2px no-repeat}
 .sheet .td{width:12px;height:12px;border-radius:50%;background:var(--card);border:2px solid color-mix(in srgb,var(--text) 22%,transparent)}.sheet .td.on{border-color:var(--pc);background:var(--pc)}
 html.three .principles{gap:16px;margin-top:16px;padding-top:0;border-top:0}
-html.three .principle{padding:26px}
-html.three .principle h3{font-size:21px;letter-spacing:-.02em;margin:18px 0 6px}
-html.three .ic{display:grid;place-items:center;width:46px;height:46px;border-radius:14px;color:var(--text);background:color-mix(in srgb,var(--text) 8%,transparent)}
-.ic svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+html.three .principle{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:26px}
+html.three .principle h3{font-size:21px;letter-spacing:-.02em;margin:0 0 6px}
+html.three .demo{display:grid;place-content:center;justify-items:center;gap:14px;flex:none;width:168px;height:124px;border-radius:18px;border:1px solid var(--line);background:color-mix(in srgb,var(--text) 4%,transparent);
+  --ink:color-mix(in srgb,var(--text) 62%,transparent);--soft:color-mix(in srgb,var(--text) 15%,transparent)}
+.demo span{display:block}
+/* 1. the problem is written first; the feature tiles only become solid afterwards */
+.d-prob .fld{display:flex;align-items:center;gap:3px;width:124px;height:30px;padding:0 10px;border-radius:9px;border:1.5px solid var(--soft)}
+.d-prob .ty{height:6px;width:12px;border-radius:3px;background:var(--ink);transition:width .25s ease}
+@keyframes caret{50%{opacity:0}}
+.d-prob .ct{width:2px;height:15px;border-radius:1px;background:var(--pc);animation:caret 1.1s steps(1) infinite}
+.d-prob .tiles{display:flex;gap:8px}
+.d-prob .t2{width:36px;height:30px;border-radius:9px;border:1.5px dashed var(--soft);transition:background .3s ease,border-color .3s ease}
+.principle:is(:hover,.play) .d-prob .ty{width:86px;transition:width .8s cubic-bezier(.3,0,.3,1)}
+.principle:is(:hover,.play) .d-prob .t2{border-style:solid;border-color:transparent;background:var(--soft);transition-delay:.8s}
+.principle:is(:hover,.play) .d-prob .t2:nth-child(2){transition-delay:.95s}.principle:is(:hover,.play) .d-prob .t2:nth-child(3){transition-delay:1.1s}
+/* 2. choosing one option moves the cost with it */
+.d-trade .seg{position:relative;width:124px;height:30px;border-radius:10px;background:var(--soft)}
+.d-trade .th{position:absolute;top:3px;left:3px;width:58px;height:24px;border-radius:7px;background:var(--card);box-shadow:0 1px 4px rgba(0,0,0,.25);transition:left .5s cubic-bezier(.3,1.4,.5,1)}
+.d-trade .bars{display:grid;gap:8px;width:124px}
+.d-trade .ba,.d-trade .bb{height:6px;border-radius:3px;transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.d-trade .ba{width:78%;background:var(--ink)}.d-trade .bb{width:30%;background:var(--pc)}
+.principle:is(:hover,.play) .d-trade .th{left:63px}
+.principle:is(:hover,.play) .d-trade .ba{width:36%}.principle:is(:hover,.play) .d-trade .bb{width:88%}
+/* 3. the signal drops, the work still completes */
+.d-off .sig{display:flex;align-items:flex-end;gap:5px;height:26px}
+.d-off .sb{width:7px;border-radius:2.5px;background:var(--ink);transition:background .25s ease}
+.d-off .sb:nth-child(1){height:8px}.d-off .sb:nth-child(2){height:14px}.d-off .sb:nth-child(3){height:20px}.d-off .sb:nth-child(4){height:26px}
+.d-off .prog{width:124px;height:8px;border-radius:4px;background:var(--soft);overflow:hidden}
+.d-off .pf{width:34%;height:100%;border-radius:4px;background:var(--pc);transition:width .4s ease}
+.principle:is(:hover,.play) .d-off .sb{background:var(--soft)}
+.principle:is(:hover,.play) .d-off .sb:nth-child(4){transition-delay:0s}.principle:is(:hover,.play) .d-off .sb:nth-child(3){transition-delay:.12s}
+.principle:is(:hover,.play) .d-off .sb:nth-child(2){transition-delay:.24s}.principle:is(:hover,.play) .d-off .sb:nth-child(1){transition-delay:.36s}
+.principle:is(:hover,.play) .d-off .pf{width:100%;transition:width 1.1s cubic-bezier(.3,0,.2,1) .45s}
+/* 4. a switch you can almost feel */
+.d-feel .sw{position:relative;width:62px;height:36px;border-radius:18px;background:var(--soft);transition:background .3s ease}
+.d-feel .kn{position:absolute;top:3px;left:3px;width:30px;height:30px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.3);transition:left .45s cubic-bezier(.3,1.6,.5,1),width .2s ease}
+.d-feel .rp{position:absolute;top:3px;left:29px;width:30px;height:30px;border-radius:50%;border:2px solid var(--pc);opacity:0}
+@keyframes tap{0%{opacity:.7;scale:1}100%{opacity:0;scale:2.6}}
+.principle:is(:hover,.play) .d-feel .sw{background:var(--pc)}
+.principle:is(:hover,.play) .d-feel .kn{left:29px}
+.principle:is(:hover,.play) .d-feel .rp{animation:tap .7s ease-out .3s 1}
+@media (max-width:560px){html.three .principle{flex-direction:column-reverse;align-items:stretch}html.three .demo{width:auto}}
+@media (prefers-reduced-motion:reduce){.demo *{transition:none!important;animation:none!important}}
 html.three .list{grid-template-columns:repeat(3,1fr);gap:16px;margin-top:44px}
 html.three #now-list li{flex-direction:column;gap:18px;padding:26px}
 html.three #now-list .sep{display:none}
@@ -631,12 +670,13 @@ html.three footer{border-top:0}
       ["sheet", [["r", [["op"], ["op on"]]], ["ln"], ["ln s"], ["ln"]]],
       ["sheet", [["tl", [["td on"], ["td on"], ["td"], ["td"]]], ["ln"], ["ln s"]]]
     ];
-    var ICONS = [
-      "M12 3a9 9 0 100 18 9 9 0 000-18zM12 7.5a4.5 4.5 0 100 9 4.5 4.5 0 000-9zM12 11.2a.8.8 0 100 1.6.8.8 0 000-1.6z",
-      "M12 4v16M8 20h8M5 8h14M5 8l-2.5 6a2.8 2.8 0 005 0L5 8zM19 8l-2.5 6a2.8 2.8 0 005 0L19 8z",
-      "M3 9a13 13 0 0118 0M6.5 12.5a8 8 0 0111 0M10 16a3 3 0 014 0M4 4l16 16",
-      "M11 3l1.9 5.6L18.5 10.5l-5.6 1.9L11 18l-1.9-5.6L3.5 10.5l5.6-1.9zM18.5 15l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z"
-    ];
+    // small working pieces of interface instead of icons, one per principle
+    var DEMOS = [
+      ["demo d-prob", [["fld", [["ty"], ["ct"]]], ["tiles", [["t2"], ["t2"], ["t2"]]]]],
+      ["demo d-trade", [["seg", [["th"]]], ["bars", [["ba"], ["bb"]]]]],
+      ["demo d-off", [["sig", [["sb"], ["sb"], ["sb"], ["sb"]]], ["prog", [["pf"]]]]],
+      ["demo d-feel", [["sw", [["kn"], ["rp"]]]]]
+        ];
 
     var stories = document.getElementById("stories");
     arr(D.projects).forEach(function(p, pi){
@@ -679,10 +719,9 @@ html.three footer{border-top:0}
     });
     var pr = document.getElementById("principles");
     arr((D.process || {}).principles).forEach(function(d){
-      var c2 = pc(el("div", "principle reveal"), pr.children.length), ic = el("span", "ic"), NS = "http://www.w3.org/2000/svg";
-      var sv = document.createElementNS(NS, "svg"), pa = document.createElementNS(NS, "path"); sv.setAttribute("viewBox", "0 0 24 24"); sv.setAttribute("aria-hidden", "true");
-      pa.setAttribute("d", ICONS[pr.children.length % ICONS.length]); sv.appendChild(pa); ic.appendChild(sv); c2.appendChild(ic);
-      c2.appendChild(bi(el("h3"), d, "title")); c2.appendChild(bi(el("p"), d, "text")); pr.appendChild(c2);
+      var c2 = pc(el("div", "principle reveal"), pr.children.length), pt = el("div", "pt");
+      pt.appendChild(bi(el("h3"), d, "title")); pt.appendChild(bi(el("p"), d, "text")); c2.appendChild(pt);
+      var dm = tree(DEMOS[pr.children.length % DEMOS.length]); dm.setAttribute("aria-hidden", "true"); c2.appendChild(dm); pr.appendChild(c2);
     });
 
     var A = D.about || {}, now = document.getElementById("now-list");
@@ -702,7 +741,7 @@ html.three footer{border-top:0}
 
     applyLang();
     document.documentElement.classList.add("ready");
-    motion();
+    motion(); window.playDemos();
     if (location.hash.length > 1){
       var deep = document.getElementById(decodeURIComponent(location.hash.slice(1)));
       if (deep) requestAnimationFrame(function(){ requestAnimationFrame(function(){ landOn(deep, deep.id); }); });
@@ -815,6 +854,12 @@ html.three footer{border-top:0}
     var c = e.target.closest ? e.target.closest(".card,.principle,#now-list li,.cols > div,.contact .wrap") : null; if (!c) return;
     var r = c.getBoundingClientRect(); c.style.setProperty("--mx", (e.clientX - r.left) + "px"); c.style.setProperty("--my", (e.clientY - r.top) + "px");
   }, {passive: true});
+
+  window.playDemos = function(){
+    if (window.matchMedia("(hover:hover)").matches || !("IntersectionObserver" in window)) return;
+    var io = new IntersectionObserver(function(es){ es.forEach(function(e){ e.target.classList.toggle("play", e.intersectionRatio > 0.7); }); }, {threshold: [0, 0.7, 1]});
+    document.querySelectorAll(".principle").forEach(function(n){ io.observe(n); });
+  };
 
   document.getElementById("year").textContent = new Date().getFullYear();
 
