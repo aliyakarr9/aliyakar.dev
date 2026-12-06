@@ -19,8 +19,9 @@
 <link rel="canonical" href="https://aliyakar.dev/">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Ali Yakar","url":"https://aliyakar.dev/","jobTitle":"iOS Developer","alumniOf":["Ankara University","Eastern Mediterranean University"],"sameAs":["https://github.com/aliyakarr9","https://www.linkedin.com/in/aliyakar0/"]}</script>
 <script>document.documentElement.classList.add("js")</script>
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=2">
 <style>
 :root{
   --bg:#ffffff; --bg-soft:#f5f5f7; --card:#ffffff; --text:#1d1d1f; --muted:#6e6e73;
@@ -47,7 +48,8 @@ img{max-width:100%;height:auto;display:block}
 header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 82%,transparent);
   backdrop-filter:saturate(180%) blur(16px);-webkit-backdrop-filter:saturate(180%) blur(16px);border-bottom:1px solid var(--line)}
 nav{display:flex;align-items:center;justify-content:space-between;height:56px}
-.brand{font-weight:600;color:var(--text);letter-spacing:-.01em}
+.brand{display:inline-flex;align-items:center;gap:9px;font-weight:600;color:var(--text);letter-spacing:-.01em}
+.brand .mark{flex:none;display:block;margin-top:-1px}
 .brand:hover{text-decoration:none}
 .nav-links{display:flex;gap:24px;align-items:center;font-size:15px}
 .nav-links a{color:var(--muted)}
@@ -555,7 +557,7 @@ html.three .contact .btn:is(:hover,:focus-visible,.hv) .sq i:nth-child(5){backgr
 <header>
   <div class="wrap">
     <nav aria-label="Main">
-      <a class="brand" href="#top">Ali Yakar</a>
+      <a class="brand" href="#top"><svg class="mark" viewBox="6 6 52 52" width="24" height="24" aria-hidden="true"><path d="M13 40L24 12L35 40M17 30H31M37 12L45 26L53 12M45 26C45 40 40 50 27 54" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Ali Yakar</a>
       <span class="nav-gap"></span>
       <div class="nav-links" id="nav-links">
         <a href="#projects" data-ui="nav.projects">Projects</a>
