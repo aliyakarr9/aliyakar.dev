@@ -236,6 +236,10 @@ html.js .scene:not(.in) .notch{opacity:0;transform:translateX(-50%) scale(.42,.2
 @media (max-width:900px){.hero{gap:0}.hero-copy{display:contents}.hero .scene{order:4;margin:40px auto 8px}.hero .stats{order:5;margin-top:28px}}
 main{transition:opacity .22s ease,transform .32s cubic-bezier(.2,.7,.2,1)}
 main.leaving{opacity:0;transform:translateY(10px);transition-duration:.13s,.13s}
+/* menu jumps: the page dips to the background colour, lands, and the new section rises in */
+#veil{position:fixed;inset:0;z-index:9;background:var(--bg);opacity:0;pointer-events:none;transition:opacity .2s ease-in}
+#veil.on{opacity:1}
+#veil.out{transition:opacity .6s cubic-bezier(.2,.7,.2,1)}
 #projects{padding-top:0}
 .intro{min-height:46vh;display:grid;align-content:center;justify-items:center;text-align:center;padding-top:64px;padding-bottom:8px}
 .intro h2{font-size:clamp(34px,4.6vw,56px)}
@@ -959,18 +963,23 @@ html.three .contact .btn:is(:hover,:focus-visible,.hv) .sq i:nth-child(5){backgr
     var y = id === "top" ? 0 : (want3d && id === "projects") ? projectsTop() : target.getBoundingClientRect().top + window.pageYOffset - 56;
     window.scrollTo(0, Math.max(0, y));
   }
+  var veil = el("div"), veilT = 0; veil.id = "veil"; veil.setAttribute("aria-hidden", "true"); document.body.appendChild(veil);
   function jumpTo(target, id){
-    var main = document.querySelector("main");
+    var main = document.querySelector("main"), inScene = want3d && (id === "top" || id === "projects");
     function go(){
       landOn(target, id);
+      if (three && three.snap) three.snap(inScene ? (id === "top" ? 0.22 : -0.3) : 0);
+      if (!reduce && !inScene && target.animate) [].forEach.call(target.querySelectorAll(".wrap > *"), function(n, i){
+        n.animate([{ opacity: 0, transform: "translateY(26px)" }, { opacity: 1, transform: "none" }], { duration: 620, delay: 60 + i * 70, easing: "cubic-bezier(.2,.7,.2,1)", fill: "backwards" }); });
+      veil.classList.add("out"); veil.classList.remove("on");
       if (id) { try { history.pushState(null, "", location.pathname + location.search + "#" + id); } catch (err) {} }
       if (!target.hasAttribute("tabindex")) target.setAttribute("tabindex", "-1");
       target.focus({preventScroll: true});
       main.classList.remove("leaving");
     }
     if (reduce) { go(); return; }
-    main.classList.add("leaving");
-    setTimeout(go, 140);
+    clearTimeout(veilT); veil.classList.remove("out"); veil.classList.add("on");
+    veilT = setTimeout(go, 210);
   }
   document.addEventListener("click", function(e){
     var a = e.target.closest ? e.target.closest('a[href^="#"]') : null;
@@ -1039,7 +1048,7 @@ html.three .contact .btn:is(:hover,:focus-visible,.hv) .sq i:nth-child(5){backgr
     return fetch("data/" + f + ".json", {cache: "no-cache"}).then(function(r){ if (!r.ok) throw new Error(f); return r.json(); });
   })).then(function(res){
     var D = {}; files.forEach(function(f, i){ D[f] = res[i]; }); render(D);
-    if (want3d) import("./assets/scene.js").then(function(m){
+    if (want3d) import("./assets/scene.js?v=2").then(function(m){
       three = m.start(D.site, D.projects); applyLang();
       if (location.hash === "#projects") window.scrollTo(0, projectsTop());
     }).catch(function(err){ want3d = false; set3d(false); if (window.console) console.error("3D scene failed, showing the classic page", err); });
