@@ -440,6 +440,7 @@ html.three #now-list li > div{padding:0 18px}
 html.three #now-list li > .dot{display:none}
 html.three .nfig{display:block;border-radius:16px;background:color-mix(in srgb,var(--text) 4%,var(--card))}
 html.three .nfig:not(.hl){aspect-ratio:5/4}
+html.three .nfig.off{display:none}html.three #now-list li:has(.nfig.off){padding-top:28px}
 html.three .live{display:flex;align-items:center;gap:10px;margin-bottom:12px;font-size:14px;font-weight:500;color:var(--muted)}
 html.three .live .dot{flex:none;width:8px;height:8px;border-radius:50%}
 html.three #now-list .sep{display:none}
@@ -855,15 +856,19 @@ html.three .contact .btn:is(:hover,:focus-visible,.hv) .sq i:nth-child(5){backgr
 
     // our own line figures on the Hairline engine (MIT): one per document, one per current project.
     // Each plays one lap when it comes into view, then answers the pointer. The paper sheets stay if the module cannot load.
-    if (document.documentElement.classList.contains("three")) import("./assets/figures.js").then(function(m){
+    if (document.documentElement.classList.contains("three")) import("./assets/figures.js?v=3").then(function(m){
       var kinds = ["scope", "balance", "steps"], spare = ["deck", "door", "stall"], hosts = [];
-      [].forEach.call(docs.querySelectorAll(".art"), function(art, i){ var box = el("span", "fig"); art.textContent = ""; art.appendChild(box); art.classList.add("hl"); hosts.push([box, kinds[i % kinds.length], art]); });
-      [].forEach.call(now.querySelectorAll(".nfig"), function(nf, i){ nf.classList.add("hl"); hosts.push([nf, nf.dataset.k || spare[i % spare.length], nf]); });
+      [].forEach.call(docs.querySelectorAll(".art"), function(art, i){ hosts.push([art, kinds[i % kinds.length], true]); });
+      [].forEach.call(now.querySelectorAll(".nfig"), function(nf, i){ hosts.push([nf, nf.dataset.k || spare[i % spare.length], false]); });
       hosts.forEach(function(h){
-        var f = m.mount(h[1], h[0], { label: "" });
-        if ("IntersectionObserver" in window) new IntersectionObserver(function(es, io){ if (es[0].isIntersecting){ io.disconnect(); f.lap(); } }, { threshold: 0.6 }).observe(h[2]);
+        var host = h[0], box = h[2] ? el("span", "fig") : host, f = null;
+        try { f = m.mount(h[1], box, { label: "" }); } catch (e) { console.error("figure " + h[1], e); }
+        if (!f) { if (!h[2]) host.classList.add("off"); return; }
+        if (h[2]) { host.textContent = ""; host.appendChild(box); }
+        host.classList.add("hl");
+        if ("IntersectionObserver" in window) new IntersectionObserver(function(es, io){ if (es[0].isIntersecting){ io.disconnect(); f.lap(); } }, { threshold: 0.6 }).observe(host);
       });
-    }).catch(function(e){ console.error("figures", e); });
+    }).catch(function(e){ console.error("figures", e); [].forEach.call(now.querySelectorAll(".nfig"), function(nf){ nf.classList.add("off"); }); });
 
     applyLang();
     document.documentElement.classList.add("ready");
