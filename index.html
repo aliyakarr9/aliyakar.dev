@@ -355,10 +355,11 @@ html.three .card > p{margin:0 26px}
 html.three .card > .go{margin:16px 26px 0;color:var(--text)}
 html.three .art{display:grid;place-items:end center;height:150px;overflow:hidden;perspective:700px;
   background:linear-gradient(165deg,color-mix(in srgb,var(--text) 8%,transparent),color-mix(in srgb,var(--text) 2%,transparent))}
-html.three .art.hl{height:auto;overflow:visible;perspective:none;place-items:center;background:color-mix(in srgb,var(--text) 4%,var(--card));
-  --hairline-plate:color-mix(in srgb,var(--text) 4%,var(--card));--hairline-hi:var(--text);--hairline-edge:color-mix(in srgb,var(--text) 62%,var(--card));
-  --hairline-mid:color-mix(in srgb,var(--text) 36%,var(--card));--hairline-lo:color-mix(in srgb,var(--text) 17%,var(--card));--hairline-stroke:1}
+html.three .art.hl{height:auto;overflow:visible;perspective:none;place-items:center;background:color-mix(in srgb,var(--text) 4%,var(--card))}
 .art .fig{display:block;width:min(100%,320px)}
+.nfig,.live{display:none}
+html.three .hl{--hairline-plate:color-mix(in srgb,var(--text) 4%,var(--card));--hairline-hi:var(--text);--hairline-edge:color-mix(in srgb,var(--text) 62%,var(--card));
+  --hairline-mid:color-mix(in srgb,var(--text) 36%,var(--card));--hairline-lo:color-mix(in srgb,var(--text) 17%,var(--card));--hairline-stroke:1}
 .sheet{display:grid;align-content:start;gap:9px;width:172px;height:112px;padding:16px 16px 0;border-radius:12px 12px 0 0;background:var(--card);
   box-shadow:0 -1px 0 var(--line),0 18px 40px rgba(0,0,0,.22);transform:rotateX(22deg) rotateZ(-5deg) translateY(10px);transform-origin:50% 100%;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
 html.three a.card:hover .sheet{transform:rotateX(6deg) rotateZ(-1deg) translateY(0)}
@@ -434,14 +435,37 @@ html.three .principle{--pc:color-mix(in srgb,var(--accent) 62%,var(--muted)) !im
 @media (max-width:560px){html.three .principle{flex-direction:column-reverse;align-items:stretch}html.three .demo{width:auto}}
 @media (prefers-reduced-motion:reduce){.demo *{transition:none!important;animation:none!important}}
 html.three .list{grid-template-columns:repeat(3,1fr);gap:16px;margin-top:44px}
-html.three #now-list li{flex-direction:column;gap:18px;padding:26px}
+html.three #now-list li{display:grid;grid-template-columns:1fr;align-content:start;gap:22px;padding:10px 10px 28px}
+html.three #now-list li > div{padding:0 18px}
+html.three #now-list li > .dot{display:none}
+html.three .nfig{display:block;border-radius:16px;background:color-mix(in srgb,var(--text) 4%,var(--card))}
+html.three .nfig:not(.hl){aspect-ratio:5/4}
+html.three .live{display:flex;align-items:center;gap:10px;margin-bottom:12px;font-size:14px;font-weight:500;color:var(--muted)}
+html.three .live .dot{flex:none;width:8px;height:8px;border-radius:50%}
 html.three #now-list .sep{display:none}
-html.three #now-list strong{display:block;font-size:21px;letter-spacing:-.02em;margin-bottom:6px}
-html.three #now-list li span:not(.dot){color:var(--muted);font-size:16px}
+html.three #now-list strong{display:block;font-size:22px;letter-spacing:-.025em;margin-bottom:6px}
+html.three #now-list li div > span:not(.sep){color:var(--muted);font-size:16px}
 @keyframes livedot{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--pc) 55%,transparent)}70%,100%{box-shadow:0 0 0 10px transparent}}
-html.three #now-list .dot{margin:0;background:var(--pc);animation:livedot 2.4s ease-out infinite}
-html.three .cols{gap:16px;margin-top:44px}
-html.three .cols > div{padding:26px}
+html.three .live .dot{margin:0;background:var(--pc);animation:livedot 2.4s ease-out infinite}
+html.three .cols{grid-template-columns:7fr 5fr;gap:16px;margin-top:44px}
+html.three .cols > div{padding:28px 30px}
+html.three .cols > div:nth-child(2){grid-row:2;grid-column:1/-1}
+html.three .cols > div:nth-child(2) ul{grid-template-columns:auto 1fr;gap:12px 56px;align-items:start}
+html.three #tools-daily .chip{padding:9px 20px;font-size:19px;font-weight:600;letter-spacing:-.01em;border-color:color-mix(in srgb,var(--text) 22%,transparent)}
+html.three .chip{transition:translate .25s cubic-bezier(.2,.8,.2,1),border-color .25s ease,background .25s ease}
+html.three .chip:hover{translate:0 -2px;border-color:color-mix(in srgb,var(--text) 40%,transparent);background:color-mix(in srgb,var(--text) 9%,transparent)}
+html.three #about .section-lead{max-width:27em;font-size:clamp(21px,2.25vw,30px);line-height:1.34;letter-spacing:-.022em;color:var(--text);text-wrap:pretty}
+html.three #education{gap:0}
+html.three #education li{position:relative;padding:0 0 26px 30px}
+html.three #education li:last-child{padding-bottom:0}
+html.three #education li::before{content:"";position:absolute;left:0;top:7px;width:11px;height:11px;border-radius:50%;box-sizing:border-box;border:2px solid var(--muted);background:var(--card)}
+html.three #education li.on::before{border-color:var(--pc);background:var(--pc);animation:livedot 2.4s ease-out infinite}
+html.three #education li:not(:last-child)::after{content:"";position:absolute;left:5px;top:24px;bottom:-1px;width:1px;background:var(--line)}
+html.three #education strong{font-size:19px;letter-spacing:-.015em}
+html.three #education span{font-size:15px}
+html.three #certs{gap:0}
+html.three #certs li{padding:14px 0;border-top:1px solid var(--line);font-size:17px;font-weight:500}
+html.three #certs li:first-child{border-top:0;padding-top:0}
 html.three .cols h3{font-size:15px;color:var(--muted);margin-bottom:14px}
 html.three .cols ul{gap:12px}
 html.three .cols li > strong[data-ui]{display:block;font-size:14px;color:var(--muted);font-weight:600;margin-bottom:8px}
@@ -460,9 +484,11 @@ html.three footer{border-top:0}
   .stats3{grid-template-columns:repeat(2,1fr);gap:32px 0}.stats3 .stat:nth-child(odd){padding-left:0;border-left:0}.stats3 .stat{padding-right:12px}
   html.three main > section{padding:80px 0}
   html.three .list{grid-template-columns:1fr}
+  html.three .cols{grid-template-columns:1fr}html.three .cols > div:nth-child(2){grid-row:auto}
+  html.three .cols > div:nth-child(2) ul{grid-template-columns:1fr}
   html.three .contact{padding:24px 16px 80px}html.three .contact .wrap{padding:72px 20px;border-radius:28px}
 }
-@media (prefers-reduced-motion:reduce){html.three #now-list .dot{animation:none}}
+@media (prefers-reduced-motion:reduce){html.three #now-list .dot,html.three #education li.on::before{animation:none}}
 /* ---------- contact panel (3D mode) ---------- */
 .cx{display:none}
 html.three .contact .wrap{padding:132px 28px 104px}
@@ -636,11 +662,11 @@ html.three .contact .btn:is(:hover,:focus-visible,.hv) .sq i:nth-child(5){backgr
 (function(){
   var UI = {
     en: {"nav.projects":"Projects","nav.process":"How I work","nav.about":"About","nav.contact":"Contact","hero.cta":"See the apps","hero.cv":"Download CV",
-         "about.edu":"Education","about.tools":"Tools","about.certs":"Certifications","tools.daily":"Daily:","tools.also":"Also:",
+         "about.edu":"Education","about.tools":"Tools","about.certs":"Certifications","tools.daily":"Daily:","tools.also":"Also:","now.live":"In progress",
          "stack":"Built with","more":"View project","skip":"Skip to projects","next":"Next project","after":"Continue",
          "title":"Ali Yakar · iOS Developer & Aspiring Product Manager"},
     tr: {"nav.projects":"Projeler","nav.process":"Çalışma şeklim","nav.about":"Hakkımda","nav.contact":"İletişim","hero.cta":"Uygulamaları gör","hero.cv":"CV'yi indir",
-         "about.edu":"Eğitim","about.tools":"Araçlar","about.certs":"Sertifikalar","tools.daily":"Her gün:","tools.also":"Ayrıca:",
+         "about.edu":"Eğitim","about.tools":"Araçlar","about.certs":"Sertifikalar","tools.daily":"Her gün:","tools.also":"Ayrıca:","now.live":"Devam ediyor",
          "stack":"Kullanılanlar","more":"Projeyi incele","skip":"Projelere geç","next":"Sonraki proje","after":"Devam et",
          "title":"Ali Yakar · iOS Geliştirici ve Ürün Yönetimi Adayı"}
   };
@@ -803,15 +829,6 @@ html.three .contact .btn:is(:hover,:focus-visible,.hv) .sq i:nth-child(5){backgr
       var art = el("span", "art"); art.setAttribute("aria-hidden", "true"); art.appendChild(tree(ARTS[docs.children.length % ARTS.length])); a.appendChild(art);
       a.appendChild(bi(el("h3"), d, "title")); a.appendChild(bi(el("p"), d, "text")); a.appendChild(bi(el("span", "go"), d, "link_label")); docs.appendChild(a);
     });
-    // our own line figures, one per document, on the Hairline engine (MIT); the paper sheets stay if the module cannot load
-    if (document.documentElement.classList.contains("three")) import("./assets/figures.js").then(function(m){
-      var kinds = ["scope", "balance", "steps"];
-      [].forEach.call(docs.querySelectorAll(".art"), function(art, i){
-        var box = el("span", "fig"); art.textContent = ""; art.classList.add("hl"); art.appendChild(box);
-        var f = m.mount(kinds[i % kinds.length], box, { label: "" });
-        if ("IntersectionObserver" in window) new IntersectionObserver(function(es, io){ if (es[0].isIntersecting){ io.disconnect(); f.lap(); } }, { threshold: 0.6 }).observe(art);
-      });
-    }).catch(function(e){ console.error("figures", e); });
     var pr = document.getElementById("principles");
     arr((D.process || {}).principles).forEach(function(d){
       var c2 = pc(el("div", "principle reveal"), pr.children.length), pt = el("div", "pt");
@@ -821,18 +838,32 @@ html.three .contact .btn:is(:hover,:focus-visible,.hv) .sq i:nth-child(5){backgr
 
     var A = D.about || {}, now = document.getElementById("now-list");
     arr(A.now).forEach(function(d){
-      var li = pc(el("li", "reveal"), now.children.length), box = el("div"); li.appendChild(el("span", "dot"));
+      var li = pc(el("li", "reveal"), now.children.length), box = el("div"), nf = el("span", "nfig"), lv = el("span", "live");
+      nf.setAttribute("aria-hidden", "true"); nf.dataset.k = /pandu/i.test(d.title_en || "") ? "deck" : /portal/i.test(d.title_en || "") ? "door" : /market|store|shop/i.test((d.title_en || "") + (d.text_en || "")) ? "stall" : "";
+      li.appendChild(nf); li.appendChild(el("span", "dot")); lv.appendChild(el("span", "dot")); lv.appendChild(ui(el("span"), "now.live")); box.appendChild(lv);
       box.appendChild(bi(el("strong"), d, "title")); box.appendChild(el("span", "sep", " · ")); box.appendChild(bi(el("span"), d, "text"));
       li.appendChild(box); now.appendChild(li);
     });
     var edu = document.getElementById("education");
     arr(A.education).forEach(function(d){
-      var li = el("li"); li.appendChild(bi(el("strong"), d, "title")); li.appendChild(el("br"));
+      var li = el("li"); if (/devam|progress|ongoing/i.test((d.detail_tr || "") + (d.detail_en || ""))) li.className = "on"; li.appendChild(bi(el("strong"), d, "title")); li.appendChild(el("br"));
       var sp = bi(el("span"), d, "detail"); sp.style.color = "var(--muted)"; li.appendChild(sp); edu.appendChild(li);
     });
     function chips(id, list){ var host = document.getElementById(id); arr(list).forEach(function(t, i){ if (i) host.appendChild(el("span", "sep", " · ")); host.appendChild(el("span", "chip", t)); }); }
     chips("tools-daily", A.tools_daily); chips("tools-also", A.tools_also);
     var certs = document.getElementById("certs"); arr(A.certifications).forEach(function(t){ certs.appendChild(el("li", null, t)); });
+
+    // our own line figures on the Hairline engine (MIT): one per document, one per current project.
+    // Each plays one lap when it comes into view, then answers the pointer. The paper sheets stay if the module cannot load.
+    if (document.documentElement.classList.contains("three")) import("./assets/figures.js").then(function(m){
+      var kinds = ["scope", "balance", "steps"], spare = ["deck", "door", "stall"], hosts = [];
+      [].forEach.call(docs.querySelectorAll(".art"), function(art, i){ var box = el("span", "fig"); art.textContent = ""; art.appendChild(box); art.classList.add("hl"); hosts.push([box, kinds[i % kinds.length], art]); });
+      [].forEach.call(now.querySelectorAll(".nfig"), function(nf, i){ nf.classList.add("hl"); hosts.push([nf, nf.dataset.k || spare[i % spare.length], nf]); });
+      hosts.forEach(function(h){
+        var f = m.mount(h[1], h[0], { label: "" });
+        if ("IntersectionObserver" in window) new IntersectionObserver(function(es, io){ if (es[0].isIntersecting){ io.disconnect(); f.lap(); } }, { threshold: 0.6 }).observe(h[2]);
+      });
+    }).catch(function(e){ console.error("figures", e); });
 
     applyLang();
     document.documentElement.classList.add("ready");
