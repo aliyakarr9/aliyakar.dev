@@ -685,7 +685,11 @@ html.three .contact .btn:is(:hover,:focus-visible,.hv) .sq i:nth-child(5){backgr
   var lang = "en";
   try { lang = localStorage.getItem("lang") || ""; } catch (e) {}
   var qLang = (/[?&]lang=(en|tr)\b/.exec(location.search) || [])[1];
-  if (qLang) lang = qLang;
+  if (qLang) { lang = qLang; try { localStorage.setItem("lang", lang); } catch (e) {} }
+  // Keep the address bar clean: ?lang= and #section are read on arrival, then removed. /en and /tr are the short links to share.
+  var deepId = location.hash.length > 1 ? decodeURIComponent(location.hash.slice(1)) : "";
+  function cleanUrl(){ try { var q = new URLSearchParams(location.search); q.delete("lang"); var t = q.toString(); history.replaceState(null, "", location.pathname + (t ? "?" + t : "")); } catch (e) {} }
+  cleanUrl();
   if (lang !== "en" && lang !== "tr") lang = (navigator.language || "").toLowerCase().indexOf("tr") === 0 ? "tr" : "en";
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -728,7 +732,6 @@ html.three .contact .btn:is(:hover,:focus-visible,.hv) .sq i:nth-child(5){backgr
   }
   document.querySelectorAll(".lang button").forEach(function(b){
     b.addEventListener("click", function(){ lang = b.dataset.lang; try { localStorage.setItem("lang", lang); } catch (e) {}
-      try { var q = new URLSearchParams(location.search); q.set("lang", lang); history.replaceState(null, "", location.pathname + "?" + q + location.hash); } catch (e) {}
       applyLang(); });
   });
   function fmt(n){ return n.toLocaleString(lang === "tr" ? "tr-TR" : "en-US"); }
@@ -884,8 +887,8 @@ html.three .contact .btn:is(:hover,:focus-visible,.hv) .sq i:nth-child(5){backgr
     applyLang();
     document.documentElement.classList.add("ready");
     motion(); window.playDemos(); window.talk();
-    if (location.hash.length > 1){
-      var deep = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (deepId){
+      var deep = document.getElementById(deepId);
       if (deep) requestAnimationFrame(function(){ requestAnimationFrame(function(){ landOn(deep, deep.id); }); });
     }
   }
@@ -979,7 +982,6 @@ html.three .contact .btn:is(:hover,:focus-visible,.hv) .sq i:nth-child(5){backgr
       if (!reduce && !inScene && target.animate) [].forEach.call(target.querySelectorAll(".wrap > *"), function(n, i){
         n.animate([{ opacity: 0, transform: "translateY(26px)" }, { opacity: 1, transform: "none" }], { duration: 620, delay: 60 + i * 70, easing: "cubic-bezier(.2,.7,.2,1)", fill: "backwards" }); });
       veil.classList.add("out"); veil.classList.remove("on");
-      if (id) { try { history.pushState(null, "", location.pathname + location.search + "#" + id); } catch (err) {} }
       if (!target.hasAttribute("tabindex")) target.setAttribute("tabindex", "-1");
       target.focus({preventScroll: true});
       main.classList.remove("leaving");
@@ -1055,9 +1057,9 @@ html.three .contact .btn:is(:hover,:focus-visible,.hv) .sq i:nth-child(5){backgr
     return fetch("data/" + f + ".json", {cache: "no-cache"}).then(function(r){ if (!r.ok) throw new Error(f); return r.json(); });
   })).then(function(res){
     var D = {}; files.forEach(function(f, i){ D[f] = res[i]; }); render(D);
-    if (want3d) import("./assets/scene.js?v=3").then(function(m){
+    if (want3d) import("./assets/scene.js?v=4").then(function(m){
       three = m.start(D.site, D.projects); applyLang();
-      if (location.hash === "#projects") window.scrollTo(0, projectsTop());
+      if (deepId === "projects") window.scrollTo(0, projectsTop());
     }).catch(function(err){ want3d = false; set3d(false); if (window.console) console.error("3D scene failed, showing the classic page", err); });
   }).catch(function(){
     document.documentElement.classList.add("ready");
