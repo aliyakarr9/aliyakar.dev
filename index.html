@@ -355,6 +355,10 @@ html.three .card > p{margin:0 26px}
 html.three .card > .go{margin:16px 26px 0;color:var(--text)}
 html.three .art{display:grid;place-items:end center;height:150px;overflow:hidden;perspective:700px;
   background:linear-gradient(165deg,color-mix(in srgb,var(--text) 8%,transparent),color-mix(in srgb,var(--text) 2%,transparent))}
+html.three .art.hl{height:auto;overflow:visible;perspective:none;place-items:center;background:color-mix(in srgb,var(--text) 4%,var(--card));
+  --hairline-plate:color-mix(in srgb,var(--text) 4%,var(--card));--hairline-hi:var(--text);--hairline-edge:color-mix(in srgb,var(--text) 62%,var(--card));
+  --hairline-mid:color-mix(in srgb,var(--text) 36%,var(--card));--hairline-lo:color-mix(in srgb,var(--text) 17%,var(--card));--hairline-stroke:1}
+.art .fig{display:block;width:min(100%,320px)}
 .sheet{display:grid;align-content:start;gap:9px;width:172px;height:112px;padding:16px 16px 0;border-radius:12px 12px 0 0;background:var(--card);
   box-shadow:0 -1px 0 var(--line),0 18px 40px rgba(0,0,0,.22);transform:rotateX(22deg) rotateZ(-5deg) translateY(10px);transform-origin:50% 100%;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
 html.three a.card:hover .sheet{transform:rotateX(6deg) rotateZ(-1deg) translateY(0)}
@@ -799,6 +803,15 @@ html.three .contact .btn:is(:hover,:focus-visible,.hv) .sq i:nth-child(5){backgr
       var art = el("span", "art"); art.setAttribute("aria-hidden", "true"); art.appendChild(tree(ARTS[docs.children.length % ARTS.length])); a.appendChild(art);
       a.appendChild(bi(el("h3"), d, "title")); a.appendChild(bi(el("p"), d, "text")); a.appendChild(bi(el("span", "go"), d, "link_label")); docs.appendChild(a);
     });
+    // our own line figures, one per document, on the Hairline engine (MIT); the paper sheets stay if the module cannot load
+    if (document.documentElement.classList.contains("three")) import("./assets/figures.js").then(function(m){
+      var kinds = ["scope", "balance", "steps"];
+      [].forEach.call(docs.querySelectorAll(".art"), function(art, i){
+        var box = el("span", "fig"); art.textContent = ""; art.classList.add("hl"); art.appendChild(box);
+        var f = m.mount(kinds[i % kinds.length], box, { label: "" });
+        if ("IntersectionObserver" in window) new IntersectionObserver(function(es, io){ if (es[0].isIntersecting){ io.disconnect(); f.lap(); } }, { threshold: 0.6 }).observe(art);
+      });
+    }).catch(function(e){ console.error("figures", e); });
     var pr = document.getElementById("principles");
     arr((D.process || {}).principles).forEach(function(d){
       var c2 = pc(el("div", "principle reveal"), pr.children.length), pt = el("div", "pt");
