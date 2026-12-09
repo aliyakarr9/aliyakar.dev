@@ -28,6 +28,7 @@ content:
             - { value: phone, label: iPhone }
             - { value: mac, label: MacBook }
             - { value: browser, label: Tarayıcı penceresi }
+            - { value: game, label: "Oyun ekranı (16:9)" }
       - { name: color1, label: Renk 1 (hex), type: string, description: "Örnek: #7b61ff" }
       - { name: color2, label: Renk 2 (hex), type: string }
       - { name: link, label: Proje linki, type: string, description: GitHub ya da App Store adresi }

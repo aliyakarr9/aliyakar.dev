@@ -176,5 +176,48 @@
       "/assets/story/focus-asistan.webp",
       "/assets/story/focus-analiz.webp"
     ]
+  },
+  {
+    "name": "SafeCity 2072",
+    "platform_en": "Windows · Game jam",
+    "platform_tr": "Windows · Game jam",
+    "device": "game",
+    "color1": "#1f8fa3",
+    "color2": "#a8327e",
+    "link": "https://github.com/aliyakarr9/SafeCity-2072",
+    "tagline_en": "The last call at the gate is yours.",
+    "tagline_tr": "Kapıdaki son karar senin.",
+    "steps": [
+      {
+        "label_en": "Idea",
+        "label_tr": "Fikir",
+        "text_en": "It is 2072. You guard the gate of the last city standing after an outbreak, and you decide who gets in.",
+        "text_tr": "Yıl 2072. Salgından sonra ayakta kalan son şehrin kapısında görevlisin; içeri kimin gireceğine sen karar veriyorsun."
+      },
+      {
+        "label_en": "What we built",
+        "label_tr": "Ne yaptık",
+        "text_en": "A three-day checkpoint game: compare the ID with the record, take a temperature, check the rulebook, then clear, scan or flag as infected.",
+        "text_tr": "Üç günlük bir kontrol noktası oyunu: kimliği kayıtla karşılaştır, ateşini ölç, kural defterine bak; sonra geçir, tara ya da enfekte olarak işaretle."
+      },
+      {
+        "label_en": "Team",
+        "label_tr": "Ekip",
+        "text_en": "Built in Unity during a game jam by DGS Warriors, a team of two with Emre Özaydın.",
+        "text_tr": "DGS Warriors takımı olarak Emre Özaydın'la iki kişi, bir game jam süresinde Unity ile geliştirdik."
+      }
+    ],
+    "stack": [
+      "Unity",
+      "C#",
+      "Pixel art"
+    ],
+    "screenshots": [
+      "/assets/story/safecity-kontrol.webp",
+      "/assets/story/safecity-ates.webp",
+      "/assets/story/safecity-izin.webp",
+      "/assets/story/safecity-gun-bir.webp",
+      "/assets/story/safecity-son-gun.webp"
+    ]
   }
 ]
