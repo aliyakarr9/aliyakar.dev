@@ -136,7 +136,7 @@
     "name": "TDAPP",
     "platform_en": "Desktop · Web",
     "platform_tr": "Masaüstü · Web",
-    "device": "browser",
+    "device": "suite",
     "color1": "#ff7a45",
     "color2": "#ffb340",
     "link": "https://github.com/aliyakarr9/tdapp",

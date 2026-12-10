@@ -822,7 +822,7 @@ html.three .contact .btn:is(:hover,:focus-visible,.hv) .sq i:nth-child(5){backgr
       var st = el("div", "story"); st.id = "project-" + (pi + 1);
       st.style.setProperty("--n", n); st.style.setProperty("--tint", p.color1 || "#0a66ff"); st.style.setProperty("--tint2", p.color2 || "#8c52ff");
       var sticky = el("div", "sticky"), stage = el("div", "stage"), tint = el("div", "tint");
-      var kind = ["phone","mac","browser","game"].indexOf(p.device) >= 0 ? p.device : "phone";
+      var kind = p.device === "suite" ? "browser" : ["phone","mac","browser","game"].indexOf(p.device) >= 0 ? p.device : "phone";
       var dev = el("div", "device " + kind), screen = el("div", "screen");
       shots.forEach(function(src, i){ var im = new Image(); im.src = safeUrl(src); im.alt = (p.name || "") + " · " + (i + 1) + "/" + shots.length; im.dataset.altEn = (p.name || "") + ", screen " + (i + 1) + " of " + shots.length; im.dataset.altTr = (p.name || "") + ", " + shots.length + " ekrandan " + (i + 1) + "."; im.decoding = "async"; if (pi > 0 || i > 0) im.loading = "lazy"; if (i === 0) im.className = "on"; screen.appendChild(im); });
       if (kind === "phone") dev.appendChild(screen);
@@ -1070,7 +1070,7 @@ html.three .contact .btn:is(:hover,:focus-visible,.hv) .sq i:nth-child(5){backgr
     return fetch("data/" + f + ".json", {cache: "no-cache"}).then(function(r){ if (!r.ok) throw new Error(f); return r.json(); });
   })).then(function(res){
     var D = {}; files.forEach(function(f, i){ D[f] = res[i]; }); render(D);
-    if (want3d) import("./assets/scene.js?v=6").then(function(m){
+    if (want3d) import("./assets/scene.js?v=7").then(function(m){
       three = m.start(D.site, D.projects); applyLang();
       if (deepId === "projects") window.scrollTo(0, projectsTop());
     }).catch(function(err){ want3d = false; set3d(false); if (window.console) console.error("3D scene failed, showing the classic page", err); });
