@@ -220,12 +220,12 @@
   },
   {
     "name": "A Bond Beyond Death",
-    "platform_en": "PC · Kingdom Jam 2026",
-    "platform_tr": "PC · Kingdom Jam 2026",
+    "platform_en": "Windows · Kingdom Jam 2026",
+    "platform_tr": "Windows · Kingdom Jam 2026",
     "device": "trials",
     "color1": "#7a5cd6",
     "color2": "#d0703c",
-    "link": "https://github.com/rosko35/kingdom-jam-firstlight-2026",
+    "link": "https://rosko35.itch.io/a-bond-beyond-death",
     "tagline_en": "A bond not even death can break.",
     "tagline_tr": "Ölümün bile koparamadığı bağ.",
     "steps": [
@@ -238,8 +238,8 @@
       {
         "label_en": "What we built",
         "label_tr": "Ne yaptık",
-        "text_en": "A local four-player (2v2) party game: each team is a knight and his wife's spirit, and no trial can be won alone. A race with traps, a rhythm dance, an arena duel and a beach break, all in isometric ASCII.",
-        "text_tr": "Yerel dört oyunculu (2v2) bir parti oyunu: her takım bir şövalye ve eşinin ruhu, hiçbir sınav tek başına geçilmiyor. Tuzaklı bir yarış, ritim dansı, arena düellosu ve sahilde bir mola; hepsi izometrik ASCII."
+        "text_en": "A local four-player (2v2) party game: each team is a knight and his wife's spirit, and no trial can be won alone. A race with traps, a rhythm dance, an arena duel and a beach break, all in isometric ASCII. Played with four controllers.",
+        "text_tr": "Yerel dört oyunculu (2v2) bir parti oyunu: her takım bir şövalye ve eşinin ruhu, hiçbir sınav tek başına geçilmiyor. Tuzaklı bir yarış, ritim dansı, arena düellosu ve sahilde bir mola; hepsi izometrik ASCII. Dört oyun koluyla oynanıyor."
       },
       {
         "label_en": "Jam and team",
