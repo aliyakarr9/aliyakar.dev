@@ -217,5 +217,47 @@
       "/assets/story/safecity-ates.webp",
       "/assets/story/safecity-izin.webp"
     ]
+  },
+  {
+    "name": "A Bond Beyond Death",
+    "platform_en": "PC · Kingdom Jam 2026",
+    "platform_tr": "PC · Kingdom Jam 2026",
+    "device": "trials",
+    "color1": "#7a5cd6",
+    "color2": "#d0703c",
+    "link": "https://github.com/rosko35/kingdom-jam-firstlight-2026",
+    "tagline_en": "A bond not even death can break.",
+    "tagline_tr": "Ölümün bile koparamadığı bağ.",
+    "steps": [
+      {
+        "label_en": "Idea",
+        "label_tr": "Fikir",
+        "text_en": "Two knights lose their wives in a raid. A witch offers a deal: the knight who wins her trials gets his wife back, and the old friends become rivals.",
+        "text_tr": "İki şövalye bir baskında eşlerini kaybeder. Bir cadı anlaşma önerir: sınavlarını kazanan şövalyenin eşi geri dönecek. Eski dostlar rakip olur."
+      },
+      {
+        "label_en": "What we built",
+        "label_tr": "Ne yaptık",
+        "text_en": "A local four-player (2v2) party game: each team is a knight and his wife's spirit, and no trial can be won alone. A race with traps, a rhythm dance, an arena duel and a beach break, all in isometric ASCII.",
+        "text_tr": "Yerel dört oyunculu (2v2) bir parti oyunu: her takım bir şövalye ve eşinin ruhu, hiçbir sınav tek başına geçilmiyor. Tuzaklı bir yarış, ritim dansı, arena düellosu ve sahilde bir mola; hepsi izometrik ASCII."
+      },
+      {
+        "label_en": "Jam and team",
+        "label_tr": "Jam ve ekip",
+        "text_en": "Made in Godot 4 in 48 hours at Kingdom Jam 2026, theme \"The Bond\", by a team of four: Emre, Kaan, Emir and me. I tested the mechanics and polished gameplay and visuals.",
+        "text_tr": "Kingdom Jam 2026'da, \"The Bond\" temasıyla 48 saatte Godot 4 ile dört kişi geliştirdik: Emre, Kaan, Emir ve ben. Ben mekanikleri test ettim, oynanış ve görsel rötuşları yaptım."
+      }
+    ],
+    "stack": [
+      "Godot 4",
+      "GDScript",
+      "Aseprite"
+    ],
+    "screenshots": [
+      "/assets/story/bond-kosu.webp",
+      "/assets/story/bond-duello.webp",
+      "/assets/story/bond-dans.webp",
+      "/assets/story/bond-vice.webp"
+    ]
   }
 ]
