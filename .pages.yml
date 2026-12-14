@@ -30,7 +30,7 @@ content:
             - { value: browser, label: Tarayıcı penceresi }
             - { value: game, label: "Oyun ekranı (16:9)" }
             - { value: suite, label: "Canlı görev listesi (TDAPP)" }
-            - { value: trials, label: "ASCII kart yelpazesi (ilk 4 görsel: koşu, düello, dans, mola)" }
+            - { value: trials, label: "Oynanış ekranı (video + 4 görsel: koşu, düello, dans, mola)" }
       - { name: color1, label: Renk 1 (hex), type: string, description: "Örnek: #7b61ff" }
       - { name: color2, label: Renk 2 (hex), type: string }
       - { name: link, label: Proje linki, type: string, description: GitHub ya da App Store adresi }
@@ -39,6 +39,7 @@ content:
         type: image
         list: true
         description: Kaydırdıkça sırayla gösterilir. iPhone için dikey, diğerleri için yatay görsel kullan.
+      - { name: video, label: "Oynanış videosu (isteğe bağlı)", type: string, description: "Yalnızca Oynanış ekranı görünümünde kullanılır. Örnek: /assets/story/bond-oynanis.mp4 (sessiz, 4 × 4,5 sn)" }
       - name: steps
         label: Hikâye adımları
         type: object
