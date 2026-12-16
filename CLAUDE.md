@@ -66,7 +66,5 @@ There is no GPU in the cloud sandbox, so real smoothness cannot be measured ther
 
 ## Open items
 
-- Stats band still says "4 apps, 3 platforms"; there are now 7 projects and Windows.
 - SafeCity 2072: jam name, theme and each person's role are unknown; README in its repo asks for them too.
 - Project buttons on desktop do not say what they do for some kinds ("Kartı çevir" on Pandu, no label on DynamicNotch until hover).
-- No CV link on the site.

@@ -10,16 +10,16 @@
   },
   "stats": [
     {
-      "value": 4,
+      "value": 6,
       "suffix": "",
-      "label_en": "apps built end to end",
-      "label_tr": "baştan sona geliştirilmiş uygulama"
+      "label_en": "projects: 4 apps, 2 games",
+      "label_tr": "proje: 4 uygulama, 2 oyun"
     },
     {
-      "value": 3,
+      "value": 4,
       "suffix": "",
-      "label_en": "platforms: iOS, macOS and web",
-      "label_tr": "platform: iOS, macOS ve web"
+      "label_en": "platforms: iOS, macOS, web and Windows",
+      "label_tr": "platform: iOS, macOS, web ve Windows"
     },
     {
       "value": 3200,
