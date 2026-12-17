@@ -1,7 +1,12 @@
 import * as THREE from "three";
 
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches, coarse = matchMedia("(pointer: coarse)").matches;
-const dark = matchMedia("(prefers-color-scheme: dark)").matches;
+const darkMQ = matchMedia("(prefers-color-scheme: dark)");
+let dark = darkMQ.matches;
+// Everything that depends on the theme either reads `dark` each frame or registers here, so an OS theme switch
+// while the page is open (macOS at sunset) recolours the scene instead of leaving light text on a light stage.
+const themed = [], onTheme = [];
+function tmat(light, darkHex) { const m = new THREE.MeshBasicMaterial({ color: dark ? darkHex : light }); themed.push([m, light, darkHex]); return m; }
 const lang = () => (document.documentElement.lang === "tr" ? "tr" : "en");
 function bi(node, obj, key) { obj = obj || {}; node.dataset.en = obj[key + "_en"] || ""; node.dataset.tr = obj[key + "_tr"] || node.dataset.en; node.textContent = node.dataset[lang()]; return node; }
 const BASE = new THREE.Color(dark ? "#0b0b0f" : "#ffffff");
@@ -182,6 +187,7 @@ function buildTrials(g, side, p, shots) {
     g.userData.items.forEach((it, j) => { it.p.set(L[j][0] * sc, L[j][1] * sc, L[j][2]); it.r.set(0, pt ? 0 : -side * 0.12, 0); it.s = sc; });
   };
   let lastStill = -1, tStart = -1;
+  g.userData.sleep = () => { if (playing) { playing = false; video.pause(); } };
   g.userData.tickBooth = (t, clk) => {
     const lang = document.documentElement.lang === "tr" ? "tr" : "en", near = Math.abs(t) < 1.2, on = Math.abs(t) < 0.6;
     if (near) makeVideo();
@@ -218,8 +224,9 @@ const TORDER = [2, 0, 4, 1, 5, 3];   // the order the list ticks itself off
 function buildTasks(g, side, p) {
   const ACC = /^#[0-9a-f]{6}$/i.test(p.color1 || "") ? p.color1 : "#ff7a45";
   const CW = 1280, CH = 800, W = 4.3, H = W * CH / CW;
-  const pal = dark ? { bg: "#1d1916", side: "#171310", line: "#2c2622", text: "#efe6dd", mute: "#9c9087", soft: "#2a2420", chip: "#26201c" }
-                   : { bg: "#fbf8f4", side: "#f3eee8", line: "#e8e0d7", text: "#2b231d", mute: "#8d8077", soft: "#f0e9e1", chip: "#f3ede6" };
+  const PAL = { dark: { bg: "#1d1916", side: "#171310", line: "#2c2622", text: "#efe6dd", mute: "#9c9087", soft: "#2a2420", chip: "#26201c" },
+                light: { bg: "#fbf8f4", side: "#f3eee8", line: "#e8e0d7", text: "#2b231d", mute: "#8d8077", soft: "#f0e9e1", chip: "#f3ede6" } };
+  const pal = Object.assign({}, dark ? PAL.dark : PAL.light);
   const font = (w, px) => `${w} ${px}px Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif`;
   const cv = document.createElement("canvas"); cv.width = CW; cv.height = CH; const x = cv.getContext("2d");
   const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = maxAniso;
@@ -277,13 +284,14 @@ function buildTasks(g, side, p) {
   }
   // the window: bezel, shadow, live face
   const win = new THREE.Group();
-  const bz = new THREE.Mesh(roundedRect(W + 0.1, H + 0.1, 0.13), new THREE.MeshBasicMaterial({ color: dark ? 0x0d0b0a : 0xd8d0c7 })); bz.position.z = -0.012; win.add(bz);
+  const bz = new THREE.Mesh(roundedRect(W + 0.1, H + 0.1, 0.13), tmat(0xd8d0c7, 0x0d0b0a)); bz.position.z = -0.012; win.add(bz);
   const sh = new THREE.Mesh(new THREE.PlaneGeometry(W * 1.5, H * 1.45), shadowMat); sh.position.set(0, -H * 0.07, -0.08); sh.renderOrder = -1; win.add(sh);
   win.add(new THREE.Mesh(roundedRect(W, H, 0.09), new THREE.MeshBasicMaterial({ map: tex, toneMapped: false })));
   // a pomodoro card floating in front of the corner, counting down for real
   const pcv = document.createElement("canvas"); pcv.width = 420; pcv.height = 300; const px = pcv.getContext("2d");
   const ptex = new THREE.CanvasTexture(pcv); ptex.colorSpace = THREE.SRGBColorSpace; ptex.anisotropy = maxAniso;
   let lastSec = -1;
+  onTheme.push(() => { Object.assign(pal, dark ? PAL.dark : PAL.light); lastKey = ""; lastSec = -1; });
   function drawPomo(sec, lang) {
     if (sec === lastSec) return; lastSec = sec; const left = 1500 - (sec % 1500), m = Math.floor(left / 60), s2 = left % 60;
     px.fillStyle = pal.bg; px.fillRect(0, 0, 420, 300);
@@ -295,7 +303,7 @@ function buildTasks(g, side, p) {
     ptex.needsUpdate = true;
   }
   const pomo = new THREE.Group(), PW = 1.18, PH = PW * 300 / 420;
-  const pb = new THREE.Mesh(roundedRect(PW + 0.06, PH + 0.06, 0.1), new THREE.MeshBasicMaterial({ color: dark ? 0x0d0b0a : 0xd8d0c7 })); pb.position.z = -0.01; pomo.add(pb);
+  const pb = new THREE.Mesh(roundedRect(PW + 0.06, PH + 0.06, 0.1), tmat(0xd8d0c7, 0x0d0b0a)); pb.position.z = -0.01; pomo.add(pb);
   const psh = new THREE.Mesh(new THREE.PlaneGeometry(PW * 1.6, PH * 1.6), shadowMat); psh.position.set(0, -PH * 0.1, -0.06); psh.renderOrder = -1; pomo.add(psh);
   pomo.add(new THREE.Mesh(roundedRect(PW, PH, 0.08), new THREE.MeshBasicMaterial({ map: ptex, toneMapped: false })));
   // "+40 XP" chips that leave the row and float toward the viewer; a bigger one for the level-up
@@ -387,7 +395,7 @@ function addStation(group, color, el, side, color2) {
     p: o.position.clone(), r: o.rotation.clone(), s: o.scale.x }));
   const ok = (c) => (/^#[0-9a-f]{6}$/i.test(c || "") ? c : null), a1 = ok(color) || "#888888", a2 = ok(color2) || a1;
   el.style.setProperty("--acc", `color-mix(in srgb, ${a1} 78%, var(--text))`);
-  stations.push({ group, side, color: tintOf(a1), el, c1: new THREE.Color(a1), c2: new THREE.Color(a2) });
+  stations.push({ group, side, hex: a1, color: tintOf(a1), el, c1: new THREE.Color(a1), c2: new THREE.Color(a2) });
 }
 
 let N = 0, portrait = false, dirty = true, reduceLoop = false;
@@ -443,7 +451,7 @@ function build(site, projects) {
   const hero = new THREE.Group();
   // MacBook: display lid with a camera notch, hinge, aluminium deck with keyboard and trackpad
   const SW = 4.6, SH = 2.875, BZ = 0.09, mac = new THREE.Group(), lidPivot = new THREE.Group();
-  const alu = dark ? 0x8d8f96 : 0xd9dadf, aluSide = dark ? 0x5f6168 : 0xaeb0b7, flat = (c) => new THREE.MeshBasicMaterial({ color: c });
+  const alu = [0xd9dadf, 0x8d8f96], aluSide = [0xaeb0b7, 0x5f6168], flat = (c) => (Array.isArray(c) ? tmat(c[0], c[1]) : new THREE.MeshBasicMaterial({ color: c }));
   const lid = panel(H.desktop_image, SW, SH, { bezel: BZ, radius: 0.07 }); lid.position.y = SH / 2 + BZ; lid.children[1].visible = false;
   const back = new THREE.Mesh(roundedRect(SW + BZ * 2 + 0.03, SH + BZ * 2 + 0.03, 0.17), flat(aluSide)); back.position.z = -0.03; lid.add(back);
   const cam = new THREE.Mesh(roundedRect(0.62, 0.11, 0.05), flat(0x0e0e10)); cam.position.set(0, SH / 2 - 0.045, 0.012); lid.add(cam);
@@ -459,8 +467,8 @@ function build(site, projects) {
     const k = new THREE.Mesh(roundedRect(0.255, 0.215, 0.035), flat(0x2b2b30)); k.rotation.x = -Math.PI / 2;
     k.position.set((c - 6) * 0.3, 0.007, 0.5 + r * 0.262); mac.add(k);
   }
-  onDeck(1.75, 1.05, 0.06, dark ? 0x80828a : 0xcbccd2, 2.52);                // trackpad
-  const lip = new THREE.Mesh(roundedRect(0.75, 0.035, 0.015), flat(dark ? 0x4a4c52 : 0x8f9198)); lip.position.set(0, -0.02, DD - 0.018); mac.add(lip);
+  onDeck(1.75, 1.05, 0.06, [0xcbccd2, 0x80828a], 2.52);                // trackpad
+  const lip = new THREE.Mesh(roundedRect(0.75, 0.035, 0.015), flat([0x8f9198, 0x4a4c52])); lip.position.set(0, -0.02, DD - 0.018); mac.add(lip);
   const floor = new THREE.Mesh(new THREE.PlaneGeometry(DW * 1.5, DD * 1.7), shadowMat); floor.rotation.x = -Math.PI / 2; floor.position.set(0, -DT - 0.02, DD / 2); floor.renderOrder = -1; mac.add(floor);
   hero.add(mac);
   const ph = panel(H.phone_image, 1.02, 2.22, { bezel: 0.045, radius: 0.15 }); hero.add(ph);
@@ -531,6 +539,7 @@ function build(site, projects) {
     el.style.setProperty("--c1", /^#[0-9a-f]{6}$/i.test(p.color1 || "") ? p.color1 : "#0a66ff"); el.style.setProperty("--c2", /^#[0-9a-f]{6}$/i.test(p.color2 || "") ? p.color2 : "#7b61ff");
     el.append(projectButton(p, site, i + 1));
     host.append(el);
+    el.addEventListener("focusin", () => { if (activeK !== i + 1) scrollTo({ top: stationTop(i + 1), behavior: "smooth" }); });
     addStation(g, p.color1 || "#888", el, side, p.color2);
   });
   N = stations.length - 1;
@@ -539,6 +548,7 @@ function build(site, projects) {
     b.addEventListener("click", () => scrollTo({ top: stationTop(k), behavior: "smooth" }));
     rail.append(b);
   });
+  stations[0].el.addEventListener("focusin", () => { if (activeK !== 0) scrollTo({ top: stationTop(0), behavior: "smooth" }); });
   layout(); onScroll(); cur = target; requestAnimationFrame(tick);
 }
 
@@ -551,10 +561,11 @@ addEventListener("scroll", onScroll, { passive: true });
 // The stage is sized to the large viewport, so a phone's toolbar sliding in and out changes nothing here;
 // only a real size change (rotation, window resize) lays the scene out again.
 let lastW = 0, lastH = 0;
-addEventListener("resize", () => { const w = stage.clientWidth, h = stage.clientHeight; if (w !== lastW || h !== lastH) { lastW = w; lastH = h; layout(); } onScroll(); });
+addEventListener("resize", () => { if (!document.documentElement.classList.contains("three")) return; const w = stage.clientWidth, h = stage.clientHeight; if (w !== lastW || h !== lastH) { lastW = w; lastH = h; layout(); } onScroll(); });
 let px = -9999, py = -9999, moved = false;
 addEventListener("pointermove", (e) => { if (e.pointerType === "mouse") { mx = (e.clientX / innerWidth) * 2 - 1; my = (e.clientY / innerHeight) * 2 - 1; px = e.clientX; py = e.clientY; moved = true; } });
-document.addEventListener("visibilitychange", () => { last = performance.now(); });
+const sleepAll = () => stations.forEach((st) => st.group.userData.sleep && st.group.userData.sleep());
+document.addEventListener("visibilitychange", () => { last = performance.now(); if (document.hidden) sleepAll(); });
 
 const damp = (a, b, l, dt) => a + (b - a) * (1 - Math.exp(-l * dt));
 const c01 = (x) => Math.min(1, Math.max(0, x));
@@ -603,15 +614,15 @@ function render(u) {
           o.position.x -= hv * st.side * 0.16 * (1 + Math.abs(jc) * 0.5) * w; o.rotation.y -= hv * st.side * 0.3 * w; o.scale.multiplyScalar(1 + hv * 0.045 * near); }
       });
     }
-    if (vis && g.userData.tickBooth) g.userData.tickBooth(t, clock);
+    if (vis && g.userData.tickBooth) g.userData.tickBooth(t, clock); else if (g.userData.sleep) g.userData.sleep();
     const a = (1 - smooth((Math.abs(t + 0.03) - 0.2) / 0.22));
     st.el.style.opacity = a.toFixed(3);
     st.el.style.transform = (FX.tx.has(2) && !portrait ? `perspective(900px) rotateY(${(pmx * 5).toFixed(2)}deg) rotateX(${(-pmy * 3.5).toFixed(2)}deg) ` : "") + `translate3d(0,${(-t * 46).toFixed(1)}px,0)`;
     const on = a > 0.35; if (on !== st.on) { st.on = on; st.el.classList.toggle("on", on); }
-    st.el.style.pointerEvents = a > 0.6 ? "auto" : "none"; st.el.style.visibility = a > 0.02 ? "visible" : "hidden";
+    st.el.style.pointerEvents = a > 0.6 ? "auto" : "none"; st.el.style.visibility = "visible";
     if (Math.abs(t) < best) { best = Math.abs(t); active = k; }
   });
-  document.querySelectorAll("#rail button").forEach((b, k) => b.classList.toggle("on", k === active));
+  document.querySelectorAll("#rail button").forEach((b, k) => { b.classList.toggle("on", k === active); if (k === active) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current"); });
   if (active !== railAt) { // on narrow screens the rail scrolls sideways: keep the current station in view
     railAt = active; const r = document.getElementById("rail"), b = r && r.children[active];
     if (b && r.scrollWidth > r.clientWidth + 1) r.scrollTo({ left: b.offsetLeft - (r.clientWidth - b.offsetWidth) / 2, behavior: "smooth" });
@@ -625,7 +636,7 @@ function tick(now) {
   if (!reduce) { clock += dt; if (document.documentElement.classList.contains("three-loaded")) { if (!introStart) introStart = now; intro = Math.min(1, (now - introStart) / 1300); } }
   if (reduceLoop) return;
   const r = track.getBoundingClientRect(); onScreen = r.bottom > 0 && r.top < innerHeight;
-  if (!onScreen) { away = true; if (navOn && navProjects) { navOn = false; navProjects.classList.remove("active"); } requestAnimationFrame(tick); return; }
+  if (!onScreen) { if (!away) sleepAll(); away = true; if (navOn && navProjects) { navOn = false; navProjects.classList.remove("active"); } requestAnimationFrame(tick); return; }
   // back on screen after being scrolled away, or after a menu jump: start from where the page is, never rewind through the stations
   if (away) { away = false; cur = target; }
   hov = reduce ? 0 : damp(hov, hovering ? 1 : 0, 5, dt);
@@ -646,6 +657,14 @@ window.__fx = (st) => setFx(st); window.__ptr = (x, y) => { px = x; py = y; move
 const FX = { bg: new Set(), tx: new Set(), bt: new Set() };
 const acc1 = new THREE.Color(), acc2 = new THREE.Color(), ink = new THREE.Color(dark ? "#f5f5f7" : "#1d1d1f");
 let dust = null, grid = null, lines = null, activeK = 0; const blobs = [];
+function applyTheme() {
+  BASE.set(dark ? "#0b0b0f" : "#ffffff"); ink.set(dark ? "#f5f5f7" : "#1d1d1f"); shadowMat.opacity = dark ? 0.5 : 0.2;
+  stations.forEach((st, k) => { st.color = k === 0 && heroPlain ? BASE.clone() : tintOf(st.hex); });
+  themed.forEach(([m, l, d]) => m.color.setHex(dark ? d : l));
+  if (dust) { dust.material.uniforms.uOp.value = dark ? 0.9 : 0.75; grid.material.opacity = dark ? 0.2 : 0.13; lines.material.opacity = dark ? 0.42 : 0.34; }
+  onTheme.forEach((f) => f()); dirty = true;
+}
+darkMQ.addEventListener("change", (e) => { dark = e.matches; applyTheme(); });
 function dot(soft) {
   const c = document.createElement("canvas"); c.width = c.height = 128; const g = c.getContext("2d"), r = g.createRadialGradient(64, 64, 0, 64, 64, 64);
   if (soft) { r.addColorStop(0, "rgba(255,255,255,1)"); r.addColorStop(0.45, "rgba(255,255,255,.38)"); r.addColorStop(1, "rgba(255,255,255,0)"); }
