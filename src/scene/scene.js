@@ -433,15 +433,9 @@ function layout() {
     if (k === 0 && heroPlain && g.userData.items) g.userData.items[0].r.x = portrait ? 0.3 : 0; /* seen from below on phones: tip the deck toward the viewer */ g.position.z = -k * S - AHEAD;
   });
   stations.forEach((st) => { if (st.group.userData.layoutBooth) st.group.userData.layoutBooth(portrait); });
-  // phones: a shorter run per project, and snap points so a flick lands on a project instead of between two
+  // phones: a shorter run per project
   track.style.height = `calc(${(N + TAIL) * (portrait ? 108 : 135)}vh + 100vh)`;
-  placeSnaps();
   document.documentElement.classList.toggle("three-portrait", portrait); dirty = true;
-}
-function placeSnaps() {
-  let box = track.querySelector(".snaps"); if (!box) { box = document.createElement("div"); box.className = "snaps"; box.setAttribute("aria-hidden", "true"); track.prepend(box); }
-  const total = track.offsetHeight - viewH();
-  box.replaceChildren(...Array.from({ length: N + 1 }, (_, k) => { const d = document.createElement("i"); d.style.top = (k / (N + TAIL)) * total + "px"; return d; }));
 }
 function viewH() { return stage.clientHeight || innerHeight; }
 
@@ -558,6 +552,26 @@ function stationTop(k) { return track.getBoundingClientRect().top + scrollY + (k
 let railAt = -1, away = false, target = 0, cur = 0, mx = 0, my = 0, pmx = 0, pmy = 0, last = performance.now();
 function onScroll() { const total = track.offsetHeight - viewH(); if (!(total > 0)) return; target = Math.min(1, Math.max(0, -track.getBoundingClientRect().top / total)) * (N + TAIL); }
 addEventListener("scroll", onScroll, { passive: true });
+// Settling: the scene never rests between two projects, where the panels are mid-flight and fill the screen.
+// When scrolling stops in that gap it glides on to the next project once the visitor has gone past a quarter of
+// the way, otherwise back to the one they came from. The last gap leads out of the scene the same way.
+const REST = 0.08, GO = 0.25;
+let settleT = 0, touching = false, lastY = scrollY, dir = 1;
+function settle() {
+  settleT = 0;
+  if (touching || !document.documentElement.classList.contains("three") || !(N > 0)) return;
+  onScroll(); const u = target, end = N + TAIL;
+  if (u <= 0 || u >= end) return;
+  const k = Math.min(N, Math.floor(u)), next = k === N ? end : k + 1, f = (u - k) / (next - k);
+  if (f < REST || f > 1 - REST) return;               // close enough to a project: nothing is in flight yet
+  const to = dir > 0 ? (f > GO ? next : k) : (f < 1 - GO ? k : next);
+  scrollTo({ top: stationTop(to), behavior: "smooth" });
+}
+addEventListener("scroll", () => { const y = scrollY; if (y !== lastY) { dir = y > lastY ? 1 : -1; lastY = y; }
+  clearTimeout(settleT); settleT = setTimeout(settle, 180); }, { passive: true });
+addEventListener("touchstart", () => { touching = true; clearTimeout(settleT); }, { passive: true });
+addEventListener("touchend", () => { touching = false; clearTimeout(settleT); settleT = setTimeout(settle, 180); }, { passive: true });
+addEventListener("touchcancel", () => { touching = false; }, { passive: true });
 // The stage is sized to the large viewport, so a phone's toolbar sliding in and out changes nothing here;
 // only a real size change (rotation, window resize) lays the scene out again.
 let lastW = 0, lastH = 0;
