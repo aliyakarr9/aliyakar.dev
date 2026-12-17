@@ -1,9 +1,11 @@
 {
   "hero": {
-    "headline_en": "I design and build my own apps.",
-    "headline_tr": "Kendi uygulamalarımı tasarlıyor ve geliştiriyorum.",
-    "lead_en": "iOS developer working toward product management. Every app starts from a problem, and every decision is written down with the reasoning behind it.",
-    "lead_tr": "Ürün yönetimine ilerleyen bir iOS geliştiricisiyim. Her uygulama bir problemle başlıyor; aldığım her kararı gerekçesiyle birlikte yazıyorum.",
+    "status_en": "Seeking a product management internship",
+    "status_tr": "Ürün yönetimi stajı arıyorum",
+    "headline_en": "I start from the problem and ship the app.",
+    "headline_tr": "Problemden başlıyor, yayına kadar götürüyorum.",
+    "lead_en": "iOS developer working toward product management. I write down every decision with its reasoning and what it cost.",
+    "lead_tr": "Ürün yönetimine ilerleyen bir iOS geliştiricisiyim. Aldığım her kararı gerekçesiyle ve neye mal olduğuyla birlikte yazıyorum.",
     "phone_image": "/assets/story/pandu-oyun.webp",
     "desktop_image": "/assets/story/focus-bugun.webp",
     "notch_image": "/assets/hero/notch-panel.webp"
@@ -50,6 +52,7 @@
     "github": "https://github.com/aliyakarr9",
     "cv": ""
   },
-  "footer_en": "Hosted on GitHub Pages.",
-  "footer_tr": "GitHub Pages'te yayında."
+  "footer_en": "Designed and built by me. No cookies, no personal data collected.",
+  "footer_tr": "Tasarımı ve kodu bana ait. Çerez yok, kişisel veri toplanmıyor.",
+  "goatcounter": ""
 }

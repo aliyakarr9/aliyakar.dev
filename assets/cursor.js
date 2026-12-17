@@ -4,7 +4,7 @@ export function start() {
   const root = document.documentElement;
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const css = document.createElement("style");
-  css.textContent = "html.cur-on,html.cur-on *{cursor:none!important}.ctrail{position:fixed;left:0;top:0;width:640px;height:640px;z-index:1000;pointer-events:none;mix-blend-mode:difference;will-change:transform}";
+  css.textContent = "html.cur-on #stage,html.cur-on #stage *{cursor:none!important}.ctrail{position:fixed;left:0;top:0;width:640px;height:640px;z-index:1000;pointer-events:none;mix-blend-mode:difference;will-change:transform}";
   document.head.appendChild(css);
   const cv = document.createElement("canvas"); cv.className = "ctrail"; cv.setAttribute("aria-hidden", "true"); document.body.appendChild(cv);
   const ctx = cv.getContext("2d");
@@ -20,7 +20,9 @@ export function start() {
   const ARC = 0.86; // share of the circle the orbiting tail covers
   const nodes = Array.from({ length: N }, () => [-100, -100]);
   const sparks = [], ripples = [];
-  let x = -100, y = -100, px = x, py = y, vx = 0, vy = 0, seen = false, over = false, down = false;
+  let x = -100, y = -100, px = x, py = y, vx = 0, vy = 0, seen = false, over = false, down = false, zone = false;
+  // only over the 3D scene; the header, the sections below and the classic page keep the system pointer
+  const inZone = (t) => !!(t && t.closest && root.classList.contains("three") && t.closest("#stage"));
   let shape = 0, hov = 0, spin = 0, still = 0, last = 0, run = false, alpha = 0;
   const ink = "#fff", BOX = 640;
 
@@ -34,7 +36,7 @@ export function start() {
     vx += ((x - px) / dt - vx) * k(18); vy += ((y - py) / dt - vy) * k(18); px = x; py = y;
     const speed = Math.hypot(vx, vy);
     still = speed < 12 ? still + dt : 0;
-    alpha += ((seen ? 1 : 0) - alpha) * k(10);
+    alpha += ((seen && zone ? 1 : 0) - alpha) * k(zone ? 10 : 18);
     hov += ((over ? 1 : 0) - hov) * k(over ? 12 : 9);
     shape += (((still > 0.35 && !over) ? 1 : 0) - shape) * k(still > 0.35 ? 5 : 16);
     spin += dt * (1.9 + (down ? 4 : 0));
@@ -96,6 +98,7 @@ export function start() {
   addEventListener("pointermove", (e) => {
     if (e.pointerType !== "mouse") return;
     x = e.clientX; y = e.clientY;
+    const z = inZone(e.target); if (z && !zone && alpha < 0.05) seen = false; zone = z;   // re-entering: start fresh at the pointer
     if (!seen) { seen = true; px = x; py = y; vx = vy = 0; for (const n of nodes) { n[0] = x; n[1] = y; } }
     over = !!(e.target.closest && e.target.closest("a,button,[role=button],summary,label,input,select,textarea"));
     kick();
@@ -104,7 +107,7 @@ export function start() {
   addEventListener("pointerup", (e) => { if (e.pointerType !== "mouse") return; down = false; ripples.push({ x, y, t: 0 });
     for (let i = 0; i < 9; i++) { const a = (i / 9) * TAU + Math.random() * 0.5, v = 120 + Math.random() * 140; sparks.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, t: 0, life: 0.4 + Math.random() * 0.25, r: 1 + Math.random() }); }
     kick(); });
-  addEventListener("scroll", () => { if (seen) { const t = document.elementFromPoint(x, y); over = !!(t && t.closest && t.closest("a,button,[role=button],summary,label,input,select,textarea")); kick(); } }, { passive: true });
+  addEventListener("scroll", () => { if (seen) { const t = document.elementFromPoint(x, y); zone = inZone(t); over = !!(t && t.closest && t.closest("a,button,[role=button],summary,label,input,select,textarea")); kick(); } }, { passive: true });
   document.addEventListener("mouseleave", () => { seen = false; kick(); });
   addEventListener("blur", () => { seen = false; kick(); });
 }

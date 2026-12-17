@@ -64,6 +64,8 @@ content:
         label: Açılış bölümü
         type: object
         fields:
+          - { name: status_tr, label: Durum satırı (TR), type: string, description: "Başlığın üstündeki küçük satır. Örnek: Ürün yönetimi stajı arıyorum. Boş bırakırsan görünmez." }
+          - { name: status_en, label: Durum satırı (EN), type: string }
           - { name: headline_tr, label: Başlık (TR), type: string }
           - { name: headline_en, label: Başlık (EN), type: string }
           - { name: lead_tr, label: Tanıtım cümlesi (TR), type: text }
@@ -104,6 +106,7 @@ content:
           - { name: cv, label: CV dosyası (PDF), type: file, description: Yüklersen sitede "CV'yi indir" butonu görünür. }
       - { name: footer_tr, label: Alt bilgi (TR), type: string }
       - { name: footer_en, label: Alt bilgi (EN), type: string }
+      - { name: goatcounter, label: GoatCounter kodu, type: string, description: "goatcounter.com'da açtığın sitenin kodu (ör. aliyakar). Boş bırakırsan ziyaret sayacı çalışmaz." }
 
   - name: process
     label: Çalışma şeklim

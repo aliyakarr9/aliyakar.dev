@@ -39,6 +39,16 @@ function roundedRect(w, h, r) {
   return g;
 }
 let pending = 0, loaded = 0;
+// Light loading: only the opening scene and the first project load up front (they drive the loading bar). Every
+// other project's images wait until the visitor comes within reach of it, so a phone does not download the whole
+// scene before showing anything. Desktops fetch the rest in the background once the scene is up.
+let buildK = 0, warmed = false; const lazy = [];
+function load(src, ok) {
+  if (!src) return;
+  if (buildK <= 1) { pending++; loader.load(src, (t) => { ok(t); done(); }, undefined, done); return; }
+  (lazy[buildK] = lazy[buildK] || []).push(() => loader.load(src, (t) => { ok(t); dirty = true; }, undefined, () => {}));
+}
+function wake(k) { const q = lazy[k]; if (q) { lazy[k] = null; q.forEach((f) => f()); } }
 // A security monitor for game projects: pixel-art screens with scanlines, a scan beam, a CRT switch-on, and a
 // pixel-mosaic cut between shots (the main screen) or a desaturated camera feed (the side screens).
 const crtVert = "varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }";
@@ -83,7 +93,7 @@ function crt(srcs, w, h, opts = {}) {
   const mat = new THREE.ShaderMaterial({ uniforms: u, vertexShader: crtVert, fragmentShader: crtFrag, toneMapped: false });
   const face = new THREE.Mesh(roundedRect(w, h, 0.05), mat); g.add(face);
   const tex = [];
-  srcs.forEach((src, i) => { pending++; loader.load(src, (t) => { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = maxAniso; tex[i] = t; if (!u.map.value) { u.map.value = t; u.map2.value = t; } done(); }, undefined, done); });
+  srcs.forEach((src, i) => { load(src, (t) => { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = maxAniso; tex[i] = t; if (!u.map.value) { u.map.value = t; u.map2.value = t; } }); });
   g.userData.crt = { u, tex, at: 0, next: 0, cut: -1, led };
   return g;
 }
@@ -140,7 +150,7 @@ function buildTrials(g, side, p, shots) {
   scr.add(new THREE.Mesh(roundedRect(W, H, 0.06), new THREE.ShaderMaterial({ uniforms: u, vertexShader: crtVert, fragmentShader: asciiFrag, toneMapped: false })));
   // stills stand in until the video can play, and for anyone who prefers less motion
   const stills = [];
-  [0, 2, 1, 3].forEach((si, k) => { pending++; loader.load(shots[si] || shots[0], (t) => { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = maxAniso; stills[k] = t; if (!u.map.value) u.map.value = t; done(); }, undefined, done); });
+  [0, 2, 1, 3].forEach((si, k) => { load(shots[si] || shots[0], (t) => { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = maxAniso; stills[k] = t; if (!u.map.value) u.map.value = t; }); });
   // the names of the four trials, the one playing lit
   const sc2 = document.createElement("canvas"); sc2.width = 1600; sc2.height = 96; const sx = sc2.getContext("2d");
   const stex = new THREE.CanvasTexture(sc2); stex.colorSpace = THREE.SRGBColorSpace; stex.anisotropy = maxAniso;
@@ -378,15 +388,16 @@ function panel(src, w, h, opts = {}) {
   const sh = new THREE.Mesh(new THREE.PlaneGeometry(w * 1.55, h * 1.4), shadowMat); sh.position.set(0, -h * 0.07, -0.06); sh.renderOrder = -1; g.add(sh);
   const mat = new THREE.MeshBasicMaterial({ color: 0x222226, toneMapped: false });
   const face = new THREE.Mesh(roundedRect(w, h, rad), mat); g.add(face);
-  pending++;
-  loader.load(src, (tex) => {
+  load(src, (tex) => {
     tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = maxAniso;
-    mat.map = tex; mat.color.set(0xffffff); mat.needsUpdate = true; done();
-  }, undefined, done);
+    mat.map = tex; mat.color.set(0xffffff); mat.needsUpdate = true;
+  });
   return g;
 }
 function done() { loaded++; const bar = document.getElementById("bar"); if (bar) bar.style.transform = `scaleX(${loaded / Math.max(1, pending)})`;
-  if (loaded >= pending) document.documentElement.classList.add("three-loaded"); dirty = true; }
+  if (loaded >= pending) { document.documentElement.classList.add("three-loaded");
+    if (!coarse && !warmed) { warmed = true; setTimeout(() => lazy.forEach((_, k) => wake(k)), 2500); } }
+  dirty = true; }
 
 const stations = [];   // {group, baseY, side, color, el}
 function addStation(group, color, el, side, color2) {
@@ -440,6 +451,7 @@ function layout() {
 function viewH() { return stage.clientHeight || innerHeight; }
 
 function build(site, projects) {
+  buildK = 0;
   const H = site.hero || {};
   // hero: laptop with the desktop app and the notch panel, phone in front
   const hero = new THREE.Group();
@@ -492,6 +504,7 @@ function build(site, projects) {
 
   const host = document.getElementById("overlays"), rail = document.getElementById("rail");
   projects.forEach((p, i) => {
+    buildK = i + 1;
     const side = i % 2 ? 1 : -1, g = new THREE.Group(), shots = p.screenshots || [];
     const wide = p.device !== "phone", mid = (shots.length - 1) / 2;
     if (p.device === "suite") {      // TDAPP: a live task list; tasks tick off one by one, XP flies out, the level bar fills
@@ -655,6 +668,7 @@ function tick(now) {
   if (away) { away = false; cur = target; }
   hov = reduce ? 0 : damp(hov, hovering ? 1 : 0, 5, dt);
   if (!(target >= 0)) target = 0; if (!(cur >= 0)) cur = target; // a bad measurement must never stop the loop
+  for (let k = 0; k <= N; k++) if (lazy[k] && (Math.abs(target - k) < 1.6 || Math.abs(cur - k) < 1.6)) wake(k);
   cur = reduce ? target : damp(cur, target, coarse ? 11 : 7, dt); pmx = damp(pmx, mx, 4, dt); pmy = damp(pmy, my, 4, dt);
   render(cur); fxPointer();
   if (perfN >= 0 && intro >= 1) { perfT += dt; if (++perfN === 80) { const avg = perfT / 80; perfN = 0; perfT = 0;
@@ -806,9 +820,9 @@ html.fx-n1 .pb-check:hover .box,html.fx-n1 .pb-check:focus-visible .box{backgrou
 html.fx-n1 .pb-check:hover svg,html.fx-n1 .pb-check:focus-visible svg{stroke-dashoffset:0}
 html.fx-n1 .pb-check:hover .lbl,html.fx-n1 .pb-check:focus-visible .lbl{opacity:.55}
 html.fx-n1 .pb-check:hover .lbl::after,html.fx-n1 .pb-check:focus-visible .lbl::after{transform:scaleX(1);transition:transform .4s ease .35s}
-@media (hover:none){
 html.fx-n1 .ov.on .pb-pandu .flip{transform:rotateX(180deg);transition-delay:1.2s}
 html.fx-n1 .ov.on .pb-notch .grow{grid-template-columns:1fr;transition-delay:1s}html.fx-n1 .ov.on .pb-notch .lbl{opacity:1;padding:0 12px;transition-delay:1s}html.fx-n1 .ov.on .pb-notch .wave{margin-left:0;transition-delay:1s}
+@media (hover:none){
 html.fx-n1 .ov.on .pb-check .box{background:var(--c1);transition-delay:1s}html.fx-n1 .ov.on .pb-check svg{stroke-dashoffset:0;transition-delay:1.1s}
 }
 #lab{position:fixed;right:16px;bottom:16px;z-index:9;width:214px;font-size:13px;line-height:1.35;color:var(--text);background:color-mix(in srgb,var(--bg) 84%,transparent);border:1px solid var(--line);border-radius:16px;padding:12px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 12px 34px rgba(0,0,0,.14)}
