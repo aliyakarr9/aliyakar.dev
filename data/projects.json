@@ -220,8 +220,8 @@
   },
   {
     "name": "A Bond Beyond Death",
-    "platform_en": "Windows · Kingdom Jam 2026",
-    "platform_tr": "Windows · Kingdom Jam 2026",
+    "platform_en": "Windows · Kingdom Jam 2026 · 4th place",
+    "platform_tr": "Windows · Kingdom Jam 2026 · 4. sıra",
     "device": "trials",
     "color1": "#7a5cd6",
     "color2": "#d0703c",
@@ -244,8 +244,8 @@
       {
         "label_en": "Jam and team",
         "label_tr": "Jam ve ekip",
-        "text_en": "Made in Godot 4 in 48 hours at Kingdom Jam 2026, theme \"The Bond\", by a team of four: Emre, Kaan, Emir and me. I tested the mechanics and polished gameplay and visuals.",
-        "text_tr": "Kingdom Jam 2026'da, \"The Bond\" temasıyla 48 saatte Godot 4 ile dört kişi geliştirdik: Emre, Kaan, Emir ve ben. Ben mekanikleri test ettim, oynanış ve görsel rötuşları yaptım."
+        "text_en": "Made in Godot 4 in 48 hours at Kingdom Jam 2026, theme \"The Bond\", by a team of four: Emre, Kaan, Emir and me. We placed 4th. I tested the mechanics and polished gameplay and visuals.",
+        "text_tr": "Kingdom Jam 2026'da, \"The Bond\" temasıyla 48 saatte Godot 4 ile dört kişi geliştirdik: Emre, Kaan, Emir ve ben. Yarışmada 4. olduk. Ben mekanikleri test ettim, oynanış ve görsel rötuşları yaptım."
       }
     ],
     "stack": [
