@@ -415,7 +415,7 @@ const KIND = { pandu: "pandu", breathnew: "breath", dynamicnotch: "notch", tdapp
 function projectButton(p, site, k) {
   const ok = (u) => /^https?:\/\//.test(u || ""), a = document.createElement("a"), kind = KIND[String(p.name || "").toLowerCase().replace(/\s+/g, "")] || "plain";
   a.className = "btn primary pb pb-" + kind + (ok(p.link) ? "" : " nolink"); a.href = ok(p.link) ? p.link : (ok((site.contact || {}).github) ? site.contact.github : "#projects");
-  const lbl = document.createElement("span"); lbl.className = "lbl"; const itch = /itch\.io/.test(p.link || ""); lbl.dataset.ui = itch ? "itch" : "more"; lbl.textContent = itch ? (lang() === "tr" ? "itch.io'dan indir" : "Download on itch.io") : (lang() === "tr" ? "Projeyi incele" : "View project");
+  const lbl = document.createElement("span"); lbl.className = "lbl"; const itch = /itch\.io/.test(p.link || ""); const gh = /github\.com/.test(p.link || ""); lbl.dataset.ui = itch ? "itch" : gh ? "gh" : "more"; lbl.textContent = itch ? (lang() === "tr" ? "itch.io'dan indir" : "Download on itch.io") : gh ? (lang() === "tr" ? "GitHub'da incele" : "View on GitHub") : (lang() === "tr" ? "Projeyi incele" : "View project");
   const x = (tag, cls) => { const n = document.createElement(tag); n.className = "x " + cls; return n; };
   if (kind === "pandu") { const card = document.createElement("span"); card.className = "flip"; const f = x("span", "f"); f.setAttribute("aria-hidden", "true"); f.dataset.en = "Flip the card"; f.dataset.tr = "Kartı çevir"; f.textContent = f.dataset[lang()];
     const b = document.createElement("span"); b.className = "b"; b.append(lbl); card.append(f, b);

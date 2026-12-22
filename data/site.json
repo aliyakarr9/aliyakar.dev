@@ -2,10 +2,10 @@
   "hero": {
     "status_en": "Seeking a product management internship",
     "status_tr": "Ürün yönetimi stajı arıyorum",
-    "headline_en": "I start from the problem and ship the app.",
-    "headline_tr": "Problemden başlıyor, yayına kadar götürüyorum.",
-    "lead_en": "iOS developer working toward product management, and I make games on the side. I write down every decision with its reasoning and what it cost.",
-    "lead_tr": "Ürün yönetimine ilerleyen bir iOS geliştiricisiyim, boş zamanlarımda oyun da yapıyorum. Aldığım her kararı gerekçesiyle ve neye mal olduğuyla birlikte yazıyorum.",
+    "headline_en": "I start from the problem and take it to a working product.",
+    "headline_tr": "Problemden başlıyor, çalışan ürüne kadar götürüyorum.",
+    "lead_en": "iOS developer working toward product management, and I make games on the side. For Pandu and BreathNew I wrote down each product decision with its reasoning and what it cost.",
+    "lead_tr": "Ürün yönetimine ilerleyen bir iOS geliştiricisiyim, boş zamanlarımda oyun da yapıyorum. Pandu ve BreathNew'da ürün kararlarımı gerekçesi ve bedeliyle birlikte yazdım.",
     "phone_image": "/assets/story/pandu-oyun.webp",
     "desktop_image": "/assets/story/focus-bugun.webp",
     "notch_image": "/assets/hero/notch-panel.webp"
@@ -30,17 +30,17 @@
       "label_tr": "Pandu için yazılmış kart"
     },
     {
-      "value": 12,
+      "value": 22,
       "suffix": "",
-      "label_en": "product decisions, each with its reasoning",
-      "label_tr": "gerekçesiyle yazılmış ürün kararı"
+      "label_en": "product decisions with their reasoning, in two projects",
+      "label_tr": "iki projede gerekçesiyle yazılmış ürün kararı"
     }
   ],
   "projects_intro": {
     "title_en": "What I've built",
     "title_tr": "Geliştirdiklerim",
     "lead_en": "Every project starts from a problem. Most of what I make runs offline and keeps your data on your device.",
-    "lead_tr": "Her proje bir problemle başlıyor. Yaptıklarımın çoğu internetsiz çalışıyor ve veriniz cihazınızda kalıyor."
+    "lead_tr": "Her proje bir problemle başlıyor. Yaptıklarımın çoğu internetsiz çalışıyor ve veriler cihazda kalıyor."
   },
   "contact": {
     "title_en": "Let's talk",
