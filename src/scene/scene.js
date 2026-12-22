@@ -165,7 +165,7 @@ function buildTrials(g, side, p, shots) {
       if (on) { sx.fillStyle = ember; sx.fillRect(x0 + 26, 78, (cw - 52) * frac, 4); }
       sx.font = "600 27px ui-monospace, Menlo, Consolas, monospace"; sx.textBaseline = "middle";
       sx.fillStyle = on ? ember : "rgba(208,112,60,.55)"; sx.fillText(roman[k], x0 + 28, 42); const rw = sx.measureText(roman[k]).width;
-      sx.fillStyle = on ? "#f1e8dd" : "rgba(241,232,221,.5)"; sx.fillText(TRIALS[k][lang === "tr" ? 1 : 0].toLocaleUpperCase(lang === "tr" ? "tr-TR" : "en-US"), x0 + 28 + rw + 14, 42);
+      sx.fillStyle = on ? "#f1e8dd" : "rgba(241,232,221,.5)"; sx.fillText(TRIALS[k][lang === "tr" ? 1 : 0].toLocaleUpperCase(lang === "tr" ? "tr-TR" : "en-US").replace("VİCE CİTY", "VICE CITY"), x0 + 28 + rw + 14, 42);
     }
     stex.needsUpdate = true;
   }
@@ -254,8 +254,8 @@ function buildTasks(g, side, p) {
       x.fillStyle = i ? pal.line : ACC; rr(28, y - 14, 12, 12, 3); x.fill(); });
     // level and streak, bottom of the sidebar
     const lvl = st.level, frac = st.bar;
-    x.fillStyle = pal.text; x.font = font(600, 18); x.fillText(tr ? `Seviye ${lvl} · ${lvl > 5 ? "Odaklı" : "Çalışkan"}` : `Level ${lvl} · ${lvl > 5 ? "Focused" : "Diligent"}`, 28, CH - 112);
-    x.fillStyle = pal.mute; x.font = font(500, 16); x.textAlign = "right"; x.fillText(`${Math.round(st.xp)} XP`, 228, CH - 112); x.textAlign = "left";
+    x.fillStyle = pal.text; x.font = font(600, 18); x.fillText(tr ? `Seviye ${lvl} · ${lvl > 5 ? "Odaklı" : "Çalışkan"}` : `Level ${lvl} · ${lvl > 5 ? "Focused" : "Diligent"}`, 28, CH - 134);
+    x.fillStyle = pal.mute; x.font = font(500, 16); x.fillText(`${Math.round(st.xp)} XP`, 28, CH - 110);
     x.fillStyle = pal.line; rr(28, CH - 96, 200, 8, 4); x.fill();
     x.fillStyle = ACC; rr(28, CH - 96, Math.max(8, 200 * frac), 8, 4); x.fill();
     if (st.flash > 0) { x.globalAlpha = st.flash; x.fillStyle = "#fff"; rr(28, CH - 96, 200, 8, 4); x.fill(); x.globalAlpha = 1; }
@@ -417,7 +417,7 @@ function projectButton(p, site, k) {
   a.className = "btn primary pb pb-" + kind + (ok(p.link) ? "" : " nolink"); a.href = ok(p.link) ? p.link : (ok((site.contact || {}).github) ? site.contact.github : "#projects");
   const lbl = document.createElement("span"); lbl.className = "lbl"; const itch = /itch\.io/.test(p.link || ""); lbl.dataset.ui = itch ? "itch" : "more"; lbl.textContent = itch ? (lang() === "tr" ? "itch.io'dan indir" : "Download on itch.io") : (lang() === "tr" ? "Projeyi incele" : "View project");
   const x = (tag, cls) => { const n = document.createElement(tag); n.className = "x " + cls; return n; };
-  if (kind === "pandu") { const card = document.createElement("span"); card.className = "flip"; const f = x("span", "f"); f.dataset.en = "Flip the card"; f.dataset.tr = "Kartı çevir"; f.textContent = f.dataset[lang()];
+  if (kind === "pandu") { const card = document.createElement("span"); card.className = "flip"; const f = x("span", "f"); f.setAttribute("aria-hidden", "true"); f.dataset.en = "Flip the card"; f.dataset.tr = "Kartı çevir"; f.textContent = f.dataset[lang()];
     const b = document.createElement("span"); b.className = "b"; b.append(lbl); card.append(f, b);
     const NS = "http://www.w3.org/2000/svg", ring = document.createElementNS(NS, "svg"); ring.setAttribute("class", "x ring"); ring.setAttribute("aria-hidden", "true");
     [0, 1].forEach((i) => { const r = document.createElementNS(NS, "rect"); r.setAttribute("rx", "19"); if (i) r.setAttribute("pathLength", "1"); ring.append(r); }); a.append(ring, card); }
