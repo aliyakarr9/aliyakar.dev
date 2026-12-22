@@ -541,7 +541,17 @@ function build(site, projects) {
     const tag = bi(document.createElement("span"), p, "platform"); tag.className = "tag";
     const h = document.createElement("h2"); h.textContent = p.name || "";
     const tl = bi(document.createElement("p"), p, "tagline"); tl.className = "tagline"; tl.style.setProperty("--bc", `color-mix(in srgb, ${/^#[0-9a-f]{6}$/i.test(p.color1) ? p.color1 : "#888888"} 55%, var(--text))`); tl.style.color = `color-mix(in srgb, ${/^#[0-9a-f]{6}$/i.test(p.color1) ? p.color1 : "#888888"} 55%, var(--text))`;
-    const st = bi(document.createElement("p"), (p.steps || [])[1] || (p.steps || [])[0], "text"); st.className = "body";
+    // The story in three short steps (problem, what was built, the decision and its cost). All three paragraphs
+    // share one grid cell, so the panel keeps the height of the longest and nothing jumps when the reader switches.
+    const steps = (p.steps || []).filter((s) => s && (s.text_en || s.text_tr)), st = document.createElement("div"); st.className = "steps";
+    const tabs = document.createElement("div"); tabs.className = "steps-tabs"; tabs.setAttribute("role", "group"); h.id = "ov-h-" + (i + 1); tabs.setAttribute("aria-labelledby", h.id); st.style.setProperty("--bc", `color-mix(in srgb, ${/^#[0-9a-f]{6}$/i.test(p.color1) ? p.color1 : "#888888"} 55%, var(--text))`);
+    const texts = document.createElement("div"); texts.className = "steps-text";
+    const pick = (n) => { [...tabs.children].forEach((b, j) => b.setAttribute("aria-pressed", j === n ? "true" : "false")); [...texts.children].forEach((t, j) => { t.classList.toggle("on", j === n); t.setAttribute("aria-hidden", j === n ? "false" : "true"); }); };
+    steps.forEach((s, j) => {
+      const b = bi(document.createElement("button"), s, "label"); b.type = "button"; b.addEventListener("click", () => pick(j)); tabs.append(b);
+      const t = bi(document.createElement("p"), s, "text"); t.className = "body"; texts.append(t);
+    });
+    if (steps.length > 1) st.append(tabs); st.append(texts); pick(steps.length > 1 ? 1 : 0);
     el.append(tag, h, tl, st);
     el.style.setProperty("--c1", /^#[0-9a-f]{6}$/i.test(p.color1 || "") ? p.color1 : "#0a66ff"); el.style.setProperty("--c2", /^#[0-9a-f]{6}$/i.test(p.color2 || "") ? p.color2 : "#7b61ff");
     el.append(projectButton(p, site, i + 1));
